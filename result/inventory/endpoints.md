@@ -220,3 +220,14 @@ All requests used test accounts A/B. Cookies: `UBIC_AUTH` (HttpOnly, `.ui.com`, 
 | GET | /geo | sso | A | 404 | real geo base is `geo.svc.ui.com` (out of scope). Not Vulnerable |
 | GET | /devices/{deviceId}/application-devices | cloudaccess.svc | A/none | 403 | `Missing Authentication Token` (SigV4/STS required; A owns no devices). Unresolved |
 | GET | /api/v2/organizations, /api/v2/user, /api/self/sites, /api/fabrics/.../msp-invitations, /api/v1/site-managers/devices, /api/v1/health, /unifi/fetch-sites-list, /api/users/self, /api/v1/cloud-storage/backup-summaries, /api/v1/devices/signed, /api/v2/customers/self/subscriptions, /api/v2/products/plans, /api/v1/noonlight/pricing-plans | unifi.ui.com | A | 200 HTML | All return the 1,496-byte SPA index.html fallback; real API bases are out-of-scope `*.svc.ui.com` / console `/proxy/`. Not testable in-scope |
+## Session 35 additions (builds unchanged; Zendesk-create resolved; trust-device flow)
+| Method | Path | Host | Auth | Status | Result / notes |
+|--------|------|------|------|--------|----------------|
+| POST | /zendesk/ticket | account.svc | A | 201 | **Correct body shape** `{ticket_form_id:31131542026135, requester:{email,name}, tags, subject, comment:{body}, custom_fields}`. With `requester`=B's email -> `201` but `requester_id`=**A (44644434942359)**; server binds requester to session. Test ticket 6186219 created as A, closed (`PUT /zendesk/ticket/6186219/close` 200). Resolves S34 `400` (wrong shape, not strict rejection). **Not Vulnerable** |
+| GET | /api/sso/v1/user/self/device | sso | A L1 | 200 | Returns current server-issued pending device `eb4c3895-…` (`device_model`/`user_agent` = login UA, `device_name:""`, `simplified_agent`). Id stable across UA changes -> server-side session binding. (Corrects Session 28 `404`.) |
+| POST | /api/sso/v1/user/self/device | sso | A L1 | 204 | `{device_id:"<server-issued>", device_name:"S35-test-device"}` trusts the current device; `device_name` ignored. After trust, `GET /device` -> `404` (pending consumed). Unknown UUID -> `400 DEVICE_ID_INVALID`. |
+| GET | /api/sso/v1/user/self/trusted_devices | sso | A L1 | 200 | After trust: one entry with **server-side hash** `954efb42…` (not SHA-256 of the UUID), `device_name:""`, `is_current_device:true`, `last_seen_ip`/`last_seen_location`. Self-scoped. |
+| POST | /api/sso/v1/user/self/device; GET /device, /trusted_devices | sso | pre-MFA (`UBIC_2FA`) | 403 | `PERMISSION_DENIED` -> no password-only trust / MFA bypass. |
+| DELETE | /api/sso/v1/user/self/trusted_devices?id=<hash> | sso | A L1 | 204 | Deletes own current trusted device; the bound session then returns `401 Session expired` (self-only revocation, by design). |
+| GET | /api/sso/v1/user/self/settings | sso | A L1 | 200 | Own settings; `POST` -> `405`. |
+| POST | /api/sso/v1/user/self/token/setup, /token/login, /2fa/reset | sso | A L1 | 404 | Not routed on sso.ui.com. |

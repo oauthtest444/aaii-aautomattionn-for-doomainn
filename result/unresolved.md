@@ -312,3 +312,23 @@
   (rate-limited), not a finding.
 - `PUT sso /user/self` `picture` (external URL) is ignored (server-managed); HTML
   `first_name` returned `429` and was not persisted. No mass assignment.
+
+## 22. Session 35 — Zendesk-create mass assignment RESOLVED (negative); trust-device negative
+- **Resolved (item 21):** the correct create body is
+  `{ticket_form_id:31131542026135, requester:{email,name}, tags, subject,
+  comment:{body}, custom_fields}`; S34's `400` was an incorrect body shape, not field
+  rejection. `POST account.svc /zendesk/ticket` with `requester` = B's email returned
+  `201` but `requester_id` = **A (`44644434942359`)** — the server binds the requester
+  to the session user and ignores the client value. Test ticket `6186219` was created as
+  A and closed (`PUT /zendesk/ticket/6186219/close` `200`). **Not Vulnerable.**
+- **Trust-device flow (new):** `GET sso /user/self/device` returns the current
+  server-issued pending device (stable across UA); `POST /user/self/device {device_id}`
+  → `204` and adds a server-side-hashed entry to `/trusted_devices` (`device_name`
+  ignored, `is_current_device:true`). Pre-MFA (`UBIC_2FA` only) → `403` on
+  `/user/self`, `/user/self/device`, `/trusted_devices`, and the POST, so there is no
+  password-only trust / MFA bypass. `DELETE /trusted_devices?id=<hash>` → `204` and
+  revokes the bound current session (`401 Session expired`) — self-only, by design.
+  **Not Vulnerable** (no IDOR / cross-user trust).
+- Wildcard `*.ui.com` 302s to `account.ui.com/login?redirect=<requested host/path>`;
+  `redirect` stays on the requested `*.ui.com` host (external values nested/encoded).
+  **No open redirect.**

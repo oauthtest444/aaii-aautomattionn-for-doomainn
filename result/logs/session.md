@@ -779,3 +779,28 @@ target: ui.com; model: deepseek-v4.1-flash-free; cwd: /home/runner/work/aaii-aau
   `confirmed-vuln.txt` unchanged; no Discord notification.
 - Ledger: result/server-side/account.ui.com/session34-ledger.md
 == session end 2026-11-28T07:40:00Z ==
+
+## Session 35 start 2026-11-28T19:53:31Z
+- Continuation (decision=preserved, target_hash 3353d9c6...).
+- MCP chrome-devtools: available (list_pages OK).
+- Tool versions: opencode present, node v22.23.5, python3, curl, chrome-stable present.
+- Build check: account.ui.com unchanged `index-D7cQ-F1j.js` (sha256 f75b4c9c...303a);
+  www.ui.com edge serves `dpl=e1f4c3c3...` (S33) with S34 chunk hashes; activate unchanged.
+  unifi.ui.com/*.ui.com now 302 to account.ui.com/login?redirect=<requested URL> (no open redirect).
+- Zendesk create mass-assignment RESOLVED: correct body shape includes
+  `ticket_form_id:31131542026135`, `requester:{email,name}`, `tags`, `subject`,
+  `comment:{body}`, `custom_fields`. POST with requester=B's email -> 201 but
+  requester_id=A (44644434942359); server binds requester to session. Ticket 6186219
+  created as A, closed via PUT /zendesk/ticket/6186219/close 200. Not Vulnerable.
+- SSO trust-device flow: GET /user/self/device -> 200 current pending device
+  eb4c3895-... (stable across UA); POST /user/self/device {device_id} -> 204 and adds
+  server-side-hashed entry to /trusted_devices (device_name ignored). Pre-MFA
+  (UBIC_2FA only) -> 403 on /user/self, /user/self/device, /trusted_devices and POST
+  (no password-only trust / MFA bypass). DELETE /trusted_devices?id=<hash> -> 204 then
+  current session 401 Session expired (self-only). Not Vulnerable.
+- Other probes: GET /user/self/settings 200; POST /user/self/settings 405;
+  /user/self/token/setup|token/login 404; /user/self/2fa/reset 404.
+- Route ledger unchanged **57 routes (42 done / 15 blocked)**. No new high-impact finding;
+  `confirmed-vuln.txt` unchanged; no Discord notification.
+- Ledger: result/server-side/account.ui.com/session35-ledger.md
+== session end 2026-11-28T20:05:00Z ==

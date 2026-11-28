@@ -928,3 +928,24 @@ No new confirmed high-impact vulnerability. `confirmed-vuln.txt` unchanged.
 - Status: **57 routes unchanged (42 done / 15 blocked)**. No new high-impact finding;
   `confirmed-vuln.txt` unchanged; no Discord notification.
 - Ledger: `result/server-side/account.ui.com/session34-ledger.md`.
+
+## Session 35 (2026-11-28T19:53Z) — Zendesk mass-assignment resolved; trust-device flow negative
+- Build check: `account.ui.com` unchanged `index-D7cQ-F1j.js` (sha256 `f75b4c9c…303a`);
+  `www.ui.com` edge serves `dpl=e1f4c3c3…` (S33 deploy) with S34 chunk hashes → no new
+  code; `activate.ui.com` unchanged. `unifi.ui.com`/`*.ui.com` now 302 to
+  `account.ui.com/login?redirect=<requested URL>` (no open redirect).
+- **Zendesk create mass-assignment RESOLVED (negative).** Found the correct body shape
+  (`ticket_form_id`, `requester{email,name}`, `tags`, `subject`, `comment{body}`,
+  `custom_fields`); the S34 `400` was a wrong body shape, not field rejection.
+  `POST /zendesk/ticket` with `requester` = B's email → `201` but `requester_id` =
+  **A (44644434942359)** — server binds requester to session. Ticket `6186219` closed
+  (`PUT /zendesk/ticket/6186219/close` `200`). Not Vulnerable.
+- **SSO trust-device flow tested (negative).** `GET /user/self/device` returns the
+  current server-issued device (stable across UA); `POST /user/self/device` trusts it
+  and adds a server-side-hashed entry to `/trusted_devices` (`device_name` ignored).
+  Pre-MFA (`UBIC_2FA` only) → `403` on all device/trusted-device routes (no
+  password-only trust / MFA bypass). `DELETE /trusted_devices?id=<hash>` `204` revokes
+  the bound current session (`401 Session expired`) — self-only. Not Vulnerable.
+- Status: **57 routes unchanged (42 done / 15 blocked)**. No new high-impact finding;
+  `confirmed-vuln.txt` unchanged; no Discord notification.
+- Ledger: `result/server-side/account.ui.com/session35-ledger.md`.

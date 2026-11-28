@@ -635,3 +635,28 @@
 - Route ledger unchanged: **57 routes (42 done / 15 blocked)**. No new confirmed high-impact
   finding; `confirmed-vuln.txt` unchanged; no Discord notification.
   Ledger: `result/server-side/account.ui.com/session34-ledger.md`.
+
+## Session 35 (2026-11-28T19:53Z; continuation, decision=preserved)
+- **Build check:** `account.ui.com` unchanged `index-D7cQ-F1j.js` (sha256 `f75b4c9c…303a`);
+  `www.ui.com` edge serves `dpl=e1f4c3c3…` (S33 deploy) but initial chunk hashes match the
+  S34 manifest → no new www code; `activate.ui.com` unchanged. `unifi.ui.com` and wildcard
+  `*.ui.com` now `302` to `account.ui.com/login?redirect=<requested URL>`; no open redirect.
+- **Zendesk create mass-assignment — RESOLVED (Not Vulnerable).** The correct create body
+  (from bundle call site) is `{ticket_form_id, requester:{email,name}, tags, subject,
+  comment:{body}, custom_fields}`; the S34 `400 BAD_REQUEST` was a wrong body shape, not
+  strict field rejection. `POST /zendesk/ticket` with `requester` = B's email → `201`, but
+  the response `requester_id` = **A (44644434942359)** — the server binds the requester to
+  the session user and ignores the client-supplied `requester`. Ticket `6186219` was
+  created as A and closed (`PUT /zendesk/ticket/6186219/close` → `200`). Resolves S34
+  unresolved item 21.
+- **SSO trust-device flow — tested (Not Vulnerable).** `GET /api/sso/v1/user/self/device`
+  returns the current server-issued pending device (`eb4c3895-…`, stable across UA);
+  `POST /user/self/device {device_id}` → `204` and adds a **server-side-hashed** entry to
+  `GET /trusted_devices` (`device_name` ignored, `is_current_device:true`). Pre-MFA
+  (`UBIC_2FA` only) → `403 PERMISSION_DENIED` on `/user/self`, `/user/self/device`,
+  `/trusted_devices`, and the POST, so no password-only trust / MFA bypass.
+  `DELETE /trusted_devices?id=<hash>` → `204` and revokes the bound current session
+  (`401 Session expired`) — self-only, by design. No IDOR / cross-user trust.
+- Route ledger unchanged: **57 routes (42 done / 15 blocked)**. No new confirmed high-impact
+  finding; `confirmed-vuln.txt` unchanged; no Discord notification.
+  Ledger: `result/server-side/account.ui.com/session35-ledger.md`.
