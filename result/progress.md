@@ -971,3 +971,20 @@ No new confirmed high-impact vulnerability. `confirmed-vuln.txt` unchanged.
 - Status: **57 routes unchanged (42 done / 15 blocked)**. No new high-impact finding;
   `confirmed-vuln.txt` unchanged; no Discord notification.
 - Ledger: `result/server-side/account.ui.com/session36-ledger.md`.
+
+## Session 37 (2026-11-29T07:36Z) — builds unchanged; no new in-scope surface
+- Build check: account `index-D7cQ-F1j.js` (sha256 `f75b4c9c…303a`), www `dpl=e1f4c3c3…`,
+  activate `index-1CNh1WqS.js`, unifi `main-0.b06362b8…` — all unchanged since S33-S36.
+- Fresh sink recount: 18 `dangerouslySetInnerHTML` / 23 `innerHTML` (library-internal
+  only), 0 eval/Function/document.write/insertAdjacentHTML/srcdoc.
+- 108 bundle API path literals diffed vs inventory: only out-of-scope `sso.ubnt.com`
+  (`legal`, `idp/login-result`) and `ues.svc`/billing/enterprise/ips/storage/status
+  paths are new. No new in-scope endpoint.
+- Registration remains reCAPTCHA-gated (`POST sso.ui.com/api/sso/v2/users` +
+  `CHALLENGE_RECAPTCHA_TOKEN_REQUIRED`); A/B test accounts used.
+- Apex `ui.com` serves the www app; `/legal/*` 200, `/cyber-secure` 404, no reflection.
+- No dangling CNAME on `static/rma/uisp/community/design/mobility.ui.com`
+  (owned CloudFront/AWS), so the credentialed-CORS prerequisite is still unmet.
+- Status: **57 routes unchanged (42 done / 15 blocked)**. No new high-impact finding;
+  `confirmed-vuln.txt` unchanged; no Discord notification.
+- Ledger: `result/server-side/account.ui.com/session37-ledger.md`.

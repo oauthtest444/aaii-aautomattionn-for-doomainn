@@ -83,3 +83,14 @@ third-party service.
   `https://fabric.svc.ui.com`, `https://geo.svc.ui.com`, `https://feedback.svc.ui.com`,
   `https://megaphone.svc.ui.com`, `https://account-cdn.svc.ui.com` — referenced by the SPA,
   not approved components; not tested.
+
+### Session 37 — first-party `ui.com` hosts referenced by the account bundle (NOT tested)
+- `static.ui.com` (CloudFront; root `302` → `https://www.ui.com/`), `rma.ui.com`
+  (CloudFront + nginx SPA, `200`), `uisp.ui.com` (AWS A-records). These are first-party
+  `ui.com` hosts but NOT in the approved component list; only read-only DNS/HTTP
+  classification was performed (no auth, no writes, no fuzzing). No dangling/claimable
+  CNAME.
+- `secure-uploads.ui.com` → `secure-uploads.ui.com.ss-domain.com` (SendSafely),
+  `status.ui.com` → `r9sjd13s1zsp.stspg-customer.com` (Statuspage),
+  `help.ui.com` → `ubnt.zendesk.com` (Zendesk) — third-party, owned; not tested.
+  No subdomain takeover found, so the credentialed-CORS prerequisite remains unmet.

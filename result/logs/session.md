@@ -833,3 +833,30 @@ target: ui.com; model: deepseek-v4.1-flash-free; cwd: /home/runner/work/aaii-aau
   `confirmed-vuln.txt` unchanged; no Discord notification.
 - Ledger: result/server-side/account.ui.com/session36-ledger.md
 == session end 2026-11-29T07:09:00Z ==
+
+## Session 37 start 2026-11-29T07:37:02Z
+- Continuation (decision=preserved, target_hash 3353d9c6...). Session 37.
+- MCP chrome-devtools: available (about:blank selected); no restart needed.
+- Tool versions: opencode (deepseek-v4.1-flash-free), node v22.23.5, python 3.14.4,
+  google-chrome-stable present.
+- Build check: account.ui.com `assets/index-D7cQ-F1j.js` (sha256 f75b4c9c...303a) —
+  SAME as S33-S36; activate `index-1CNh1WqS.js`; www Next.js `x-nextjs-prerender`/`HIT`
+  (S33-era deploy); unifi/wildcard 302 to account login. No new code.
+- Fresh sink audit of current account bundle: 18 dangerouslySetInnerHTML (all React
+  internals, Radix scroll-area, html-react-parser script/style branch, prop allowlists),
+  23 innerHTML (React/D3-helper/GTM/Radix/SendSafely-clears/html-react-parser template),
+  0 eval/new Function/document.write/insertAdjacentHTML/srcdoc. No app-level user sink
+  beyond the known Zendesk html_body parser. No new client-side flow.
+- Additional checks (same session, restarted process):
+  - Bundle re-download identical (sha256 f75b4c9c...303a); 108 API path literals — the
+    only non-inventory paths resolve to out-of-scope sso.ubnt.com / ues.svc / billing /
+    enterprise / ips / storage / status hosts. No new in-scope endpoint.
+  - Registration confirmed reCAPTCHA-gated in code (createAccount -> POST sso.ui.com
+    /api/sso/v2/users; getReCaptchaToken + CHALLENGE_RECAPTCHA_TOKEN_REQUIRED).
+  - Apex ui.com serves the www Next.js app; /legal/privacypolicy, /legal/termsofservice
+    200, /cyber-secure 404; query marker not reflected.
+  - Takeover prerequisite: static/rma/uisp/community/design/mobility.ui.com are
+    first-party CloudFront/AWS; secure-uploads->SendSafely, status->Statuspage,
+    help->Zendesk (owned). No dangling CNAME; CORS prerequisite still unmet.
+  - No new high-impact finding; confirmed-vuln.txt unchanged; no Discord notification.
+== session end 2026-11-29T07:41:00Z ==

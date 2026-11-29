@@ -684,3 +684,26 @@
 - Route ledger unchanged: **57 routes (42 done / 15 blocked)**. No new confirmed high-impact
   finding; `confirmed-vuln.txt` unchanged; no Discord notification.
   Ledger: `result/server-side/account.ui.com/session36-ledger.md`.
+
+## Session 37 (2026-11-29T07:36Z; continuation, decision=preserved)
+- **No build delta:** `account.ui.com` `assets/index-D7cQ-F1j.js` (sha256 `f75b4c9c…303a`);
+  `www.ui.com` `dpl=e1f4c3c3…`; `activate.ui.com` `index-1CNh1WqS.js`; `unifi.ui.com`
+  `main-0.b06362b8…`. Fresh sink recount identical (18 `dangerouslySetInnerHTML`, 23
+  `innerHTML`, 0 eval/Function/document.write/insertAdjacentHTML/srcdoc) — all
+  library-internal; only the known Zendesk `html_body` parser is app-level.
+- **No new in-scope endpoint:** 108 bundle API path literals; the only non-inventory
+  paths resolve to out-of-scope `sso.ubnt.com` (`legal`, `idp/login-result`), `ues.svc`
+  (`licenseCodes`, `subscriptions`, `msps`), and billing/enterprise/ips/storage/status.
+- **Registration re-confirmed captcha-gated** from code (`createAccount` → `POST
+  sso.ui.com/api/sso/v2/users`; `getReCaptchaToken` + `CHALLENGE_RECAPTCHA_TOKEN_REQUIRED`).
+  Existing test accounts A/B used.
+- **Apex `ui.com` (domain target) probes:** `ui.com/` serves the same Next.js www app;
+  `/legal/privacypolicy/` 200, `/legal/termsofservice/` 200, `/cyber-secure` 404; query
+  marker not reflected; `www` legal 301 canonical only. No reflection/open redirect.
+- **Takeover prerequisite check:** bundle-referenced first-party hosts
+  `static/rma/uisp/community/design/mobility.ui.com` are owned CloudFront/AWS;
+  `secure-uploads`→SendSafely, `status`→Statuspage, `help`→Zendesk. No dangling CNAME,
+  so the credentialed-CORS item remains blocked (no attacker-controlled `*.ui.com`).
+- Route ledger unchanged: **57 routes (42 done / 15 blocked)**. No new confirmed
+  high-impact finding; `confirmed-vuln.txt` unchanged; no Discord notification.
+  Ledger: `result/server-side/account.ui.com/session37-ledger.md`.

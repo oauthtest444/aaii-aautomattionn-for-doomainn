@@ -75,3 +75,38 @@ outside the approved component list (apex/`www`/`account`/`sso`/`account.svc`/
 - Blocked items unchanged: credentialed CORS on `sso.ui.com`/`account.svc`
   (needs attacker-controlled `*.ui.com` origin); unifi invite role escalation
   `VULN-20261114-001`.
+
+## Continued attempt (same run, restarted process) — additional checks
+- Re-downloaded `account.ui.com` bundle: 7,279,731 B, sha256
+  `f75b4c9c…303a` — identical to the build above. Fresh sink recount: 18
+  `dangerouslySetInnerHTML` (React internals, Radix ScrollArea static CSS,
+  html-react-parser `<script>/<style>` branch, prop allowlists), 23 `innerHTML`
+  (React DOM setter, D3-helper, GTM, Radix, SendSafely `.innerHTML=''` clears,
+  html-react-parser template), 0 `eval`/`new Function`/`document.write`/
+  `insertAdjacentHTML`/`srcdoc`. No new app-level user sink.
+- Extracted 108 API path literals + host constants from the bundle. The only paths
+  not already in the endpoint inventory resolve to out-of-scope hosts
+  (`/api/sso/v1/legal`, `/api/sso/v1/idp/login-result` → `sso.ubnt.com`;
+  `/api/v1/licenseCodes/validation`, `/api/v1/subscriptions`,
+  `/api/v1/msps/subscriptions` → `ues.svc`; billing/enterprise/ips/storage/status
+  paths). No new in-scope endpoint.
+- Registration re-confirmed captcha-gated from code: `U0.create` →
+  `POST https://sso.ui.com/api/sso/v2/users` (via `Gdt.base` when host matches
+  `\.ui\.com`), form calls `getReCaptchaToken(S5(FBt, x5.SUBMIT))` and branches on
+  `error_code === CHALLENGE_RECAPTCHA_TOKEN_REQUIRED`. No captcha-free path in the
+  SPA; existing test accounts A/B used (operator note allows unauthenticated-only
+  fallback, but A/B remain usable).
+- Apex `ui.com` (domain target) probes (unauthenticated, read-only):
+  `https://ui.com/` → 200, same 372,457-B Next.js www app (apex serves www);
+  `/legal/privacypolicy/` → 200 (75 KB), `/legal/termsofservice/` → 200 (127 KB),
+  `/cyber-secure` → 404. Marker `UIREFLECT7781` in query not reflected on any page.
+  `www.ui.com/legal/privacypolicy` → 301 to trailing-slash canonical. No reflection/
+  open redirect.
+- Subdomain-takeover prerequisite check for bundle-referenced first-party hosts
+  (DNS + read-only HTTP): `static.ui.com` → CloudFront 302→`https://www.ui.com/`;
+  `rma.ui.com` → CloudFront/nginx SPA (200); `uisp.ui.com` → AWS; `secure-uploads.ui.com`
+  → `secure-uploads.ui.com.ss-domain.com` (SendSafely, owned); `status.ui.com` →
+  `r9sjd13s1zsp.stspg-customer.com` (Statuspage, owned); `community/design/mobility.ui.com`
+  → CloudFront; `help.ui.com` → `ubnt.zendesk.com` (owned). No dangling/claimable
+  CNAME, so the credentialed-CORS prerequisite remains unmet.
+- No new confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord.

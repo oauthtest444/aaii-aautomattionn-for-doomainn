@@ -105,3 +105,11 @@ Discovered from route config in `assets/index-BAUIMHQa.js`.
 | 38d | `/ccpa-request/` (www) | no | done | legacy microsite; third-party OneTrust privacy-portal iframe; no app source/sink |
 | 38e | `/gdpr-request/` (www) | no | done | same OneTrust iframe wrapper |
 | 38f | `/global-request/` (www) | no | done | same OneTrust iframe wrapper |
+
+## ui.com apex (Session 37, unauthenticated)
+| Route | Status | Notes |
+|-------|--------|-------|
+| `/` (apex `ui.com`) | done | `200`; serves the same Next.js `www.ui.com` app (372,457 B) |
+| `/legal/privacypolicy/` | done | `200`; static legal page; query markers not reflected |
+| `/legal/termsofservice/` | done | `200`; static legal page |
+| `/cyber-secure` | done | `404` |
