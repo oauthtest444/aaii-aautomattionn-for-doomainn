@@ -1,0 +1,7 @@
+# Host header injection probe — www.ui.com/support/warranty/
+# Timestamp: 2026-11-29T20:24:42Z
+Host: evil.example -> 403
+Host: www.ui.com.evil.example -> 403
+X-Forwarded-Host: evil.example -> og:url unchanged:
+<meta property="og:url"                content="https://www.ui.com/support/warranty/" />
+Verdict: CloudFront rejects spoofed Host (403); XFH not reflected. Not Vulnerable.

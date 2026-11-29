@@ -113,3 +113,13 @@ Discovered from route config in `assets/index-BAUIMHQa.js`.
 | `/legal/privacypolicy/` | done | `200`; static legal page; query markers not reflected |
 | `/legal/termsofservice/` | done | `200`; static legal page |
 | `/cyber-secure` | done | `404` |
+
+## www.ui.com legacy microsite (Session 38, unauthenticated) — Django template, `content-cdn` scripts
+| Route | Status | Notes |
+|-------|--------|-------|
+| `/support/warranty/` | done | full request URI reflected percent-encoded into `og:url` + inline `$.fn.globals` script; runtime no JS execution; Host spoof 403. Not Vulnerable |
+| `/compliance/` | done | same encoded reflection. Not Vulnerable |
+| `/distributors/`, `/contact/` | done | same legacy template; newsletter form only, no source->sink |
+| `/newsletters/` | done | legacy Django; GET 200 sets `csrftoken`; POST without CSRF -> 403. Not Vulnerable |
+| `/wafflejs` | done | static feature-flag JS (constants only) |
+| `/search/` | done | empty response; no results page / no reflection |

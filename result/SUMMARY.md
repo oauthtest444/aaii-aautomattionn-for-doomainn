@@ -1,6 +1,6 @@
 # Summary — ui.com bug-bounty run
 
-**Session:** multi-session continuation; latest Session 21 (2026-11-20T20:15Z). Originally Session 3 run 42850898064, started 2026-11-10T16:05:19Z; continued through Session 21.
+**Session:** multi-session continuation; latest Session 38 (2026-11-29T20:21Z). Originally Session 3 run 42850898064, started 2026-11-10T16:05:19Z; continued through Session 38.
 **Scope tested:** `account.ui.com` (authenticated as test Account A), `sso.ui.com` APIs, `account.svc.ui.com`
 **Out of scope (observed only):** `*.ubnt.com`, third-party CDNs/analytics/Sentry, other `*.svc.ui.com` services.
 
@@ -707,3 +707,32 @@
 - Route ledger unchanged: **57 routes (42 done / 15 blocked)**. No new confirmed
   high-impact finding; `confirmed-vuln.txt` unchanged; no Discord notification.
   Ledger: `result/server-side/account.ui.com/session37-ledger.md`.
+
+## Session 38 (2026-11-29T20:21Z; continuation, decision=preserved)
+- **Build check:** `account.ui.com` `assets/index-D7cQ-F1j.js` sha256 `f75b4c9c…303a`
+  (unchanged since S33); `www.ui.com` `dpl=e1f4c3c34668db11c8c0f1d5e0bd0c3e76f6ce60`
+  (unchanged); `activate.ui.com` `index-1CNh1WqS.js` (unchanged); `unifi.ui.com` → 302
+  `account.ui.com/login?redirect=…` (no open redirect). No new code.
+- **New surface from live `www.ui.com/sitemap.xml` — legacy Django microsite pages**
+  (`/support/warranty/`, `/compliance/`, `/distributors/`, `/contact/`, `/newsletters/`).
+  These render the full request URI into `<meta property="og:url">` and into an inline
+  `$.fn.globals.set("url", {absolute: …})` script. Traced source → sink.
+  - **Not Vulnerable (no XSS).** The server percent-encodes the entire query on
+    reflection (`"`→`%22`, `<`→`%3C`, `>`→`%3E`, `'`→`%27`, `;`→`%3B`, `&`→`&amp;`).
+    Runtime Chrome check with `?q="><svg/onload=window.__xss=1>` → `window.__xss=null`,
+    0 `svg[onload]` elements, `og:url` literal encoded. No breakout.
+  - Host spoof → CloudFront `403`; `X-Forwarded-Host` not reflected.
+  - `content-cdn` legacy scripts (`plugins.min.js`/`main.min.js`): `location.hash`/
+    `location.href` only in jQuery/Foundation internals; login link uses current page href.
+- **`GET /api/sso/v1/legal`** (sso.ui.com, unauth) → `200` static revision JSON
+  (`REV2013-01-18`/`REV2015-05-19`); `POST` → `405`. Not Vulnerable.
+- **`/newsletters/`** legacy Django: `GET` `200` (sets `csrftoken`), `POST` without CSRF → `403`.
+- **Open-redirect probes** (`sso /logout`, `/legal`, `account /login`, `/switch`) → no
+  attacker-controlled `Location` / `javascript:` redirect. Not Vulnerable.
+- `images.svc.ui.com/?u=` image proxy remains a `*.svc` host outside the approved
+  component list (not tested; recorded in `out-of-scope.txt`).
+- Route ledger: **57 approved routes unchanged (42 done / 15 blocked)** plus 7 legacy
+  www routes added as done (testing-inventory: 64 routes / 120 endpoints / 7 flows).
+- No new confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord
+  notification. Evidence: `result/client-side/www.ui.com/support-warranty/`,
+  `result/server-side/www.ui.com/session38-ledger.md`.

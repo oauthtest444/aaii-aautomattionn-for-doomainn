@@ -240,3 +240,13 @@ All requests used test accounts A/B. Cookies: `UBIC_AUTH` (HttpOnly, `.ui.com`, 
 | GET | /api/sso/v1/user/self/2fa, /2fa/backup, /mfa | sso | A L2 | 405/409/200 | `2fa/backup` 405; `2fa` 409 `MFA_ALREADY_ENABLED`; `mfa` 200 metadata only; `OPTIONS /2fa/backup` 200. No reset/backup exposure. |
 | GET | /api/sso/v1/user/self/settings, /picture | sso | A L2 | 200 | Own settings; picture -> `account-cdn.svc.ui.com/dee2279c-…`. Self-scoped. |
 | GET | /ucore/backups, /ucore/archived-backups, /ucore/backup, /api/v1/hosts, /api/v1/sites, /devices | cloudaccess.svc (SigV4) | A | 200/404 | Empty self-owned tenant: backups `{"backups":[],"nextToken":null}`; `/ucore/backup` 404; hosts/sites empty; devices `[]`. No cross-tenant data. |
+
+## Session 38 additions (builds unchanged; legacy www microsite + sso legal)
+| Method | Path | Host | Auth | Status | Result / notes |
+|--------|------|------|------|--------|----------------|
+| GET | /api/sso/v1/legal | sso.ui.com | none | 200 | static JSON `{rev_terms:"REV2013-01-18",rev_privacy:"REV2013-01-18",rev_terms_aircrm:"REV2015-05-19"}`; no input/sink. Not Vulnerable |
+| POST | /api/sso/v1/legal | sso.ui.com | none | 405 | `METHOD_NOT_ALLOWED`. Not Vulnerable |
+| GET | /newsletters/ | www.ui.com | none | 200 | legacy Django page; sets `csrftoken`, `AWSALB`. No reflection sink. |
+| POST | /newsletters/ | www.ui.com | none | 403 | Django CSRF required; no unauth state change. Not Vulnerable |
+| GET | /support/warranty/?q= | www.ui.com | none | 200 | query percent-encoded into `og:url` + inline globals script; no XSS. Not Vulnerable |
+| GET | /compliance/?q= | www.ui.com | none | 200 | same encoded reflection. Not Vulnerable |

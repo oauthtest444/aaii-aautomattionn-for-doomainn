@@ -1,0 +1,6 @@
+# Runtime confirmation (Chrome DevTools) — no JavaScript execution
+# URL: https://www.ui.com/support/warranty/?q=%22%3E%3Csvg%2Fonload%3Dwindow.__xss%3D1%3E
+# Timestamp: 2026-11-29T20:24:42Z
+Result of evaluate_script on the loaded page:
+{"xss":null,"svgCount":0,"ogurl":"https://www.ui.com/support/warranty/?q=%22%3E%3Csvg%2Fonload%3Dwindow.__xss%3D1%3E","scriptUrlAbsolute":{"absolute":"https://www.ui.com/support/warranty/?q=%22%3E%3Csvg%2Fonload%3Dwindow.__xss%3D1%3E","static":"//content-cdn.svc.ui.com/static/"},"title":"Ubiquiti - Warranty"}
+Conclusion: window.__xss is null, zero injected svg[onload] elements, reflected value is literal encoded text. Not Vulnerable (no XSS).

@@ -860,3 +860,28 @@ target: ui.com; model: deepseek-v4.1-flash-free; cwd: /home/runner/work/aaii-aau
     help->Zendesk (owned). No dangling CNAME; CORS prerequisite still unmet.
   - No new high-impact finding; confirmed-vuln.txt unchanged; no Discord notification.
 == session end 2026-11-29T07:41:00Z ==
+
+## Session 38 start 2026-11-29T20:21:37Z
+- Continuation (decision=preserved, target_hash 3353d9c6...). Session 38.
+- CWD repo root; runtime dirs ensured. Tools: opencode 1.19.6, curl 8.18.0, git 2.56.1,
+  node v22.23.5, npx 10.9.9, python3 3.14.4; Chrome 158.0.8127.88 DevTools at
+  http://127.0.0.1:9222 (chrome-devtools MCP tools available; list_pages -> about:blank).
+- Build check: account.ui.com `assets/index-D7cQ-F1j.js` sha256 f75b4c9c...303a (same as
+  S33-S37); www.ui.com dpl=e1f4c3c34668db11c8c0f1d5e0bd0c3e76f6ce60 (same); activate
+  `index-1CNh1WqS.js` (same); unifi 302 -> account login. No new code.
+- New surface: live www.ui.com/sitemap.xml lists legacy Django microsite routes not
+  covered before. Tested /support/warranty/, /compliance/, /distributors/, /contact/,
+  /newsletters/, /wafflejs, /search/.
+  - Request URI reflected percent-encoded into og:url + inline $.fn.globals script.
+    Payloads `"><svg/onload=window.__xss=1>`, `</script><svg...>`, `";...//`, `';...//`
+    all percent-encoded. Runtime (Chrome): window.__xss=null, 0 svg[onload], og:url
+    literal encoded -> Not Vulnerable (no XSS).
+  - Host spoof -> 403; X-Forwarded-Host not reflected; /newsletters/ POST -> 403 CSRF.
+- sso.ui.com GET /api/sso/v1/legal -> 200 static revision JSON; POST -> 405.
+- Open-redirect probes on sso logout/legal and account login/switch -> no attacker
+  Location / javascript:. Not Vulnerable.
+- images.svc.ui.com/?u= image proxy remains out-of-scope *.svc host (not tested).
+- No new confirmed high-impact finding; confirmed-vuln.txt unchanged; no Discord
+  notification. Route ledger 57 approved routes (42 done/15 blocked) + 7 legacy www
+  routes done; testing-inventory 64 routes / 120 endpoints / 7 flows.
+== session end 2026-11-29T20:26:00Z ==

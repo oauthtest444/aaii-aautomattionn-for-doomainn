@@ -53,3 +53,13 @@
 - `*.svc.ui.com` services other than `account.svc.ui.com` / `cloudaccess.svc.ui.com`,
   `store.ui.com`, and non-`ui.com` domains remain out of scope and are recorded in
   `result/out-of-scope.txt`. No scope expansion was performed.
+
+## Session 38 scope notes
+- Reviewed legacy Django microsite routes served on `www.ui.com`
+  (`/support/warranty/`, `/compliance/`, `/distributors/`, `/contact/`,
+  `/newsletters/`, `/wafflejs`, `/search/`) because they are on an approved
+  component (`www.ui.com`) and were listed by the live `www.ui.com/sitemap.xml`.
+  Only unauthenticated, read-only GETs plus one empty CSRF POST were made.
+- `images.svc.ui.com/?u=` image proxy remains a `*.svc.ui.com` host outside the
+  approved component list; observed only, not tested (recorded in
+  `result/out-of-scope.txt`). No scope expansion performed.

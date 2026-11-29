@@ -1,0 +1,9 @@
+# Session 38 — open-redirect probes on in-scope sso/account endpoints (2026-11-29T20:24:48Z)
+# Format: HTTP code | Location header | URL
+302 | loc=https://account.ui.com/login | https://sso.ui.com/api/sso/v1/logout?redirect=https://evil.example/x
+302 | loc=https://account.ui.com/login | https://sso.ui.com/api/sso/v1/logout?redirect=javascript:alert(1)
+200 | loc=<none> | https://sso.ui.com/api/sso/v1/legal?redirect=https://evil.example/x
+200 | loc=<none> | https://account.ui.com/login?redirect=https://evil.example/x
+200 | loc=<none> | https://account.ui.com/login?redirect=javascript:alert(1)
+200 | loc=<none> | https://account.ui.com/switch?redirect=https://evil.example/x
+Verdict: no attacker-controlled Location / javascript: redirect. Not Vulnerable.

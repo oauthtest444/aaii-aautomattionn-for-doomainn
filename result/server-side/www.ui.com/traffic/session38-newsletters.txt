@@ -1,0 +1,10 @@
+# Session 38 — newsletter endpoint CSRF check (2026-11-29T20:24:48Z)
+## GET https://www.ui.com/newsletters/ (sets csrftoken cookie)
+HTTP/2 200 
+content-type: text/html; charset=utf-8
+set-cookie: AWSALB=DY9/02DVpjcW4HpLCIKfDvdrWWccelDI5um6fRCI37cR6fXGgARSxN6tBVG7h/CUyDZbY/XvxBSHwk4/b8ArQmoepZDk8XTDsfHacELs+9Mx70wQmoVHbACtdcvn; Expires=Sun, 06 Dec 2026 20:24:48 GMT; Path=/
+set-cookie: AWSALBCORS=DY9/02DVpjcW4HpLCIKfDvdrWWccelDI5um6fRCI37cR6fXGgARSxN6tBVG7h/CUyDZbY/XvxBSHwk4/b8ArQmoepZDk8XTDsfHacELs+9Mx70wQmoVHbACtdcvn; Expires=Sun, 06 Dec 2026 20:24:48 GMT; Path=/; SameSite=None; Secure
+set-cookie: csrftoken=gpzyljBQbrcNYmGlXOaHlMS4TTGQoYYn0MpTqmtYQ7uikdML1LwNAgiQdokPLOrl; expires=Sun, 28-Nov-2027 20:24:48 GMT; Max-Age=31449600; Path=/; secure
+
+## POST https://www.ui.com/newsletters/ with no CSRF token -> 403
+HTTP 403

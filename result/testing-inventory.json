@@ -362,6 +362,48 @@
         "https://account.ui.com/assets/index-CGj0vhTX.js"
       ],
       "notes": "Session 31: root index route (component BRt) renders authenticated dashboard widgets; no user-controlled source/sink. Not Vulnerable."
+    },
+    {
+      "url": "https://www.ui.com/support/warranty/",
+      "status": "done",
+      "javascript": [],
+      "notes": "Session 38: legacy Django microsite; request URI reflected percent-encoded into og:url + inline globals script; runtime no JS execution; Host spoof 403. Not Vulnerable. Evidence result/client-side/www.ui.com/support-warranty/."
+    },
+    {
+      "url": "https://www.ui.com/compliance/",
+      "status": "done",
+      "javascript": [],
+      "notes": "Session 38: same legacy template; encoded reflection only. Not Vulnerable."
+    },
+    {
+      "url": "https://www.ui.com/distributors/",
+      "status": "done",
+      "javascript": [],
+      "notes": "Session 38: legacy template; newsletter form only; no source->sink. Not Vulnerable."
+    },
+    {
+      "url": "https://www.ui.com/contact/",
+      "status": "done",
+      "javascript": [],
+      "notes": "Session 38: legacy template; no user-controlled source->sink. Not Vulnerable."
+    },
+    {
+      "url": "https://www.ui.com/newsletters/",
+      "status": "done",
+      "javascript": [],
+      "notes": "Session 38: legacy Django; GET 200 sets csrftoken; POST without CSRF -> 403. Not Vulnerable."
+    },
+    {
+      "url": "https://www.ui.com/wafflejs",
+      "status": "done",
+      "javascript": [],
+      "notes": "Session 38: static feature-flag JS constants only. Not Vulnerable."
+    },
+    {
+      "url": "https://www.ui.com/search/",
+      "status": "done",
+      "javascript": [],
+      "notes": "Session 38: empty response; no results page/reflection. Not Vulnerable."
     }
   ],
   "javascript": [
@@ -521,6 +563,14 @@
       "status": "not-vulnerable",
       "evidence": "result/client-side/www.ui.com/identity-qrcode-desktop-bt_pairing/route-report.md",
       "notes": "Session 28: only appview query param consumed on www (inert); markers not reflected; postMessage handlers are axios internals"
+    },
+    {
+      "source": "location.search (?q / ?s / ?serial / ?email / any param)",
+      "sink": "<meta property=og:url> + inline $.fn.globals.set(\"url\",{absolute:...}) string",
+      "file": "www.ui.com legacy Django microsite template (support/warranty, compliance, newsletters)",
+      "status": "not-vulnerable",
+      "evidence": "result/client-side/www.ui.com/support-warranty/",
+      "notes": "Session 38: full query percent-encoded on reflection; runtime window.__xss=null, 0 svg[onload]."
     }
   ],
   "endpoints": [
@@ -1301,6 +1351,42 @@
       ],
       "status": "not-vulnerable",
       "notes": "Session 33: all return the 1,496-byte SPA index.html fallback; real API bases are out-of-scope *.svc.ui.com hosts / console /proxy/ routes."
+    },
+    {
+      "method": "GET",
+      "url": "https://sso.ui.com/api/sso/v1/legal",
+      "auth": false,
+      "observations": "Session 38: 200 static JSON {rev_terms,rev_privacy,rev_terms_aircrm}; no input/sink. Not Vulnerable"
+    },
+    {
+      "method": "POST",
+      "url": "https://sso.ui.com/api/sso/v1/legal",
+      "auth": false,
+      "observations": "Session 38: 405 METHOD_NOT_ALLOWED. Not Vulnerable"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.ui.com/newsletters/",
+      "auth": false,
+      "observations": "Session 38: legacy Django page; sets csrftoken/AWSALB; no reflection sink."
+    },
+    {
+      "method": "POST",
+      "url": "https://www.ui.com/newsletters/",
+      "auth": false,
+      "observations": "Session 38: 403 CSRF token required; no unauth state change. Not Vulnerable"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.ui.com/support/warranty/",
+      "auth": false,
+      "observations": "Session 38: query percent-encoded into og:url + inline globals; runtime no JS exec. Not Vulnerable"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.ui.com/compliance/",
+      "auth": false,
+      "observations": "Session 38: same encoded reflection. Not Vulnerable"
     }
   ],
   "listeners": [

@@ -988,3 +988,31 @@ No new confirmed high-impact vulnerability. `confirmed-vuln.txt` unchanged.
 - Status: **57 routes unchanged (42 done / 15 blocked)**. No new high-impact finding;
   `confirmed-vuln.txt` unchanged; no Discord notification.
 - Ledger: `result/server-side/account.ui.com/session37-ledger.md`.
+
+## Session 38 (2026-11-29T20:21Z) — legacy www microsite + sso legal; builds unchanged
+- Build check: account `index-D7cQ-F1j.js` sha256 `f75b4c9c…303a` (unchanged since
+  S33); www `dpl=e1f4c3c34668db11c8c0f1d5e0bd0c3e76f6ce60` (unchanged); activate
+  `index-1CNh1WqS.js` (unchanged); unifi -> 302 `account.ui.com/login?redirect=…`.
+- New surface found via the live `www.ui.com/sitemap.xml`: legacy Django microsite
+  pages (`/support/warranty/`, `/compliance/`, `/distributors/`, `/contact/`,
+  `/newsletters/`) that render the full request URI into `og:url` and an inline
+  `$.fn.globals.set("url", …)` script.
+  - **Reflected query -> HTML/JS: Not Vulnerable.** The server percent-encodes the
+    whole query (`"`->%22, `<`->%3C, `>`->%3E, `'`->%27, `;`->%3B, `&`->&amp;).
+    Runtime Chrome check of `"><svg/onload=window.__xss=1>` -> `window.__xss=null`,
+    0 `svg[onload]`, `og:url` literal encoded. No breakout.
+  - Host-header injection -> CloudFront `403`; `X-Forwarded-Host` not reflected.
+  - `content-cdn` legacy scripts (`plugins.min.js`/`main.min.js`) have only library
+    `location.hash`/`location.href` uses; login link uses current page href.
+- **`GET /api/sso/v1/legal`** (sso.ui.com, unauth) -> 200 static revision JSON;
+  POST -> 405. Not Vulnerable.
+- `/newsletters/` legacy Django: GET 200 (sets `csrftoken`), POST without CSRF -> 403.
+- Open-redirect probes (`sso /logout`, `/legal`, `account /login`, `/switch`) -> no
+  attacker-controlled `Location` / `javascript:` redirect. Not Vulnerable.
+- `images.svc.ui.com/?u=` image proxy remains a `*.svc` host outside the approved
+  component list (not tested; see `out-of-scope.txt`).
+- Status: **57 routes unchanged (42 done / 15 blocked)** plus legacy www routes
+  reclassified as done. No new high-impact finding; `confirmed-vuln.txt` unchanged;
+  no Discord notification.
+- Evidence: `result/client-side/www.ui.com/support-warranty/` and
+  `result/server-side/www.ui.com/` (session38 ledger + traffic).

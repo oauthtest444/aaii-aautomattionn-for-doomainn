@@ -1,0 +1,29 @@
+# Session 38 — in-scope endpoint probes (2026-11-29T20:24:48Z)
+
+## GET https://sso.ui.com/api/sso/v1/legal (unauth)
+HTTP/2 200 
+content-type: application/json
+content-length: 94
+date: Sun, 29 Nov 2026 20:24:48 GMT
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' *.googleapis.com *.google.com www.gstatic.com; style-src 'self' 'unsafe-inline' *.googleapis.com *.gstatic.com; font-src  'self' *.googleapis.com *.gstatic.com; frame-src  'self' *.google.com; img-src 'self' data:;
+server: nginx
+allow: GET, OPTIONS
+pragma: no-cache
+expires: 0
+cache-control: private, max-age=0, no-cache
+x-frame-options: DENY
+vary: origin, Cookie
+
+## POST https://sso.ui.com/api/sso/v1/legal (unauth)
+HTTP/2 405 
+content-type: application/json
+content-length: 70
+date: Sun, 29 Nov 2026 20:24:48 GMT
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' *.googleapis.com *.google.com www.gstatic.com; style-src 'self' 'unsafe-inline' *.googleapis.com *.gstatic.com; font-src  'self' *.googleapis.com *.gstatic.com; frame-src  'self' *.google.com; img-src 'self' data:;
+server: nginx
+allow: GET, OPTIONS
+pragma: no-cache
+expires: 0
+cache-control: private, max-age=0, no-cache
+x-frame-options: DENY
+vary: origin, Cookie

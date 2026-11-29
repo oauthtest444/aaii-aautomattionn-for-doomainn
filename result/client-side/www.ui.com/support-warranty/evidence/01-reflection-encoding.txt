@@ -1,0 +1,10 @@
+# Legacy microsite reflection test — www.ui.com/support/warranty/
+# Timestamp: 2026-11-29T20:24:42Z
+# Auth: unauthenticated
+
+## 1. Encoded payload reflection (harmless marker; no JS execution expected)
+Request: GET https://www.ui.com/support/warranty/?q=%22%3E%3Csvg%2Fonload%3Dwindow.__xss%3D1%3E
+<meta property="og:url"                content="https://www.ui.com/support/warranty/?q=%22%3E%3Csvg%2Fonload%3Dwindow.__xss%3D1%3E" />
+absolute: "https://www.ui.com/support/warranty/?q=%22%3E%3Csvg%2Fonload%3Dwindow.__xss%3D1%3E"
+
+Observation: the entire query string is percent-encoded on reflection (" -> %22, < -> %3C, > -> %3E, ' -> %27), so no attribute/JS-string breakout.
