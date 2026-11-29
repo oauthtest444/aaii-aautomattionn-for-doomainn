@@ -231,3 +231,12 @@ All requests used test accounts A/B. Cookies: `UBIC_AUTH` (HttpOnly, `.ui.com`, 
 | DELETE | /api/sso/v1/user/self/trusted_devices?id=<hash> | sso | A L1 | 204 | Deletes own current trusted device; the bound session then returns `401 Session expired` (self-only revocation, by design). |
 | GET | /api/sso/v1/user/self/settings | sso | A L1 | 200 | Own settings; `POST` -> `405`. |
 | POST | /api/sso/v1/user/self/token/setup, /token/login, /2fa/reset | sso | A L1 | 404 | Not routed on sso.ui.com. |
+## Session 36 additions (builds unchanged; Zendesk html_body/collaborators negative)
+| Method | Path | Host | Auth | Status | Result / notes |
+|--------|------|------|------|--------|----------------|
+| POST | /zendesk/ticket | account.svc | A | 400 | With `comment.html_body` + `collaborators:[B]` -> `400 BAD_REQUEST` (create quota 1, exhausted). Proxy validates/normalizes fields. |
+| POST | /zendesk/ticket | account.svc | B | 201 | Decisive: `comment:{body,html_body:"<div>…<b>bold</b><img src=x onerror=…></div>"}` + `collaborators:[A]` -> 201 ticket 6186823, but `description`=body, `collaborator_ids:[]`, stored `html_body` = escaped plain body only. A read 403; A not a collaborator. Closed (`PUT .../6186823/close` 200). **Not Vulnerable** |
+| POST | /zendesk/comment/{ticketId} | account.svc | A | 400 | Object `comment` probe -> `400 "Invalid input, reCAPTCHA token was not provided"` (`x-ratelimit-limit: 10`); reCAPTCHA enforced before schema/ownership. |
+| GET | /api/sso/v1/user/self/2fa, /2fa/backup, /mfa | sso | A L2 | 405/409/200 | `2fa/backup` 405; `2fa` 409 `MFA_ALREADY_ENABLED`; `mfa` 200 metadata only; `OPTIONS /2fa/backup` 200. No reset/backup exposure. |
+| GET | /api/sso/v1/user/self/settings, /picture | sso | A L2 | 200 | Own settings; picture -> `account-cdn.svc.ui.com/dee2279c-…`. Self-scoped. |
+| GET | /ucore/backups, /ucore/archived-backups, /ucore/backup, /api/v1/hosts, /api/v1/sites, /devices | cloudaccess.svc (SigV4) | A | 200/404 | Empty self-owned tenant: backups `{"backups":[],"nextToken":null}`; `/ucore/backup` 404; hosts/sites empty; devices `[]`. No cross-tenant data. |

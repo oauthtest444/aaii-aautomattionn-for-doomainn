@@ -1,0 +1,31 @@
+timestamp=2026-11-29T07:16:29.226Z level=INFO run=df28653c message="creating instance" directory=/home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn
+timestamp=2026-11-29T07:16:29.228Z level=INFO run=df28653c message=fromDirectory directory=/home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn
+timestamp=2026-11-29T07:16:29.252Z level=INFO run=df28653c message=bootstrapping directory=/home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn
+timestamp=2026-11-29T07:16:29.256Z level=INFO run=df28653c message=loading path=/home/runner/.config/opencode/config.json
+timestamp=2026-11-29T07:16:29.256Z level=INFO run=df28653c message=loading path=/home/runner/.config/opencode/opencode.json
+timestamp=2026-11-29T07:16:29.256Z level=INFO run=df28653c message=loading path=/home/runner/.config/opencode/opencode.jsonc
+timestamp=2026-11-29T07:16:29.260Z level=INFO run=df28653c message=loading path=/home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn/opencode.json
+timestamp=2026-11-29T07:16:29.362Z level=INFO run=df28653c message=loading path=/home/runner/.opencode/opencode.json
+timestamp=2026-11-29T07:16:29.362Z level=INFO run=df28653c message=loading path=/home/runner/.opencode/opencode.jsonc
+timestamp=2026-11-29T07:16:29.447Z level=INFO run=df28653c message="all LSPs are disabled"
+timestamp=2026-11-29T07:16:29.448Z level=INFO run=df28653c message="all formatters are disabled"
+timestamp=2026-11-29T07:16:29.448Z level=INFO run=df28653c message=init
+timestamp=2026-11-29T07:16:29.589Z level=INFO run=df28653c message=created id=ses_dd9d668eaffe74HfrvcqpwNWlc slug=silent-planet version=1.19.6 projectID=58b9fcc6b0f0b1487f78436926b6d5e7495be2dd directory=/home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn path="" workspaceID=undefined parentID=undefined title="New session - 2026-11-29T07:16:29.589Z" agent=undefined model=undefined metadata=undefined permission="[{\"permission\":\"question\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"plan_enter\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"plan_exit\",\"pattern\":\"*\",\"action\":\"deny\"}]" cost=0 tokens.input=0 tokens.output=0 tokens.reasoning=0 tokens.cache.read=0 tokens.cache.write=0 time.created=1795936589589 time.updated=1795936589589
+timestamp=2026-11-29T07:16:29.597Z level=INFO run=df28653c message="event connected"
+timestamp=2026-11-29T07:16:29.649Z level=INFO run=df28653c message=loop session.id=ses_dd9d668eaffe74HfrvcqpwNWlc step=0
+timestamp=2026-11-29T07:16:30.135Z level=INFO run=df28653c message=stream providerID=opencode modelID=deepseek-v4.1-flash-free session.id=ses_dd9d668eaffe74HfrvcqpwNWlc small=true agent=title mode=primary
+timestamp=2026-11-29T07:16:30.140Z level=INFO run=df28653c message="llm runtime selected" llm.runtime=ai-sdk llm.provider=opencode llm.model=deepseek-v4.1-flash-free
+timestamp=2026-11-29T07:16:30.319Z level=INFO run=df28653c message=initialized
+timestamp=2026-11-29T07:16:30.756Z level=INFO run=df28653c message=tracking hash=4bd122ddeed9b2958836543fbd74bea0dc8e919b cwd=/home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn git=/home/runner/.local/share/opencode/snapshot/58b9fcc6b0f0b1487f78436926b6d5e7495be2dd/4f61316cb021d2d8755bff177075b7912db261f9
+timestamp=2026-11-29T07:16:30.762Z level=INFO run=df28653c message="shell tool using shell" shell=/bin/bash
+timestamp=2026-11-29T07:16:31.672Z level=INFO run=df28653c message=init count=1
+timestamp=2026-11-29T07:16:31.746Z level=INFO run=df28653c message="watcher backend" directory=/home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn platform=linux backend=inotify
+timestamp=2026-11-29T07:16:31.747Z level=INFO run=df28653c message="project copy refresh started" projectID=58b9fcc6b0f0b1487f78436926b6d5e7495be2dd
+timestamp=2026-11-29T07:16:32.149Z level=INFO run=df28653c message="project copy refresh done" projectID=58b9fcc6b0f0b1487f78436926b6d5e7495be2dd updated=[] removed=[]
+timestamp=2026-11-29T07:16:32.505Z level=INFO run=df28653c message="booting location services" directory=/home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn workspaceID=undefined
+timestamp=2026-11-29T07:16:32.509Z level=INFO run=df28653c message=process session.id=ses_dd9d668eaffe74HfrvcqpwNWlc messageID=msg_226299933001KrmM4D1SmNib5f
+timestamp=2026-11-29T07:16:32.510Z level=INFO run=df28653c message=stream providerID=opencode modelID=deepseek-v4.1-flash-free session.id=ses_dd9d668eaffe74HfrvcqpwNWlc small=false agent=build mode=primary
+timestamp=2026-11-29T07:16:32.512Z level=INFO run=df28653c message="llm runtime selected" llm.runtime=ai-sdk llm.provider=opencode llm.model=deepseek-v4.1-flash-free
+timestamp=2026-11-29T07:16:33.202Z level=ERROR run=df28653c message="stream error" providerID=opencode modelID=deepseek-v4.1-flash-free session.id=ses_dd9d668eaffe74HfrvcqpwNWlc small=false agent=build mode=primary error.error="AI_APICallError: Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go"
+timestamp=2026-11-29T07:16:36.709Z level=ERROR run=df28653c message="stream error" providerID=opencode modelID=deepseek-v4.1-flash-free session.id=ses_dd9d668eaffe74HfrvcqpwNWlc small=true agent=title mode=primary error.error="AI_RetryError: Failed after 3 attempts. Last error: Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go"
+timestamp=2026-11-29T07:17:29.816Z level=INFO run=df28653c message=cleanup prune=7.days

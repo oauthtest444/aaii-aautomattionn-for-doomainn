@@ -332,3 +332,19 @@
 - Wildcard `*.ui.com` 302s to `account.ui.com/login?redirect=<requested host/path>`;
   `redirect` stays on the requested `*.ui.com` host (external values nested/encoded).
   **No open redirect.**
+
+## 23. Session 36 — Zendesk `comment.html_body`/`collaborators` sub-question RESOLVED (negative)
+- Resolves the open sub-question from the `VULN-20261111-001` sink trace (whether raw
+  `html_body` could be injected via the account.svc BFF and delivered cross-user).
+- Bundle create call site sends only `{ticket_form_id, requester, tags, subject,
+  comment:{body}, custom_fields}`. `POST account.svc /zendesk/ticket` with
+  `comment.html_body` + `collaborators:[B]` → `400 BAD_REQUEST` (create quota 1).
+  `POST /zendesk/comment/{id}` is reCAPTCHA-gated (`400 reCAPTCHA token was not provided`)
+  before schema/ownership, so it cannot bypass the field normalization.
+- Decisive test as B (fresh create quota): `POST /zendesk/ticket` with `body` +
+  `html_body` + `collaborators:[A]` → `201` ticket `6186823`, but `description` = body,
+  `collaborator_ids:[]`, and the stored `html_body` is the escaped plain body
+  (`<b>`/`<img onerror>` absent). A read → `403`; A's list excludes it.
+- Cleanup: `PUT /zendesk/ticket/6186823/close` as B → `200`. **Not Vulnerable** (no raw
+  HTML storage, no collaborator/cross-user delivery). `VULN-20261111-001` stands.
+- Evidence: `result/server-side/account.ui.com/traffic/session36-htmlbody-collab.txt`.

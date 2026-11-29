@@ -949,3 +949,25 @@ No new confirmed high-impact vulnerability. `confirmed-vuln.txt` unchanged.
 - Status: **57 routes unchanged (42 done / 15 blocked)**. No new high-impact finding;
   `confirmed-vuln.txt` unchanged; no Discord notification.
 - Ledger: `result/server-side/account.ui.com/session35-ledger.md`.
+
+## Session 36 (2026-11-29T07:00Z) — Zendesk html_body/collaborators hypothesis closed (negative)
+- Build check: all builds unchanged (account `index-D7cQ-F1j.js` sha256 `f75b4c9c…303a`;
+  www `dpl=e1f4c3c3…`; activate `index-1CNh1WqS.js`; unifi `main-0.b06362b8…`; wildcard
+  `evil.ui.com` identical SPA). No new code.
+- **Zendesk `comment.html_body` + `collaborators` stored-XSS — RESOLVED (Not Vulnerable).**
+  Bundle create call site sends only `{ticket_form_id, requester, tags, subject,
+  comment:{body}, custom_fields}`. A create with `html_body`+`collaborators` -> `400`
+  (create quota 1 exhausted). Comment endpoint requires reCAPTCHA before schema/ownership.
+  Decisive B create with `body`+`html_body`+`collaborators:[A]` -> `201` ticket `6186823`,
+  but `description`=body, `collaborator_ids:[]`, and the stored `html_body` is the escaped
+  plain body (`<b>`/`<img onerror>` dropped). A read -> `403`, A not a collaborator.
+  Cleanup: `PUT /zendesk/ticket/6186823/close` -> `200`. The html-react-parser `html_body`
+  sink is unreachable with attacker-controlled raw HTML; no cross-user delivery.
+  Evidence: `result/server-side/account.ui.com/traffic/session36-htmlbody-collab.txt`.
+- Other probes (negative): SSO `2fa/backup` `405`, `2fa` `409 MFA_ALREADY_ENABLED`, `mfa`
+  `200` metadata, `settings` `200`, `picture` `200`, `OPTIONS 2fa/backup` `200`; Cloudaccess
+  SigV4 `ucore/backups`/`archived-backups` empty (`/backup` 404, hosts/sites/devices empty);
+  cross-account Zendesk ticket/comment/close `404`/`403`.
+- Status: **57 routes unchanged (42 done / 15 blocked)**. No new high-impact finding;
+  `confirmed-vuln.txt` unchanged; no Discord notification.
+- Ledger: `result/server-side/account.ui.com/session36-ledger.md`.

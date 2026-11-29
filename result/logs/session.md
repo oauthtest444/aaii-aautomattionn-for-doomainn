@@ -804,3 +804,32 @@ target: ui.com; model: deepseek-v4.1-flash-free; cwd: /home/runner/work/aaii-aau
   `confirmed-vuln.txt` unchanged; no Discord notification.
 - Ledger: result/server-side/account.ui.com/session35-ledger.md
 == session end 2026-11-28T20:05:00Z ==
+
+## Session 36 start 2026-11-29T07:00:14Z
+- Continuation (decision=preserved, target_hash 3353d9c6...). Session 36.
+- MCP chrome-devtools: available (about:blank selected).
+- Tool versions: opencode 1.19.6, node v22.23.5, python 3.14.4, google-chrome-stable present.
+- Build check: account.ui.com unchanged `index-D7cQ-F1j.js` (sha256 f75b4c9c...303a);
+  www.ui.com edge `dpl=e1f4c3c3...`; activate `index-1CNh1WqS.js`; unifi SPA
+  `main-0.b06362b8...`; wildcard `evil.ui.com` identical SPA. No new code.
+- Recovered A (UUID d8946fad-...) and B (UUID 7c5aab2b-...) sessions; A escalated to L2
+  via POST /api/sso/v1/user/self/login/level {"password":"Acd3423@#345"} -> 200.
+- SSO probes (negative): GET /user/self/2fa/backup -> 405; GET /user/self/2fa -> 409
+  MFA_ALREADY_ENABLED; GET /user/self/mfa -> 200 metadata; GET /user/self/settings -> 200;
+  GET /user/self/picture -> 200 account-cdn URL; OPTIONS /2fa/backup -> 200.
+- Cloudaccess SigV4 (creds via POST /create-credentials, region us-west-2, service
+  execute-api): GET /ucore/backups and /ucore/archived-backups -> 200 empty; /ucore/backup
+  -> 404; /api/v1/hosts, /api/v1/sites empty; /devices -> []. Empty self-owned tenant.
+- Cross-account Zendesk (B ticket 6133375): A GET /zendesk/ticket/6133375 -> 404,
+  /zendesk/tickets/6133375 -> 404, /zendesk/comments/6133375 -> 403, PUT close -> 403.
+- Zendesk `comment.html_body` + `collaborators` stored-XSS hypothesis RESOLVED (negative):
+  bundle create call site sends only `comment.body`; A create with html_body+collaborators
+  -> 400 (quota 1 exhausted); comment endpoint object probe -> 400 reCAPTCHA required;
+  decisive B create with body+html_body+collaborators -> 201 ticket 6186823 but
+  description=body, collaborator_ids=[], and stored html_body is escaped plain body only;
+  A cannot read it (403) and is not a collaborator. Cleanup: B PUT close 6186823 -> 200.
+  Not Vulnerable. Evidence: result/server-side/account.ui.com/traffic/session36-htmlbody-collab.txt
+- Route ledger unchanged **57 routes (42 done / 15 blocked)**. No new high-impact finding;
+  `confirmed-vuln.txt` unchanged; no Discord notification.
+- Ledger: result/server-side/account.ui.com/session36-ledger.md
+== session end 2026-11-29T07:09:00Z ==

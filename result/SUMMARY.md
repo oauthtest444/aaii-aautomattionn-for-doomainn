@@ -660,3 +660,27 @@
 - Route ledger unchanged: **57 routes (42 done / 15 blocked)**. No new confirmed high-impact
   finding; `confirmed-vuln.txt` unchanged; no Discord notification.
   Ledger: `result/server-side/account.ui.com/session35-ledger.md`.
+
+## Session 36 (2026-11-29T07:00Z; continuation, decision=preserved)
+- **Build check:** all builds unchanged (`account.ui.com` `index-D7cQ-F1j.js` sha256
+  `f75b4c9c…303a`; `www.ui.com` `dpl=e1f4c3c3…`; `activate.ui.com` `index-1CNh1WqS.js`;
+  `unifi.ui.com` `main-0.b06362b8…`; wildcard `evil.ui.com` identical SPA).
+- **Zendesk `comment.html_body` + `collaborators` stored-XSS — RESOLVED (Not Vulnerable).**
+  The bundle create call site sends only `{ticket_form_id, requester, tags, subject,
+  comment:{body}, custom_fields}`. A create with `html_body`+`collaborators` → `400`
+  (create quota 1 exhausted); the comment endpoint requires reCAPTCHA before
+  schema/ownership. The decisive B create with `body`+`html_body`+`collaborators:[A]` →
+  `201` ticket `6186823`, but `description`=body, `collaborator_ids:[]`, and the stored
+  `html_body` is the escaped plain body (`<b>`/`<img onerror>` dropped). A read → `403`
+  and A was not added as collaborator. Cleanup: `PUT /zendesk/ticket/6186823/close` →
+  `200`. The html-react-parser `html_body` sink is unreachable with attacker-controlled
+  raw HTML, and cross-user delivery is impossible here. Resolves the S35/S36 open
+  sub-question; `VULN-20261111-001` stands.
+  Evidence: `result/server-side/account.ui.com/traffic/session36-htmlbody-collab.txt`.
+- Other probes (negative): SSO `2fa/backup` `405`, `2fa` `409 MFA_ALREADY_ENABLED`, `mfa`
+  `200` metadata, `settings` `200`, `picture` `200`, `OPTIONS 2fa/backup` `200`; Cloudaccess
+  SigV4 `ucore/backups`/`archived-backups` empty (`/backup` 404, hosts/sites/devices empty);
+  cross-account Zendesk ticket/comment/close `404`/`403`.
+- Route ledger unchanged: **57 routes (42 done / 15 blocked)**. No new confirmed high-impact
+  finding; `confirmed-vuln.txt` unchanged; no Discord notification.
+  Ledger: `result/server-side/account.ui.com/session36-ledger.md`.

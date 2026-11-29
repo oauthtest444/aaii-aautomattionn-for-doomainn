@@ -1,0 +1,132 @@
+Session 36 — Zendesk html_body / collaborators stored-XSS hypothesis
+Timestamp: 2026-11-29T07:05Z–07:08Z (UTC)
+Assets: https://account.svc.ui.com (in scope), account.ui.com bundle assets/index-D7cQ-F1j.js
+Auth: A = tan.tiger5564@maildrop.cc (UUID d8946fad-2b8e-4cf0-82c5-5d955b57b829, L2);
+      B = overrated.chinchilla337@maildrop.cc (UUID 7c5aab2b-e568-40de-a7a5-ec27df1db94b)
+Test-owned accounts only. No real-user data.
+
+------------------------------------------------------------
+1) Bundle call site (source of truth for accepted shape)
+------------------------------------------------------------
+account index-D7cQ-F1j.js, Zendesk create form (Jat/qZ onSubmit):
+  let t=Lat(i), s=[Gat]; a===nE.ORG_OWNER&&s.push(Tat);
+  let l={ticket_form_id:c, requester:t, tags:s, subject:Iat(e.form,e.description),
+         comment:{body:e.description},
+         custom_fields:[{id:31131569689239,value:e.form??``}]};
+  await o(l)
+Constants: ZENDESK_FALLBACK_FORM_KEY=31131542026135, Gat=`ticket-fallback`, Tat=`org-account`.
+=> The UI sends comment.body only; it never sends html_body or collaborators.
+
+Sink trace (only 1 html_body occurrence in bundle, offset ~6382756):
+  uRt=e=>{let{author_type,created_at,author_name,html_body:i,attachments}=e; ...
+    ...children:(0,I.jsx)(K,{color:`text-2`,children:oRt(i)}) ...}
+  oRt = html-react-parser default (domToReact).
+  html-react-parser attributesToProps (offset ~6372165): possibleStandardNames has
+  no event-handler keys (`onerror`/`onclick`/`onload` absent); unknown attributes are
+  preserved via PRESERVE_CUSTOM_ATTRIBUTES (React>=16 => true). So even a raw
+  html_body would pass `onerror` as a custom DOM attribute. This is only reachable
+  if raw html_body can be stored, which the proxy prevents (below).
+
+------------------------------------------------------------
+2) A create with html_body + collaborators -> 400 (schema rejected)
+------------------------------------------------------------
+POST https://account.svc.ui.com/zendesk/ticket
+Cookie: UBIC_AUTH=<A L2>
+Content-Type: application/json
+Origin: https://account.ui.com
+Body:
+  {"ticket_form_id":31131542026135,
+   "requester":{"email":"tan.tiger5564@maildrop.cc","name":"OpenCodeTest"},
+   "tags":["ticket-fallback","open-code-test"],
+   "subject":"S36 html_body render probe",
+   "comment":{"html_body":"<div>S36MARK-<b>bold</b><img src=x onerror=\"document.title='S36XSS'\"></div>"},
+   "custom_fields":[{"id":31131569689239,"value":"S36 html_body probe"}],
+   "collaborators":[{"email":"overrated.chinchilla337@maildrop.cc","name":"OpenCodeTestB"}]}
+Response:
+  HTTP/2 400
+  x-ratelimit-limit: 1
+  x-ratelimit-remaining: 0
+  x-ratelimit-reset: 1795940263
+  {"code":"BAD_REQUEST","message":"Invalid input, please check and try again."}
+No ticket persisted (A list unchanged).
+
+------------------------------------------------------------
+3) A comment-endpoint schema probe (object comment) -> captcha gate
+------------------------------------------------------------
+POST https://account.svc.ui.com/zendesk/comment/6138711
+Body: {"comment":{"html_body":"<b>S36PROBE</b>"}}
+Response:
+  HTTP/2 400
+  x-ratelimit-limit: 10
+  x-ratelimit-remaining: 9
+  x-ratelimit-reset: 1795936099
+  {"code":"BAD_REQUEST","message":"Invalid input, reCAPTCHA token was not provided"}
+=> Comment writes are reCAPTCHA-gated before schema/ownership; cannot be used to
+   bypass the create-side field normalization.
+
+------------------------------------------------------------
+4) Decisive test: B create with body + html_body + collaborators (201)
+------------------------------------------------------------
+POST https://account.svc.ui.com/zendesk/ticket
+Cookie: UBIC_AUTH=<B>
+Body:
+  {"ticket_form_id":31131542026135,
+   "requester":{"email":"overrated.chinchilla337@maildrop.cc","name":"test-account-b"},
+   "tags":["ticket-fallback","open-code-test"],
+   "subject":"S36 html_body collab probe BtoA",
+   "comment":{"body":"plain fallback S36MARKB",
+              "html_body":"<div>S36MARKB-<b>bold</b><img src=x onerror=\"document.title='S36XSSB'\"></div>"},
+   "custom_fields":[{"id":31131569689239,"value":"S36 html_body probe"}],
+   "collaborators":[{"email":"tan.tiger5564@maildrop.cc","name":"OpenCodeTest"}]}
+Response:
+  HTTP/2 201
+  x-ratelimit-limit: 1
+  x-ratelimit-remaining: 0
+  x-ratelimit-reset: 1795940384
+  {"ticket":{"id":6186823,"status":"new","subject":"S36 html_body collab probe BtoA",
+   "description":"plain fallback S36MARKB","requester_id":44644404389911,
+   "collaborator_ids":[],"email_cc_ids":[],
+   "custom_fields":[{"id":7081318973463,"value":null}],
+   "created_at":"2026-11-29T07:07:44Z"}}
+Observations:
+  - description = comment.body (plain); html_body NOT used.
+  - collaborator_ids = [] : the collaborators array was ignored.
+  - custom_fields returned a server-chosen id (7081318973463, value null);
+    the client-supplied custom_fields id (31131569689239) was not applied.
+=> The proxy rebuilds the Zendesk request from a fixed field allowlist.
+
+------------------------------------------------------------
+5) Stored comment read-back (B) and cross-account check (A)
+------------------------------------------------------------
+GET https://account.svc.ui.com/zendesk/comments/6186823   (B) -> 200
+  description: "plain fallback S36MARKB"
+  collaborator_ids: []
+  comment 45387081572247:
+    body:      "plain fallback S36MARKB"
+    html_body: "<div class=\"zd-comment\" dir=\"auto\"><p dir=\"auto\">plain fallback S36MARKB</p></div>"
+  => Raw <b>/<img onerror> from the supplied html_body is absent; only the escaped
+     plain body is stored/rendered. No stored XSS.
+
+GET https://account.svc.ui.com/zendesk/comments/6186823   (A) -> 403
+  {"code":"FORBIDDEN","message":"Not allowed to perform action"}
+GET https://account.svc.ui.com/zendesk/tickets?page=0       (A) -> 200
+  totalTickets:1 (only A's own 6138711); 6186823 not visible.
+  => No cross-account delivery: A was not added as collaborator.
+
+------------------------------------------------------------
+6) Cleanup
+------------------------------------------------------------
+PUT https://account.svc.ui.com/zendesk/ticket/6186823/close  (B) -> 200
+  {"ticket":{"id":"6186823","status":"Closed", ...}}
+GET /zendesk/tickets?page=0 (B) -> {"tickets":[],"totalTickets":0}
+
+------------------------------------------------------------
+Conclusion
+------------------------------------------------------------
+account.svc.ui.com normalizes ticket creation to the UI's field set: only
+comment.body is stored (Zendesk-escaped) and collaborators are ignored. There is
+no way to set raw html_body or to attach a second user to the ticket through this
+endpoint, so the html-react-parser `html_body` sink is not reachable with
+attacker-controlled raw HTML and cross-user delivery is impossible here.
+Status: Not Vulnerable. No confirmed-vuln entry; no Discord notification.
+Resolves the Session 35/36 open sub-question about comment.html_body + collaborators.
