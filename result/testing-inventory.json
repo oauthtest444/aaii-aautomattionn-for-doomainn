@@ -404,6 +404,54 @@
       "status": "done",
       "javascript": [],
       "notes": "Session 38: empty response; no results page/reflection. Not Vulnerable."
+    },
+    {
+      "url": "https://ui.com/cloud-gateways/resource-calculator",
+      "status": "done",
+      "javascript": [],
+      "notes": "S39: sitemap reflected-param screen (0 raw) + redirect probe (none); static calculator, no URL source->sink. Not Vulnerable."
+    },
+    {
+      "url": "https://ui.com/partner-hub",
+      "status": "done",
+      "javascript": [],
+      "notes": "S39: reflected-param + redirect screen; no sink. Not Vulnerable."
+    },
+    {
+      "url": "https://ui.com/site-support",
+      "status": "done",
+      "javascript": [],
+      "notes": "S39: reflected-param + redirect screen; no sink. Not Vulnerable."
+    },
+    {
+      "url": "https://ui.com/trust-center",
+      "status": "done",
+      "javascript": [],
+      "notes": "S39: reflected-param + redirect screen; no sink. Not Vulnerable."
+    },
+    {
+      "url": "https://ui.com/whats-new",
+      "status": "done",
+      "javascript": [],
+      "notes": "S39: reflected-param + redirect screen; no sink. Not Vulnerable."
+    },
+    {
+      "url": "https://www.ui.com/training/become-trainer",
+      "status": "done",
+      "javascript": [],
+      "notes": "S39: query marker percent-encoded (no raw reflection); no open redirect. Not Vulnerable."
+    },
+    {
+      "url": "https://www.ui.com/eula/",
+      "status": "done",
+      "javascript": [],
+      "notes": "S39: query marker percent-encoded in legacy template (like S38 www); no breakout. Not Vulnerable."
+    },
+    {
+      "url": "https://www.ui.com/legal/",
+      "status": "done",
+      "javascript": [],
+      "notes": "S39: query marker percent-encoded; no breakout. Not Vulnerable."
     }
   ],
   "javascript": [
@@ -1387,6 +1435,30 @@
       "url": "https://www.ui.com/compliance/",
       "auth": false,
       "observations": "Session 38: same encoded reflection. Not Vulnerable"
+    },
+    {
+      "method": "POST",
+      "url": "https://sso.ui.com/api/sso/v1/idp/login-result",
+      "auth": false,
+      "observations": "S39: {}, arbitrary, empty, and URL-like state -> 400 STATE_MISSING. State is server-issued; no state-less login or next open redirect. Not Vulnerable."
+    },
+    {
+      "method": "POST",
+      "url": "https://sso.ui.com/api/sso/v1/user",
+      "auth": false,
+      "observations": "S39: DRF 'Create User' (allow POST,OPTIONS); requires _ubiquiti_private_key + captcha + apple_devicecheck_token -> same captcha gate as /api/sso/v2/users. Not Vulnerable."
+    },
+    {
+      "method": "GET",
+      "url": "https://account.svc.ui.com/{zendesk/*,chat/queue}",
+      "auth": false,
+      "observations": "S39: unauth sweep -> 401; /chat/messaging/jwt,/user,/self,/health,/status,/config,/settings,/api,/openapi.json 404; /docs 403. No unauth data endpoint. Not Vulnerable."
+    },
+    {
+      "method": "GET",
+      "url": "https://www.ui.com/sitemap.xml + 82 URLs",
+      "auth": false,
+      "observations": "S39: all 82 sitemap URLs screened with ?ocs39=\"><svg/onload=...> -> 0 raw reflections (8 legacy Django pages percent-encode). 9 dynamic routes redirect-probed -> none. Not Vulnerable."
     }
   ],
   "listeners": [

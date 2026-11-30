@@ -63,3 +63,10 @@
 - `images.svc.ui.com/?u=` image proxy remains a `*.svc.ui.com` host outside the
   approved component list; observed only, not tested (recorded in
   `result/out-of-scope.txt`). No scope expansion performed.
+
+## Session 39 scope notes
+- Builds unchanged; no new code or route. Re-verified scope stays `ui.com` apex,
+  `www.ui.com`, `account.ui.com`, and the tested in-scope API hosts (`sso.ui.com`,
+  `account.svc.ui.com`). Bounded unauth discovery only; no scope expansion.
+- www.ui.com live `sitemap.xml` (82 URLs) screened for reflected params and redirects
+  (in-scope marketing microsite, unauthenticated GETs only).

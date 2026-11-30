@@ -736,3 +736,23 @@
 - No new confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord
   notification. Evidence: `result/client-side/www.ui.com/support-warranty/`,
   `result/server-side/www.ui.com/session38-ledger.md`.
+
+## Session 39 additions (2026-11-30T07:48Z)
+- Builds unchanged vs S33-S38: `account.ui.com` `assets/index-D7cQ-F1j.js`
+  sha256 `f75b4c9c...303a`; `www.ui.com` `dpl=d6fbc335...`; no new code.
+- Live SPA route table = 39 `path:` literals, all already in the inventory. No new route.
+- Bounded unauth discovery (`sso.ui.com`, 52 paths; `account.svc.ui.com`, 17 paths)
+  found no unauthenticated data endpoint and no API root. `POST /api/sso/v1/user`
+  ("Create User") is captcha/attestation-gated like `/api/sso/v2/users` (no new
+  registration path).
+- `POST /api/sso/v1/idp/login-result`: all malformed/arbitrary `state` -> `400
+  STATE_MISSING`; state is server-issued, no state-less login/open redirect.
+- Host-header/XFH not reflected; CORS unchanged (only `https://*.ui.com` reflected
+  with credentials; still no attacker-controlled origin).
+- www.ui.com: all 82 live `sitemap.xml` URLs screened with a reflected-XSS marker
+  (`?ocs39="><svg/onload=...>`) -> 0 raw reflections (8 legacy pages encode it).
+  9 dynamic routes probed with `redirect`/`next`/`url`/`return_to` -> no off-site
+  `Location`/meta-refresh.
+- Route ledger unchanged: 64 inventory routes (49 done / 15 blocked).
+- `result/confirmed-vuln.txt`: no entries. No high-impact XSS/CSTI/IDOR/BAC/open-redirect
+  confirmed; no Discord notification sent (notification bar not met).

@@ -1016,3 +1016,37 @@ No new confirmed high-impact vulnerability. `confirmed-vuln.txt` unchanged.
   no Discord notification.
 - Evidence: `result/client-side/www.ui.com/support-warranty/` and
   `result/server-side/www.ui.com/` (session38 ledger + traffic).
+
+## Session 39 (2026-11-30T07:48Z) — builds unchanged; route/param completeness checks, no new finding
+- Build check: `account.ui.com` `assets/index-D7cQ-F1j.js` sha256
+  `f75b4c9c...303a` (same as S33-S38); `www.ui.com` `dpl=d6fbc335...` (same stable
+  deploy); account last-modified 2026-11-27T16:41Z. No new code.
+- Extracted the live SPA route table (backtick `path:` literals): **39 route paths**,
+  all already present in `result/inventory/routes.md` — no undiscovered route.
+- Bounded unauth endpoint discovery on `sso.ui.com` (52 path probes, one GET each,
+  no fuzzing): only `/api/sso/v1/user` (DRF "Create User", `allow: POST, OPTIONS`)
+  and `/api/sso/v1/user/self` (401) resolve; all others 404/405. `POST /api/sso/v1/user`
+  is captcha/attestation-gated exactly like `/api/sso/v2/users` (`_ubiquiti_private_key`,
+  `captcha`, `apple_devicecheck_token` required) -> no new registration path.
+  No DRF API root exposed (`/api/`, `/api/sso/`, `/api/sso/v1/`, `/api/sso/v2/` -> 404).
+- `POST /api/sso/v1/idp/login-result` state handling: `{}`, arbitrary, empty, and
+  URL-like `state` all -> `400 STATE_MISSING` ("Login state missing or malformed").
+  State is server-issued; no state-less/token-less login or `next` open redirect.
+- `account.svc.ui.com` unauth sweep (17 paths): all `/zendesk/*` + `/chat/queue` 401,
+  `/chat/messaging/jwt` 404, others 404, `/docs` 403. No unauthenticated data endpoint.
+- Host-header / XFH reflection: `account.ui.com` XFH/X-Host/X-Forwarded-Server not
+  reflected (S3 static, 0 markers); `sso.ui.com` spoofed `Host` -> CloudFront `403`,
+  XFH not reflected. CORS unchanged (only `https://*.ui.com` reflected w/ credentials;
+  `ui.com.evil.com`, `null`, `http://` rejected) — still needs attacker-controlled
+  `*.ui.com` origin.
+- www.ui.com live `sitemap.xml` = 82 URLs. Bounded reflected-parameter screen of all
+  82 with `?ocs39="><svg/onload=...>` -> **0 raw reflections** (8 legacy Django pages
+  percent-encode the marker; `/training/become-trainer` also encodes). Open-redirect
+  probe of 9 dynamic routes with `redirect`/`next`/`url`/`return_to` -> no `Location`/
+  meta-refresh to `evil.example`, no reflection.
+- Status: **64 inventory routes unchanged (49 done / 15 blocked)**; no new high-impact
+  finding; `confirmed-vuln.txt` unchanged; no Discord notification.
+- Evidence: `result/server-side/account.ui.com/traffic/session39-discovery.txt`,
+  `session39-headers.txt`, `session39-idp.txt`, `session39-accountsvc.txt`,
+  `result/client-side/www.ui.com/traffic/session39-sitemap-reflect.txt`,
+  `session39-redirect-probe.txt`.

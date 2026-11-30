@@ -885,3 +885,20 @@ target: ui.com; model: deepseek-v4.1-flash-free; cwd: /home/runner/work/aaii-aau
   notification. Route ledger 57 approved routes (42 done/15 blocked) + 7 legacy www
   routes done; testing-inventory 64 routes / 120 endpoints / 7 flows.
 == session end 2026-11-29T20:26:00Z ==
+
+## Session 39 start 2026-11-30T07:48:42Z
+- Continuation (decision=preserved, target_hash 3353d9c6...). Session 39.
+- CWD repo root; runtime dirs ensured. Tools: opencode 1.19.6, curl 8.18.0, git 2.56.1,
+  node v22.23.5, python3 3.14.4; Chrome 158.0.8127.88 DevTools at http://127.0.0.1:9222
+  (chrome-devtools MCP list_pages -> about:blank).
+- Build check: account.ui.com `assets/index-D7cQ-F1j.js` sha256 f75b4c9c...303a (same as
+  S33-S38); www.ui.com dpl=d6fbc335af54cb2739a6c9ebd9f765dc52426e14 (S34 deploy, same);
+  Chrome live. No new code.
+- Session 39 work: live SPA route table 39 paths (all known); bounded unauth discovery
+  on sso.ui.com (52) + account.svc.ui.com (17) -> no unauth data/API root; POST
+  /api/sso/v1/user "Create User" captcha-gated; idp/login-result malformed state ->
+  400 STATE_MISSING; host/XFH not reflected; CORS unchanged; www sitemap 82 URLs
+  reflected-XSS screened (0 raw) + 9 redirect probes (none); account.svc all 401/404.
+- Status: 64 inventory routes (49 done / 15 blocked); no new high-impact finding;
+  confirmed-vuln.txt unchanged; no Discord notification.
+== session end 2026-11-30T07:56:00Z ==

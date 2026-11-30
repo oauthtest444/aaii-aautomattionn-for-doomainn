@@ -1,0 +1,18 @@
+# Session 39 account.svc unauth sweep 2026-11-30T07:54:30Z
+401    /zendesk/user                      {"code":"UNAUTHORIZED","message":"Failed to authorize request"}
+401    /zendesk/tickets                   {"code":"UNAUTHORIZED","message":"Failed to authorize request"}
+401    /zendesk/tickets/closed            {"code":"UNAUTHORIZED","message":"Failed to authorize request"}
+401    /zendesk/tickets/ccd               {"code":"UNAUTHORIZED","message":"Failed to authorize request"}
+401    /zendesk/comments/1                {"code":"UNAUTHORIZED","message":"Failed to authorize request"}
+401    /zendesk/ticket/1                  {"code":"UNAUTHORIZED","message":"Failed to authorize request"}
+404    /chat/messaging/jwt                {"message":"Not found"}
+401    /chat/queue                        {"code":"UNAUTHORIZED","message":"Failed to authorize request"}
+404    /user                              {"message":"Not found"}
+404    /self                              {"message":"Not found"}
+404    /health                            {"message":"Not found"}
+404    /status                            {"message":"Not found"}
+404    /config                            {"message":"Not found"}
+404    /settings                          {"message":"Not found"}
+404    /api                               {"message":"Not found"}
+404    /openapi.json                      {"message":"Not found"}
+403    /docs                              <html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!

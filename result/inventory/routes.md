@@ -123,3 +123,12 @@ Discovered from route config in `assets/index-BAUIMHQa.js`.
 | `/newsletters/` | done | legacy Django; GET 200 sets `csrftoken`; POST without CSRF -> 403. Not Vulnerable |
 | `/wafflejs` | done | static feature-flag JS (constants only) |
 | `/search/` | done | empty response; no results page / no reflection |
+
+## www.ui.com Sitemap completeness (Session 39)
+- Live `sitemap.xml` lists 82 URLs; the live account SPA route table (backtick `path:`
+  literals) is 39 paths — all already inventoried.
+- All 82 www sitemap URLs were reflected-parameter screened (`?ocs39="><svg/onload=...>`):
+  0 raw reflections (legacy Django pages percent-encode).
+- Additional routes verified no-sink (reflected-param + open-redirect probe): `/training/become-trainer`,
+  `/eula/`, `/legal/`, `/partner-hub`, `/site-support`, `/trust-center`, `/whats-new`,
+  `/cloud-gateways/resource-calculator`.
