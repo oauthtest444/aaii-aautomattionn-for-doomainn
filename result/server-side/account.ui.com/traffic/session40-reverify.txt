@@ -1,0 +1,65 @@
+Session 40 (2026-12-01T01:45Z) — continuation re-verification (builds unchanged)
+================================================================================
+
+Scope: ui.com (account.ui.com, sso.ui.com, account.svc.ui.com, www.ui.com).
+Authenticated as test Account A (tan.tiger5564@maildrop.cc, uuid
+d8946fad-2b8e-4cf0-82c5-5d955b57b829) via password -> email OTP (maildrop) ->
+POST /api/sso/v1/login/2fa -> UBIC_AUTH; GET /api/sso/v1/user/self -> 200.
+
+Build check
+-----------
+GET https://account.ui.com/login
+  server: AmazonS3
+  last-modified: Fri, 27 Nov 2026 16:41:42 GMT
+  script: /assets/index-D7cQ-F1j.js
+  sha256(asset) = f75b4c9c740a61e5794cd7a707e81d17dad65972fe8349a39c3da8fa82fd303a
+  (7,279,731 B) — identical to Sessions 33-39; no new code.
+
+GET https://www.ui.com/
+  dpl=b1fe294d1888dcd6095127bd6b12bcccf9f29471  (NEW deploy id vs S34-39 dpl=d6fbc335…)
+  All 36 initial /_next/static/chunks/*.js were downloaded and SHA-256 compared to
+  the Session 34 manifest: 36/36 byte-identical (0 changed, 0 new) -> new deploy id,
+  no code change.
+
+CORS re-verification (known Unresolved class, unchanged)
+--------------------------------------------------------
+OPTIONS https://sso.ui.com/api/sso/v1/user/self  (preflight, requested POST + content-type)
+  Origin: https://evil.ui.com     -> ACAO: https://evil.ui.com  ; ACAC: true
+  Origin: https://account.ui.com  -> ACAO: https://account.ui.com ; ACAC: true
+  Origin: https://ui.com.evil.com -> (no ACAO)
+  Origin: https://evilui.com      -> (no ACAO)
+  Origin: http://evil.ui.com      -> (no ACAO)
+  Origin: null                    -> (no ACAO)
+  Origin: https://ui.com.         -> (no ACAO)
+  => Only well-formed https *.ui.com origins are reflected with credentials. Still
+     requires an attacker-controlled *.ui.com origin; none identified (S5/S22/S25).
+
+OPTIONS https://account.svc.ui.com/zendesk/user (Origin: https://evil.ui.com)
+  HTTP/2 403  (strict: only https://account.ui.com; no CORS reflection) — unchanged.
+
+Settings mass-assignment re-check (A, authenticated)
+----------------------------------------------------
+PATCH https://sso.ui.com/api/sso/v1/user/self/settings
+  body: {"twofa_enabled":false,"is_verified":false,"role":"admin","roles":["admin"],
+         "is_admin":true,"accounts":{"lithium":"x"}}
+  -> HTTP 200 (settings echo, security fields not present/unchanged)
+
+GET https://sso.ui.com/api/sso/v1/user/self (re-read persisted state)
+  -> HTTP 200
+     uuid=d8946fad-2b8e-4cf0-82c5-5d955b57b829
+     is_verified=True
+     twofa_enabled=True
+     username=testttt12
+     email=tan.tiger5564@maildrop.cc
+  => privilege/verification/MFA fields ignored. Not Vulnerable (same as S10/S29).
+
+Device metadata re-check (A)
+----------------------------
+GET https://sso.ui.com/api/sso/v1/user/self/device -> HTTP 200
+  {"device_id":"784267ed-165a-4487-988c-fc7585c6aa21","device_name":"",
+   "device_model":"<Chrome/Linux UA>","user_agent":"<Chrome/Linux UA>",
+   "simplified_agent":{"is_ui_product":false,"os":"Linux","agent":"Chrome","console":null}}
+  device_id is the server-issued pending device for the current session; no cross-user
+  control (same as S35).
+
+Result: no new confirmed high-impact finding. confirmed-vuln.txt unchanged.

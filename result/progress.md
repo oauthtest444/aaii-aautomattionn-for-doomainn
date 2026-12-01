@@ -1050,3 +1050,21 @@ No new confirmed high-impact vulnerability. `confirmed-vuln.txt` unchanged.
   `session39-headers.txt`, `session39-idp.txt`, `session39-accountsvc.txt`,
   `result/client-side/www.ui.com/traffic/session39-sitemap-reflect.txt`,
   `session39-redirect-probe.txt`.
+
+## Session 40 (2026-12-01T01:45Z) — builds unchanged; no new surface, no new finding
+- Build check: `account.ui.com` `assets/index-D7cQ-F1j.js` sha256
+  `f75b4c9c...303a` (same as S33-S39). `www.ui.com` new deploy id `dpl=b1fe294d...`
+  but all 36 initial chunks byte-identical to the S34 manifest (0 changed, 0 new).
+  Account bundle sink counts unchanged (23 innerHTML / 18 dangerouslySetInnerHTML /
+  0 eval/Function/document.write/insertAdjacentHTML/srcdoc); only app-level parser is
+  the escaped Zendesk `html_body`.
+- Fresh A email-OTP login -> `UBIC_AUTH`; `/user/self` `200`.
+- Re-verification (negative): CORS Origin matrix (only `https://*.ui.com` reflected
+  with credentials; suffix/http/null/trailing-dot rejected); `account.svc` CORS strict
+  `403`; `PATCH /user/self/settings` mass-assignment ignored (persisted
+  `twofa_enabled:true`/`is_verified:true`); `/user/self/device` server-issued only.
+- Status: **64 inventory routes unchanged (49 done / 15 blocked)**; no new high-impact
+  finding; `confirmed-vuln.txt` unchanged; no Discord notification.
+- Evidence: `result/server-side/account.ui.com/traffic/session40-reverify.txt`,
+  `result/server-side/account.ui.com/session40-ledger.md`,
+  `result/client-side/www.ui.com/home/javascript/manifest-session40.md`.

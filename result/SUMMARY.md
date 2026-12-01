@@ -756,3 +756,28 @@
 - Route ledger unchanged: 64 inventory routes (49 done / 15 blocked).
 - `result/confirmed-vuln.txt`: no entries. No high-impact XSS/CSTI/IDOR/BAC/open-redirect
   confirmed; no Discord notification sent (notification bar not met).
+
+## Session 40 (2026-12-01T01:45Z; continuation, decision=preserved)
+- **Build check:** `account.ui.com` `assets/index-D7cQ-F1j.js` sha256
+  `f75b4c9c...303a` (unchanged since S33; last-modified 2026-11-27T16:41Z).
+  `www.ui.com` served a **new Vercel deploy id** `dpl=b1fe294d...` (vs `d6fbc335...`)
+  but all 36 initial `/_next/static/chunks/*.js` are **byte-identical** to the S34
+  manifest (36/36 same SHA-256; 0 changed, 0 new) -> new deploy id, no code change.
+  Sink recount on the served account bundle unchanged (innerHTML 23,
+  dangerouslySetInnerHTML 18, eval/Function/document.write/insertAdjacentHTML/srcdoc/
+  outerHTML 0). Only app-level HTML parser remains the Zendesk `html_body`
+  html-react-parser (server-escaped; VULN-20261111-001 stays Not Vulnerable).
+- **Fresh A email-OTP login** (password -> `499`, maildrop OTP -> `/login/2fa` ->
+  `UBIC_AUTH`); `/user/self` `200`.
+- **Re-verification (negative):** `OPTIONS sso /api/sso/v1/user/self` reflects only
+  well-formed `https://*.ui.com` origins with `ACAC:true` (`ui.com.evil.com`,
+  `evilui.com`, `http://`, `null`, trailing-dot all rejected); `account.svc` CORS is
+  strict (`403` for `evil.ui.com`); `PATCH sso /user/self/settings` mass-assignment
+  of `twofa_enabled`/`is_verified`/`role`/`roles`/`is_admin`/`accounts` returns `200`
+  but persisted posture is unchanged (`twofa_enabled:true`, `is_verified:true`);
+  `GET /user/self/device` returns only the server-issued session device.
+- Route ledger unchanged: **64 inventory routes (49 done / 15 blocked)**. No new
+  confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord
+  notification. Evidence: `result/server-side/account.ui.com/traffic/session40-reverify.txt`,
+  `result/client-side/www.ui.com/home/javascript/manifest-session40.md`,
+  `result/server-side/account.ui.com/session40-ledger.md`.

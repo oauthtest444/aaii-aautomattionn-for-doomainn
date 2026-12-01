@@ -902,3 +902,26 @@ target: ui.com; model: deepseek-v4.1-flash-free; cwd: /home/runner/work/aaii-aau
 - Status: 64 inventory routes (49 done / 15 blocked); no new high-impact finding;
   confirmed-vuln.txt unchanged; no Discord notification.
 == session end 2026-11-30T07:56:00Z ==
+
+## Session 40 start 2026-12-01T01:44:46Z
+- Continuation (decision=preserved, target_hash 3353d9c6...). Session 40.
+- CWD repo root; runtime dirs ensured. Tools: opencode 1.19.6, curl 8.18.0, git 2.56.1,
+  node v22.23.5, npx 10.9.9, python3; Chrome 158.0.8127.88 DevTools at
+  http://127.0.0.1:9222 (chrome-devtools MCP list_pages -> about:blank).
+- Build check: account.ui.com `assets/index-D7cQ-F1j.js` sha256 f75b4c9c...303a
+  (7,279,731 B; same as S33-S39); www.ui.com NEW deploy id dpl=b1fe294d... but all
+  36 initial chunks byte-identical to the S34 manifest (0 changed, 0 new) -> no new
+  code. Sink recount unchanged (innerHTML 23, dangerouslySetInnerHTML 18,
+  eval/Function/document.write/srcdoc/insertAdjacentHTML 0).
+- Fresh A email-OTP login (password -> 499, maildrop OTP -> /login/2fa -> UBIC_AUTH);
+  /user/self 200.
+- New bounded re-verification: CORS Origin matrix on sso (only well-formed
+  https://*.ui.com reflected w/ credentials; suffix/http/null/trailing-dot rejected);
+  account.svc CORS strict 403; PATCH /user/self/settings mass-assignment
+  (twofa_enabled/is_verified/role/roles/is_admin/accounts) ignored (persisted posture
+  unchanged); GET /user/self/device returns server-issued session device only.
+- No new confirmed high-impact finding; confirmed-vuln.txt unchanged; no Discord
+  notification. Route ledger unchanged: 64 inventory routes (49 done / 15 blocked).
+  Evidence: result/server-side/account.ui.com/traffic/session40-reverify.txt,
+  result/client-side/www.ui.com/home/javascript/manifest-session40.md.
+== session end 2026-12-01T01:55:00Z ==

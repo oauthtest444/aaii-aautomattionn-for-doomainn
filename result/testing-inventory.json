@@ -1459,6 +1459,12 @@
       "url": "https://www.ui.com/sitemap.xml + 82 URLs",
       "auth": false,
       "observations": "S39: all 82 sitemap URLs screened with ?ocs39=\"><svg/onload=...> -> 0 raw reflections (8 legacy Django pages percent-encode). 9 dynamic routes redirect-probed -> none. Not Vulnerable."
+    },
+    {
+      "method": "OPTIONS/PATCH",
+      "url": "https://sso.ui.com/api/sso/v1/user/self[/settings]",
+      "auth": "A/none",
+      "observations": "S40 re-verify: CORS reflects only well-formed https://*.ui.com with credentials (suffix/http/null/trailing-dot rejected); PATCH settings mass-assignment of twofa_enabled/is_verified/role/roles/is_admin/accounts -> 200 but persisted posture unchanged; GET /user/self/device server-issued session device only. Not Vulnerable."
     }
   ],
   "listeners": [
@@ -1494,5 +1500,13 @@
       "status": "not-vulnerable",
       "notes": "library"
     }
-  ]
+  ],
+  "last_session": {
+    "session": 40,
+    "date": "2026-12-01T01:45:00Z",
+    "build": "account index-D7cQ-F1j.js sha256 f75b4c9c...303a; www 36 chunks identical to S34 (dpl=b1fe294d)",
+    "result": "no new confirmed high-impact finding",
+    "routes_done": 49,
+    "routes_blocked": 15
+  }
 }

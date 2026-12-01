@@ -34,3 +34,9 @@
 | https://unifi.ui.com/main-0.b06362b80fbfc61f.js | d2ea5d543f196b3834a8ab78d33ff8418a9b6aa761ee3518e985e41defc5d048 | unchanged from Session 30/31/32 |
 | https://unifi.ui.com/main-7.8d401a13358c5b3e.js | 43cafdad00fb552b476909e0f65faecece40dc65aa3c88cbeb450be7c5c0658a | unchanged |
 | https://www.ui.com/ (Next.js) | dpl=e1f4c3c34668db11c8c0f1d5e0bd0c3e76f6ce60 | unchanged |
+
+## Session 40 (2026-12-01) — no code delta
+| URL | SHA-256 / id | Notes |
+|-----|--------------|-------|
+| https://account.ui.com/assets/index-D7cQ-F1j.js | f75b4c9c740a61e5794cd7a707e81d17dad65972fe8349a39c3da8fa82fd303a | unchanged since S33-S39 (7,279,731 B); sink recount identical (innerHTML 23, dangerouslySetInnerHTML 18, eval/Function/document.write/insertAdjacentHTML/srcdoc/outerHTML 0, DOMPurify 0) |
+| https://www.ui.com/ (Next.js) | dpl=b1fe294d1888dcd6095127bd6b12bcccf9f29471 | NEW deploy id, but all 36 initial chunks byte-identical to the S34 manifest (0 changed, 0 new) -> no code change |
