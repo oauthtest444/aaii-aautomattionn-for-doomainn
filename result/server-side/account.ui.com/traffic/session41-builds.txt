@@ -1,0 +1,19 @@
+Session 41 build check — 2026-12-02T01:59Z..02:02Z
+
+account.ui.com
+  served: /assets/index-D-5vDsy0.js  7277647 B  sha256 0c2076d214acea6288930a28cdf17cb6d2126d8604dd9803158b9518891c68ea
+  prior : /assets/index-D7cQ-F1j.js  7279731 B  sha256 f75b4c9c740a61e5794cd7a707e81d17dad65972fe8349a39c3da8fa82fd303a
+  API path literals: 104 -> 104 (same set)
+  route path literals: 43 -> 43 (same set)
+  sinks: innerHTML 23 / dangerouslySetInnerHTML 18 / eval 0 / Function 0 /
+         document.write 0 / insertAdjacentHTML 0 / srcdoc 0 / outerHTML 0
+  verdict: dependency rebuild only, no new code
+
+www.ui.com
+  deploy id: dpl=82699111b7557ea78b021f3f0e4f43b15ddd24b6
+  36 initial /_next/static/chunks/*.js -> all byte-identical to Session 34 manifest
+  (0 changed, 0 new) => no new www code
+
+activate.ui.com: assets/index-1CNh1WqS.js (unchanged, last-modified 2026-10-26)
+unifi.ui.com: 302 https://account.ui.com/login?redirect=https%3A%2F%2Funifi.ui.com%2F
+evil.ui.com (wildcard): 302 https://account.ui.com/login?redirect=https%3A%2F%2Fevil.ui.com%2F

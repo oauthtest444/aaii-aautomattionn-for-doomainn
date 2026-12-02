@@ -563,6 +563,12 @@
       "sha256": "f75b4c9c740a61e5794cd7a707e81d17dad65972fe8349a39c3da8fa82fd303a",
       "tested": true,
       "notes": "Session 33 current build (7,279,731 B): 116 API path literals + sink counts identical to index-CGj0vhTX.js; string diff is minifier variable renames only -> dependency rebuild, no new surface."
+    },
+    {
+      "url": "https://account.ui.com/assets/index-D-5vDsy0.js",
+      "sha256": "0c2076d214acea6288930a28cdf17cb6d2126d8604dd9803158b9518891c68ea",
+      "tested": true,
+      "notes": "Session 41 build delta: 104 API path literals + 43 route path literals identical to index-D7cQ-F1j.js; sink counts identical (innerHTML 23, dangerouslySetInnerHTML 18, eval/Function/document.write/insertAdjacentHTML/srcdoc/outerHTML 0); diff = minifier renames/static assets. Regex pass: no new source/sink/message listener; k0e redirect validator unchanged."
     }
   ],
   "flows": [
@@ -770,7 +776,7 @@
       "method": "GET",
       "url": "https://sso.ui.com/api/sso/v1/account-chooser",
       "auth": true,
-      "observations": "Session 19: driven by the HttpOnly ACCOUNT_CHOOSER cookie (Domain sso.ui.com, SameSite=Strict); returns only the caller's own saved entry (opaque_id, username, email, picture_url, remembered_at). A pre-MFA UBIC_2FA session with the cookie also returns the own entry."
+      "observations": "Session 19: driven by the HttpOnly ACCOUNT_CHOOSER cookie (Domain sso.ui.com, SameSite=Strict); returns only the caller's own saved entry (opaque_id, username, email, picture_url, remembered_at). A pre-MFA UBIC_2FA session with the cookie also returns the own entry. Session 41: fresh A cookie is opaque base64 `~20250930|blob|sig1|sig2|sig3`; one-character tamper -> 400 {\"error\":\"Invalid cookie\"}; GET returns only A's own entry. Server-verified, not forgeable."
     },
     {
       "method": "POST",
@@ -848,7 +854,7 @@
       "method": "GET",
       "url": "https://account.svc.ui.com/zendesk/user",
       "auth": false,
-      "observations": "Session 8: unauthenticated -> 401 UNAUTHORIZED; traversal/encoding variants no bypass"
+      "observations": "Session 8: unauthenticated -> 401 UNAUTHORIZED; traversal/encoding variants no bypass Session 41: identity headers (X-User-Id/X-Account-Id/X-Email/X-Forwarded-User/X-Remote-User/X-Zendesk-User-Id/X-Requester-Id = B) all ignored; still only A. Session-bound."
     },
     {
       "method": "POST",
@@ -1333,7 +1339,8 @@
         "self"
       ],
       "status": "not-vulnerable",
-      "notes": "Session 33: returns only A's linked Zendesk user (44644434942359, end-user, external_id A uuid). No cross-account data."
+      "notes": "Session 33: returns only A's linked Zendesk user (44644434942359, end-user, external_id A uuid). No cross-account data.",
+      "observations": " Session 41: identity headers (X-User-Id/X-Account-Id/X-Email/X-Forwarded-User/X-Remote-User/X-Zendesk-User-Id/X-Requester-Id = B) all ignored; still only A. Session-bound."
     },
     {
       "method": "POST",
@@ -1347,7 +1354,8 @@
         "role=admin"
       ],
       "status": "not-vulnerable",
-      "notes": "Session 33: create-or-fetch for session-linked Zendesk user; all body fields ignored; no cross-account link or role change."
+      "notes": "Session 33: create-or-fetch for session-linked Zendesk user; all body fields ignored; no cross-account link or role change.",
+      "observations": " Session 41: GET identity-header matrix also ignored."
     },
     {
       "method": "GET",
@@ -1465,6 +1473,50 @@
       "url": "https://sso.ui.com/api/sso/v1/user/self[/settings]",
       "auth": "A/none",
       "observations": "S40 re-verify: CORS reflects only well-formed https://*.ui.com with credentials (suffix/http/null/trailing-dot rejected); PATCH settings mass-assignment of twofa_enabled/is_verified/role/roles/is_admin/accounts -> 200 but persisted posture unchanged; GET /user/self/device server-issued session device only. Not Vulnerable."
+    },
+    {
+      "method": "GET",
+      "path": "https://sso.ui.com/api/sso/v1/user/{uuid}/<subresource>",
+      "auth": "none",
+      "variants": [
+        "61 bounded names"
+      ],
+      "status": "not-vulnerable",
+      "notes": "Session 41: unauth sweep; only picture 200 (known excluded low); addresses/2fa/oauth/roles 401; 55 others 404. No new unauth data subresource."
+    },
+    {
+      "method": "GET",
+      "path": "https://account.svc.ui.com/<path> (42-path bounded discovery)",
+      "auth": "A L1",
+      "variants": [
+        "zendesk/*, chat/*, health/status/config/docs/openapi/swagger/user/users/me/self"
+      ],
+      "status": "not-vulnerable",
+      "notes": "Session 41: only known zendesk/user, zendesk/tickets, zendesk/tickets/closed, zendesk/tickets/ccd, chat/queue resolve; docs 403; rest 404. Query tamper on closed tickets + zendesk/user returns only A data (no BOLA). No hidden admin/BFF route."
+    },
+    {
+      "method": "GET/OPTIONS",
+      "path": "https://account.svc.ui.com/zendesk/user (CORS)",
+      "auth": "A L1",
+      "variants": [
+        "Origin account.ui.com",
+        "Origin evil.com",
+        "Origin evil.ui.com",
+        "Origin null"
+      ],
+      "status": "not-vulnerable",
+      "notes": "Session 41: only https://account.ui.com gets 200 + ACAO/ACAC; evil.com/evil.ui.com/null -> 403 CORS_ERROR; OPTIONS evil -> 403. Strict allowlist."
+    },
+    {
+      "method": "GET/OPTIONS",
+      "path": "https://sso.ui.com/api/sso/v1/user/self/2fa/reset",
+      "auth": "A L1",
+      "variants": [
+        "GET",
+        "OPTIONS"
+      ],
+      "status": "not-vulnerable",
+      "notes": "Session 41: exact bundle-config path (no call site) -> 404 nginx HTML for GET and OPTIONS. Dead config; prior S19 tested only /2fa/reset."
     }
   ],
   "listeners": [
@@ -1502,9 +1554,9 @@
     }
   ],
   "last_session": {
-    "session": 40,
-    "date": "2026-12-01T01:45:00Z",
-    "build": "account index-D7cQ-F1j.js sha256 f75b4c9c...303a; www 36 chunks identical to S34 (dpl=b1fe294d)",
+    "session": 41,
+    "date": "2026-12-02T01:59:48Z",
+    "build": "account index-D-5vDsy0.js sha256 0c2076d2...68ea (rebuild only, same 104 API/43 routes/sinks); www 36 chunks identical to S34 (dpl=82699111)",
     "result": "no new confirmed high-impact finding",
     "routes_done": 49,
     "routes_blocked": 15

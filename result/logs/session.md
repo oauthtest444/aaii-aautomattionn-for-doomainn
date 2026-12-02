@@ -925,3 +925,37 @@ target: ui.com; model: deepseek-v4.1-flash-free; cwd: /home/runner/work/aaii-aau
   Evidence: result/server-side/account.ui.com/traffic/session40-reverify.txt,
   result/client-side/www.ui.com/home/javascript/manifest-session40.md.
 == session end 2026-12-01T01:55:00Z ==
+
+## Session 41 start 2026-12-02T01:59:48Z
+- Continuation (decision=preserved, target_hash 3353d9c6...). Session 41.
+- CWD repo root; runtime dirs ensured. Tools: opencode 1.19.6, curl 8.18.0, git 2.56.1,
+  node v22.23.5, python3; Chrome 158.0.8127.88 DevTools at http://127.0.0.1:9222
+  (chrome-devtools MCP reachable).
+- Build check: account.ui.com NEW `assets/index-D-5vDsy0.js` (7,277,647 B, sha256
+  0c2076d2...68ea; previous index-D7cQ-F1j.js f75b4c9c...303a). 104 API path
+  literals / 43 route path literals identical; sink counts identical (innerHTML 23,
+  dangerouslySetInnerHTML 18, eval/Function/document.write/insertAdjacentHTML/
+  srcdoc/outerHTML 0); diff = minifier renames + static SVG. www.ui.com NEW deploy
+  id dpl=82699111... but 36/36 chunks byte-identical to S34. activate unchanged.
+  => no new code/surface.
+- Fresh A email-OTP login (password -> 499, maildrop OTP -> /login/2fa 200 ->
+  UBIC_AUTH); /user/self 200.
+- New bounded tests, all negative: ACCOUNT_CHOOSER cookie one-char tamper ->
+  400 Invalid cookie (server-verified; GET only own entry); unauth
+  /user/{uuid}/<subresource> 61-name sweep (only picture 200 known low; 5 x 401;
+  55 x 404); account.svc 42-path BFF discovery (only known zendesk/chat paths;
+  docs 403; rest 404; query tamper on closed tickets + zendesk/user -> only A data,
+  no BOLA); CORS unchanged (sso reflects evil.ui.com w/ credentials; rejects
+  ui.com.evil.com; account.svc strict 403; still blocked on no attacker-owned
+  *.ui.com origin).
+- Additional negatives: BFF identity headers (X-User-Id/X-Account-Id/X-Email/
+  X-Forwarded-User/X-Remote-User/X-Zendesk-User-Id/X-Requester-Id = B) ignored on
+  account.svc /zendesk/user (still only A); account.svc CORS strict (only
+  https://account.ui.com; evil/null -> 403 CORS_ERROR); exact
+  /api/sso/v1/user/self/2fa/reset -> 404 (dead config).
+- No new confirmed high-impact finding; confirmed-vuln.txt unchanged; no Discord
+  notification. Route ledger unchanged: 64 inventory routes (49 done / 15 blocked).
+  Evidence: result/server-side/account.ui.com/traffic/session41-*.txt,
+  result/client-side/account.ui.com/login/javascript/manifest-session41.md,
+  result/server-side/account.ui.com/session41-ledger.md.
+== session end 2026-12-02T02:15:00Z ==

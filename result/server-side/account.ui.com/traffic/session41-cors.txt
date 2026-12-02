@@ -1,0 +1,25 @@
+Session 41 — CORS re-verification (2026-12-02T02:08Z)
+
+OPTIONS https://sso.ui.com/api/sso/v1/user/self
+  Origin: https://evil.ui.com
+  -> 200
+     access-control-allow-origin: https://evil.ui.com
+     access-control-allow-credentials: true
+     access-control-allow-methods: POST,GET,HEAD,PATCH,DELETE,OPTIONS,PUT
+     access-control-allow-headers: content-type
+  Origin: https://ui.com.evil.com -> no ACAO (rejected)
+
+GET https://account.svc.ui.com/zendesk/user
+  Origin: https://evil.ui.com -> 403 (strict; no ACAO)
+
+Unchanged from prior sessions: credentialed CORS on sso requires an
+attacker-controlled *.ui.com origin, which still does not exist (wildcard
+serves the fixed Site Manager SPA). Remains Unresolved/blocked, not a finding.
+
+account.svc.ui.com origin allowlist (A cookie):
+  Origin https://account.ui.com -> 200 + ACAO https://account.ui.com + ACAC true
+  Origin https://evil.com       -> 403 {"code":"CORS_ERROR","message":"Invalid CORS origin"}
+  Origin https://evil.ui.com    -> 403 CORS_ERROR
+  Origin null                   -> 403 CORS_ERROR
+  OPTIONS evil.com              -> 403
+=> strict allowlist; not wildcard/reflective. Not Vulnerable.

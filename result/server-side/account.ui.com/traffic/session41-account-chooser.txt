@@ -1,0 +1,19 @@
+Session 41 — ACCOUNT_CHOOSER cookie trust test (2026-12-02T02:04Z..02:06Z)
+
+Fresh Account A login (mobile UA, remember_me:true):
+  POST https://sso.ui.com/api/sso/v1/login -> 499 {"required":"2fa",...}
+  POST https://sso.ui.com/api/sso/v1/login/2fa {"token":"<maildrop OTP>"} -> 200
+  Set-Cookie: UBIC_AUTH=...; Domain=.ui.com; HttpOnly; SameSite=lax; Secure
+  Set-Cookie: ACCOUNT_CHOOSER=...; Domain=sso.ui.com; HttpOnly; SameSite=Strict; Secure
+
+GET https://sso.ui.com/api/sso/v1/account-chooser (A cookie)
+  -> 200 {"accounts":[{"opaque_id":"00c680e4-...","username":"testttt12",
+     "email":"tan.tiger5564@maildrop.cc","picture_url":"...","remembered_at":...}]}
+
+Cookie shape: URL-safe base64, decoded = `~20250930|<blob>|<sig1>|<sig2>|<sig3>`
+  (opaque/encrypted + signed; no plaintext email/uuid/account list).
+
+Tamper test: flip one trailing base64 character, replay with Cookie header
+  -> HTTP 400 {"error":"Invalid cookie"}
+  => server verifies the cookie; cannot forge another account's chooser entry.
+Not Vulnerable.

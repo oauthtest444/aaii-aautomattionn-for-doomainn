@@ -781,3 +781,42 @@
   notification. Evidence: `result/server-side/account.ui.com/traffic/session40-reverify.txt`,
   `result/client-side/www.ui.com/home/javascript/manifest-session40.md`,
   `result/server-side/account.ui.com/session40-ledger.md`.
+
+## Session 41 (2026-12-02T01:59Z; continuation, decision=preserved)
+- **Build delta:** `account.ui.com` rotated to `assets/index-D-5vDsy0.js`
+  (7,277,647 B, sha256 `0c2076d2...68ea`; previous `index-D7cQ-F1j.js`
+  `f75b4c9c...303a`). 104 API path literals and 43 route path literals are identical
+  sets; sink counts identical (innerHTML 23, dangerouslySetInnerHTML 18,
+  eval/Function/document.write/insertAdjacentHTML/srcdoc/outerHTML 0); minified
+  literal diff is variable renames + static SVG assets -> dependency rebuild only,
+  no new code. `www.ui.com` new deploy id `dpl=82699111...` but all 36 initial
+  chunks byte-identical to the S34 manifest. `activate.ui.com` unchanged.
+- Fresh A email-OTP login (password -> `499`, maildrop OTP -> `/login/2fa` 200 ->
+  `UBIC_AUTH`); `/user/self` 200.
+- **ACCOUNT_CHOOSER cookie trust (new):** cookie is opaque base64
+  `~20250930|<blob>|<sig1>|<sig2>|<sig3>`; one-character tamper -> `400
+  {"error":"Invalid cookie"}`; GET returns only A's own saved entry. Server
+  verifies/signs the cookie, so another account's entry cannot be forged.
+  **Not Vulnerable.**
+- **Unauthenticated `/user/{uuid}/<subresource>` sweep (61 names):** only
+  `picture` 200 (known excluded low, VULN-20261123-001); addresses/2fa/oauth/roles
+  401; 55 others 404. No new unauth data endpoint.
+- **account.svc BFF bounded discovery (42 paths):** only the known
+  `zendesk/user`, `zendesk/tickets`, `zendesk/tickets/closed`,
+  `zendesk/tickets/ccd`, `chat/queue` resolve; `docs` 403; rest 404. Query tamper
+  (`requester_id`/`user`/`email`/`external_id`/page/status) on
+  `tickets/closed` and `zendesk/user` returns only A's own data. **No BOLA.**
+- CORS unchanged: sso reflects `https://evil.ui.com` with `ACAC:true`, rejects
+  `ui.com.evil.com`; account.svc strict `403`. Credentialed-CORS remains blocked
+  (no attacker-controlled `*.ui.com` origin).
+- Route ledger unchanged: **64 inventory routes (49 done / 15 blocked)**. No new
+  confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord
+  notification. Evidence: `result/server-side/account.ui.com/traffic/session41-*.txt`,
+  `result/client-side/account.ui.com/login/javascript/manifest-session41.md`,
+  `result/server-side/account.ui.com/session41-ledger.md`.
+- **Additional S41 negatives:** BFF identity headers (`X-User-Id`,
+  `X-Account-Id`, `X-Email`, `X-Forwarded-User`, `X-Remote-User`,
+  `X-Zendesk-User-Id`, `X-Requester-Id` = B) are ignored on
+  `account.svc.ui.com/zendesk/user` (still only A); account.svc CORS is a strict
+  allowlist (only `https://account.ui.com`; evil/null -> `403 CORS_ERROR`); the
+  exact `/api/sso/v1/user/self/2fa/reset` path is 404 (dead config).

@@ -1,0 +1,32 @@
+Session 41 — account.svc.ui.com BFF bounded path discovery (A L1 session, one GET each)
+
+42 paths probed: zendesk/user, zendesk/users, zendesk/users/search, zendesk/organizations,
+zendesk/groups, zendesk/tickets, zendesk/tickets/closed, zendesk/tickets/ccd,
+zendesk/tickets/search, zendesk/search_tickets, zendesk/search_ccd, zendesk/comments,
+zendesk/comment, zendesk/attachments, zendesk/requests, zendesk/satisfaction,
+zendesk/help_center, zendesk/articles, zendesk/macros, zendesk/triggers, zendesk/views,
+zendesk/brands, zendesk/admin, zendesk/stats, zendesk/export, zendesk/import, chat/queue,
+chat/messaging/jwt, chat/users, chat/agents, chat/messages, chat/transcript, health,
+status, version, config, docs, openapi.json, swagger, api-docs, user, users, me, self
+
+Only expected paths resolve:
+  GET zendesk/user -> 200 A's own Zendesk user
+  GET zendesk/tickets -> 200 {"tickets":[],"totalTickets":0}
+  GET zendesk/tickets/closed -> 200 A's 3 closed test tickets (all requester_id A)
+  GET zendesk/tickets/ccd -> 200 empty
+  GET chat/queue -> 404 {"error":"User not found in queue"}
+  GET docs -> 403 (S3/CloudFront)
+  all other paths -> 404 {"message":"Not found"}
+
+Query tamper on /zendesk/tickets/closed with requester_id=B, user/email=B, page,
+per_page, status, organization_id, sort_by -> identical A-only 3 tickets (no BOLA).
+Query tamper on /zendesk/user with email/user/external_id/requester_id -> identical A object.
+No hidden admin/BFF route or cross-account read. Not Vulnerable.
+
+Header-trust matrix on GET /zendesk/user (A cookie, one header at a time):
+  X-User-Id / X-User-UUID / X-User / X-Account-Id / X-Account-UUID /
+  X-Forwarded-User / X-Auth-Request-User / X-Remote-User / X-Original-User = B uuid
+  X-Email / X-User-Email = B email
+  X-Zendesk-User-Id / X-Requester-Id / X-User-Id = B zendesk id 44644404389911
+  -> all HTTP 200 and still return only A (id 44644434942359, tan.tiger5564@...).
+  BFF ignores identity headers; session-bound. Not Vulnerable.

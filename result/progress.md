@@ -1068,3 +1068,35 @@ No new confirmed high-impact vulnerability. `confirmed-vuln.txt` unchanged.
 - Evidence: `result/server-side/account.ui.com/traffic/session40-reverify.txt`,
   `result/server-side/account.ui.com/session40-ledger.md`,
   `result/client-side/www.ui.com/home/javascript/manifest-session40.md`.
+
+## Session 41 (2026-12-02T01:59Z) — new account build (rebuild only); cookie/BFF tests negative
+- Build check: `account.ui.com` rotated to `assets/index-D-5vDsy0.js` (sha256
+  `0c2076d2...68ea`, 7,277,647 B; previous `index-D7cQ-F1j.js` `f75b4c9c...303a`).
+  104 API path literals / 43 route path literals identical; sink counts identical
+  (innerHTML 23, dangerouslySetInnerHTML 18, eval/Function/document.write/
+  insertAdjacentHTML/srcdoc/outerHTML 0); literal diff = minifier renames only.
+  `www.ui.com` new deploy id `dpl=82699111...` but 36/36 chunks byte-identical to
+  S34. `activate.ui.com` unchanged. => no new code.
+- Fresh A email-OTP login (password -> 499 -> maildrop OTP -> `/login/2fa` 200 ->
+  `UBIC_AUTH`); `/user/self` 200.
+- **ACCOUNT_CHOOSER cookie (new test):** opaque base64 `~20250930|blob|sig|sig|sig`;
+  one-char tamper -> `400 Invalid cookie`; GET returns only A's own entry.
+  Not Vulnerable.
+- **Unauth `/user/{uuid}/<subresource>` sweep (61 names):** only `picture` 200
+  (known excluded low); addresses/2fa/oauth/roles 401; 55 x 404. No new endpoint.
+- **account.svc BFF bounded discovery (42 paths):** only known zendesk/chat paths
+  resolve; `docs` 403; rest 404. `requester_id`/`user`/`email`/`external_id`
+  query tamper on `/zendesk/tickets/closed` and `/zendesk/user` returns only A's
+  own data (no BOLA). Not Vulnerable.
+- CORS unchanged: sso reflects `https://evil.ui.com` w/ credentials, rejects
+  `ui.com.evil.com`; account.svc strict 403. Credentialed-CORS remains blocked.
+- Status: **64 inventory routes unchanged (49 done / 15 blocked)**; no new
+  high-impact finding; `confirmed-vuln.txt` unchanged; no Discord notification.
+- Evidence: `result/server-side/account.ui.com/traffic/session41-*.txt`,
+  `result/client-side/account.ui.com/login/javascript/manifest-session41.md`,
+  `result/server-side/account.ui.com/session41-ledger.md`.
+- **Additional S41 negatives:** BFF identity headers (`X-User-Id`, `X-Account-Id`,
+  `X-Email`, `X-Forwarded-User`, `X-Remote-User`, `X-Zendesk-User-Id`,
+  `X-Requester-Id` = B) ignored on `/zendesk/user` (still only A); account.svc
+  CORS strict (only `https://account.ui.com`; evil/null -> `403 CORS_ERROR`);
+  exact `/api/sso/v1/user/self/2fa/reset` -> 404 (dead config).

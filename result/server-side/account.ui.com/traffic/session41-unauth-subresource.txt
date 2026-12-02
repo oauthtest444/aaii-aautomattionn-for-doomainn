@@ -1,0 +1,17 @@
+Session 41 — unauthenticated /user/{uuid}/<subresource> sweep (bounded, one GET each)
+
+UUID used: Account A test uuid (from fresh test login; test-owned).
+Base: https://sso.ui.com/api/sso/v1/user/{uuid}/
+61 names: email,emails,phone,phones,addresses,address,settings,2fa,mfa,roles,
+permissions,sessions,devices,trusted_devices,activity,accounts,organizations,
+invitations,notifications,preferences,profile,avatar,name,username,uuid,metadata,
+subscription,subscriptions,billing,orders,tickets,zendesk,identities,linked,oauth,
+tokens,apikeys,api_keys,keys,security,recovery,backup_codes,webauthn,passkeys,picture,
+photos,payment_methods,cards,invoices,entitlements,scopes,groups,memberships,tenants,
+org,sso,terms,privacy,config,status,health,version
+
+Result:
+  200: picture ({"picture":"https://account-cdn.svc.ui.com/..."})  [known excluded low]
+  401: addresses, address, 2fa, oauth, roles  (auth required)
+  404: all other 55 names
+No new unauthenticated data subresource. Not Vulnerable (beyond known VULN-20261123-001).
