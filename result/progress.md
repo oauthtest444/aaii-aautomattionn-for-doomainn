@@ -1100,3 +1100,26 @@ No new confirmed high-impact vulnerability. `confirmed-vuln.txt` unchanged.
   `X-Requester-Id` = B) ignored on `/zendesk/user` (still only A); account.svc
   CORS strict (only `https://account.ui.com`; evil/null -> `403 CORS_ERROR`);
   exact `/api/sso/v1/user/self/2fa/reset` -> 404 (dead config).
+
+## Session 42 (2026-12-03T06:55Z) — www.ui.com rebuilt; account unchanged; no new finding
+- Build check: `account.ui.com` unchanged `assets/index-D-5vDsy0.js` (sha256
+  `0c2076d2…68ea`) with identical sink counts (18 dangerouslySetInnerHTML / 23
+  innerHTML / 0 eval/Function/document.write/insertAdjacentHTML/srcdoc).
+  `www.ui.com` **new Turbopack deploy** `dpl=1307abe3…`; all 36 initial chunks new
+  (manifest `result/client-side/www.ui.com/home/javascript/manifest-session42.md`).
+- New www build audit: no URL/API-driven HTML sink; `dangerouslySetInnerHTML` are
+  React internals / styled-components style tags / static i18n. Only app query
+  param `appview`. Account-menu reads `sso /api/sso/v1/user/self` and renders
+  name/email as React text + picture as `<img src>`. New marketing routes
+  (`/security`,`/uid`,`/integrations/*`, etc.) are static or redirect out of scope.
+- Runtime `?link=` re-test on `/download/unifi/download-started`: `javascript:`
+  and external hosts stripped; code still enforces https + hostname allowlist
+  {dl.ubnt.com,dl.ui.com,fw-download.ubnt.com}. Lazy route chunks audited
+  (085_aw0d4hm9j / 1o0hecik4p0yh / 1n7hzpiyv4s3i / 1sx_dchlb0l43) — only static
+  translation sink.
+- Server-side: no new in-scope endpoint. www `/api/geo-ip` and `/v1/announcements`
+  301 to `store.ui.com` (out of scope); `/api/sso/v1/user/self` 404 on www.
+- Status: 64 inventory routes unchanged (49 done / 15 blocked). No new high-impact
+  finding; `confirmed-vuln.txt` unchanged; no Discord notification.
+- Evidence: `result/client-side/www.ui.com/traffic/session42-rebuild.txt`,
+  `result/server-side/account.ui.com/session42-ledger.md`.

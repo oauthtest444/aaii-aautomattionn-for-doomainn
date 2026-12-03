@@ -959,3 +959,17 @@ target: ui.com; model: deepseek-v4.1-flash-free; cwd: /home/runner/work/aaii-aau
   result/client-side/account.ui.com/login/javascript/manifest-session41.md,
   result/server-side/account.ui.com/session41-ledger.md.
 == session end 2026-12-02T02:15:00Z ==
+
+---
+
+## Session 42 — 2026-12-03T06:55Z (continuation, decision=preserved)
+- Agent/model: opencode / opencode/deepseek-v4.1-flash-free
+- Runner: GitHub Actions ubuntu, Node 22.23.5, Chrome 158.0.8127.107 (headless),
+  Chrome DevTools MCP at http://127.0.0.1:9222
+- Scope: `ui.com` apex, `www.ui.com`, `account.ui.com` (as preserved scope)
+- Builds: account `assets/index-D-5vDsy0.js` sha256 0c2076d2…68ea (unchanged);
+  www new `dpl=1307abe336eb4c872f2f42237966f37a8de5a287` (rebuilt)
+- Work: audited rebuilt www 36 initial chunks + 4 download-started lazy chunks;
+  runtime `?link=` negative; new-backend path probes (geo-ip/announcements ->
+  store.ui.com out of scope). No new in-scope endpoint.
+- Result: no new confirmed high-impact finding; no Discord notification.

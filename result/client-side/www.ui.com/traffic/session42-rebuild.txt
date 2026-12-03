@@ -1,0 +1,30 @@
+Session 42 — www.ui.com rebuild evidence (2026-12-03T06:55Z)
+
+# www deploy / chunk integrity
+GET https://www.ui.com/  -> 200, dpl=1307abe336eb4c872f2f42237966f37a8de5a287
+Initial chunks (36) hashes: result/client-side/www.ui.com/home/javascript/manifest-session42.md
+
+# Runtime ?link= test (Chrome DevTools MCP, page=/download/unifi/download-started)
+navigate: https://www.ui.com/download/unifi/download-started?link=javascript:window.__xss=1
+  final URL: https://www.ui.com/download/unifi/download-started   (query stripped)
+  window.__xss: null
+navigate: https://www.ui.com/download/unifi/download-started?link=https://evil.example/x
+  final URL: https://www.ui.com/download/unifi/download-started   (query stripped)
+
+# Code validator (lazy chunk 085_aw0d4hm9j.js / 285815)
+  b=["dl.ubnt.com","dl.ui.com","fw-download.ubnt.com"]
+  u(e): if(!e)return null; try{var r=decodeURIComponent(e); if(!r||!URL.canParse(r))return null;
+        let o=new URL(r); return "https:"===o.protocol && b.includes(o.hostname) ? o.href : null}
+  auto-download: document.createElement("a"); a.href=u; a.click()
+
+# New www backend paths (nginx legacy)
+GET /api/geo-ip/            -> 301 -> /products/ -> store.ui.com (out of scope)
+GET /v1/announcements/      -> 301 -> /products/ -> store.ui.com (out of scope)
+GET /api/sso/v1/user/self   -> 404 (nginx)
+GET /login                  -> 404 (nginx)
+GET /security               -> 301 https://security.ubnt.com/ (out of scope)
+GET /uid                    -> 302 /endpoint
+
+# Account bundle (unchanged)
+GET https://account.ui.com/assets/index-D-5vDsy0.js -> 200, 7,277,647 B,
+sha256 0c2076d214acea6288930a28cdf17cb6d2126d8604dd9803158b9518891c68ea

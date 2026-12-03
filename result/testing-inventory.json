@@ -569,6 +569,12 @@
       "sha256": "0c2076d214acea6288930a28cdf17cb6d2126d8604dd9803158b9518891c68ea",
       "tested": true,
       "notes": "Session 41 build delta: 104 API path literals + 43 route path literals identical to index-D7cQ-F1j.js; sink counts identical (innerHTML 23, dangerouslySetInnerHTML 18, eval/Function/document.write/insertAdjacentHTML/srcdoc/outerHTML 0); diff = minifier renames/static assets. Regex pass: no new source/sink/message listener; k0e redirect validator unchanged."
+    },
+    {
+      "url": "https://www.ui.com/_next/static/chunks/3wjats0_z-x9f.js",
+      "sha256": "5431a3bac9fe34187e87418ddf5983384c45f78d9264c4d23f56be03bf3673aa",
+      "tested": true,
+      "note": "S42 www rebuild main app chunk; full 36-chunk manifest at result/client-side/www.ui.com/home/javascript/manifest-session42.md"
     }
   ],
   "flows": [
@@ -1554,10 +1560,10 @@
     }
   ],
   "last_session": {
-    "session": 41,
-    "date": "2026-12-02T01:59:48Z",
-    "build": "account index-D-5vDsy0.js sha256 0c2076d2...68ea (rebuild only, same 104 API/43 routes/sinks); www 36 chunks identical to S34 (dpl=82699111)",
-    "result": "no new confirmed high-impact finding",
+    "session": 42,
+    "date": "2026-12-03T06:55:00Z",
+    "build": "account index-D-5vDsy0.js sha256 0c2076d2...68ea (unchanged vs S41); www.ui.com new rebuild dpl=1307abe3 (36/36 initial chunks new)",
+    "result": "no new confirmed high-impact finding; www rebuild audit Not Vulnerable",
     "routes_done": 49,
     "routes_blocked": 15
   }

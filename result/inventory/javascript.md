@@ -40,3 +40,12 @@
 |-----|--------------|-------|
 | https://account.ui.com/assets/index-D7cQ-F1j.js | f75b4c9c740a61e5794cd7a707e81d17dad65972fe8349a39c3da8fa82fd303a | unchanged since S33-S39 (7,279,731 B); sink recount identical (innerHTML 23, dangerouslySetInnerHTML 18, eval/Function/document.write/insertAdjacentHTML/srcdoc/outerHTML 0, DOMPurify 0) |
 | https://www.ui.com/ (Next.js) | dpl=b1fe294d1888dcd6095127bd6b12bcccf9f29471 | NEW deploy id, but all 36 initial chunks byte-identical to the S34 manifest (0 changed, 0 new) -> no code change |
+
+## Session 42 (2026-12-03) — www.ui.com rebuild
+| URL | SHA-256 / id | Notes |
+|-----|--------------|-------|
+| https://www.ui.com/ (Next.js/Turbopack) | dpl=1307abe336eb4c872f2f42237966f37a8de5a287 | NEW rebuild; all 36 initial chunk filenames+bodies changed vs S34/S40. Sink counts: dangerouslySetInnerHTML 28 (React internals/styled-components/static i18n), innerHTML 11; no URL/API-driven HTML sink. Full manifest: `result/client-side/www.ui.com/home/javascript/manifest-session42.md`. |
+| https://www.ui.com/_next/static/chunks/085_aw0d4hm9j.js | lazy (download-started) | only static-translation dangerouslySetInnerHTML; `?link=` https+hostname allowlist kept |
+| https://www.ui.com/_next/static/chunks/1o0hecik4p0yh.js | lazy | download catalog/search; no sink |
+| https://www.ui.com/_next/static/chunks/1sx_dchlb0l43.js | lazy | `?product_line=` enum-validated (`unifi`/`uisp`) |
+| https://account.ui.com/assets/index-D-5vDsy0.js | 0c2076d214acea6288930a28cdf17cb6d2126d8604dd9803158b9518891c68ea | unchanged vs S41; sink recount identical (innerHTML 23, dangerouslySetInnerHTML 18) |

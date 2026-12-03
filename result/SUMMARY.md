@@ -820,3 +820,38 @@
   `account.svc.ui.com/zendesk/user` (still only A); account.svc CORS is a strict
   allowlist (only `https://account.ui.com`; evil/null -> `403 CORS_ERROR`); the
   exact `/api/sso/v1/user/self/2fa/reset` path is 404 (dead config).
+
+## Session 42 (2026-12-03T06:55Z; continuation, decision=preserved)
+- **Build delta:** `account.ui.com` unchanged `assets/index-D-5vDsy0.js`
+  (sha256 `0c2076d2…68ea`, same as S41); sink counts identical (18
+  dangerouslySetInnerHTML / 23 innerHTML / 0 eval/Function/document.write/
+  insertAdjacentHTML/srcdoc). `www.ui.com` **new Turbopack rebuild**
+  `dpl=1307abe336eb4c872f2f42237966f37a8de5a287`; all 36 initial chunks have new
+  filenames+bodies (0 reused). Manifest:
+  `result/client-side/www.ui.com/home/javascript/manifest-session42.md`.
+- **www rebuild audit (Not Vulnerable):** no URL/API-driven HTML sink; the 28
+  `dangerouslySetInnerHTML` are React internals, styled-components `<style>`
+  injection, or static i18n text. Only app-consumed query param is `appview`
+  (no sink). Account-menu loads `sso /api/sso/v1/user/self` (withCredentials) and
+  renders `displayName`/`email` as React text and `picture` as `<img src>` (no
+  HTML sink, self-scoped). New marketing routes (`/security`, `/security/compliance`,
+  `/uid`, `/integrations/*`, `/physical-security/*`, `/switching/*`) are static or
+  301/302 to first-party/out-of-scope hosts (`/security` -> `security.ubnt.com`).
+- **Runtime `?link=` re-test** on rebuilt `/download/unifi/download-started`:
+  `javascript:window.__xss=1` and `https://evil.example/x` are stripped (query
+  removed, `window.__xss` null). Lazy chunks
+  `085_aw0d4hm9j`/`1o0hecik4p0yh`/`1n7hzpiyv4s3i`/`1sx_dchlb0l43` keep the
+  validator: `decodeURIComponent` + `URL.canParse` + `https:` + hostname in
+  {dl.ubnt.com, dl.ui.com, fw-download.ubnt.com}; only static-translation
+  `dangerouslySetInnerHTML`. No open redirect / DOM XSS.
+- **Server-side (no new in-scope endpoint):** www `/api/geo-ip` and
+  `/v1/announcements` 301 to `store.ui.com` (out of scope); `/api/sso/v1/user/self`
+  404 on www (direct sso call, not a proxy). Account bundle unchanged -> same 104
+  API paths as S41.
+- CORS/credentialed-CORS, invite-role, Zendesk html_body, and remaining blocked
+  routes are unchanged (see `result/unresolved.md`).
+- Route ledger unchanged: **64 inventory routes (49 done / 15 blocked)**. No new
+  confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord
+  notification. Evidence:
+  `result/client-side/www.ui.com/traffic/session42-rebuild.txt`,
+  `result/server-side/account.ui.com/session42-ledger.md`.
