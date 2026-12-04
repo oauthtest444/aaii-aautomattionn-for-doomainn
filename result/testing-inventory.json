@@ -101,9 +101,9 @@
     },
     {
       "url": "https://account.ui.com/billing/:orgId",
-      "status": "blocked",
+      "status": "removed",
       "javascript": [],
-      "notes": "Session 12: no organization membership/billing org on test account"
+      "notes": "Session 12: no organization membership/billing org on test account; Session 43: route literal removed from bundle index-D2KefnwA.js (39 routes vs S42 40). No server test."
     },
     {
       "url": "https://account.ui.com/invoices",
@@ -575,6 +575,12 @@
       "sha256": "5431a3bac9fe34187e87418ddf5983384c45f78d9264c4d23f56be03bf3673aa",
       "tested": true,
       "note": "S42 www rebuild main app chunk; full 36-chunk manifest at result/client-side/www.ui.com/home/javascript/manifest-session42.md"
+    },
+    {
+      "url": "https://account.ui.com/assets/index-D2KefnwA.js",
+      "sha256": "5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea",
+      "tested": true,
+      "notes": "Session 43 build delta vs index-D-5vDsy0.js: 105 API path literals identical; 39 vs 40 route literals (removed /billing/:orgId); sink counts identical (innerHTML 23, dangerouslySetInnerHTML 18, eval/Function/document.write/insertAdjacentHTML/srcdoc/outerHTML 0). Restored CyberSecure subscribe postMessage bridge validated (source===parent, https + {ubnt,ui,uisp}.com registrable domain, Zod). Manifest: result/client-side/account.ui.com/login/javascript/manifest-session43.md"
     }
   ],
   "flows": [
@@ -1557,14 +1563,22 @@
       "source_check": "source===window + nonce",
       "status": "not-vulnerable",
       "notes": "library"
+    },
+    {
+      "file": "account index-D2KefnwA.js (subscribe bridge)",
+      "handler": "CyberSecure subscribe/subscription bridge",
+      "origin_check": "dF: https + AP registrable-domain allowlist {ubnt.com,ui.com,uisp.com}",
+      "source_check": "event.source===window.parent && embedded view",
+      "status": "not-vulnerable",
+      "notes": "Session 43: Zod-validated payloads (subscribe.cyber-secure.open etc.); builds internal route via URLSearchParams; no HTML sink. Requires attacker-controlled allowed origin (none found)."
     }
   ],
   "last_session": {
-    "session": 42,
-    "date": "2026-12-03T06:55:00Z",
-    "build": "account index-D-5vDsy0.js sha256 0c2076d2...68ea (unchanged vs S41); www.ui.com new rebuild dpl=1307abe3 (36/36 initial chunks new)",
-    "result": "no new confirmed high-impact finding; www rebuild audit Not Vulnerable",
+    "session": 43,
+    "date": "2026-12-04T07:53:00Z",
+    "build": "account index-D2KefnwA.js sha256 5fd82858...f32ea (new build; only delta vs S42 = removed /billing/:orgId route); www.ui.com dpl=1307abe3 unchanged",
+    "result": "no new confirmed high-impact finding; CyberSecure route re-check Not Vulnerable/Out of Scope",
     "routes_done": 49,
-    "routes_blocked": 15
+    "routes_blocked": 14
   }
 }

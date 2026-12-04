@@ -20,7 +20,7 @@ Discovered from route config in `assets/index-BAUIMHQa.js`.
 | 14 | /security | yes | done | MFA/sessions/devices/addresses; IDOR protected |
 | 15 | /security/suspicious/confirm | yes | blocked | inspect/confirm need emailed confirm_token |
 | 16 | /billing | yes | blocked | L2 UI loads; billing.svc 404 Customer not found; billing.svc outside approved scope |
-| 17 | /billing/:orgId | yes | blocked | no billing org on test account |
+| 17 | /billing/:orgId | yes | removed | S43: route literal removed from bundle `index-D2KefnwA.js` (39 routes vs S42 40); no server test |
 | 18 | /invoices | yes | done | L2: redirects to /billing (empty) |
 | 19 | /invoices/:invoiceId | yes | blocked | no invoice ids (no billing customer) |
 | 20 | /payments | yes | done | L2: redirects to /billing; no payment methods |

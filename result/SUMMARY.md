@@ -855,3 +855,33 @@
   notification. Evidence:
   `result/client-side/www.ui.com/traffic/session42-rebuild.txt`,
   `result/server-side/account.ui.com/session42-ledger.md`.
+
+## Session 43 (2026-12-04T07:53Z; continuation, decision=preserved)
+- **Build delta:** `account.ui.com` rotated to `assets/index-D2KefnwA.js`
+  (7,210,324 B, sha256 `5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea`;
+  previous S42 `index-D-5vDsy0.js` `0c2076d2…68ea`). Extracted `/api/...` literals:
+  **105 vs 105 identical**; `path:` route literals **39 vs 40**, the only delta being
+  removal of `/billing/:orgId`; sink counts identical (innerHTML 23,
+  dangerouslySetInnerHTML 18, eval/Function/document.write/insertAdjacentHTML/srcdoc/
+  outerHTML 0). Diff vs S30 `index-CGj0vhTX.js` (`970b5e85…`) has identical API set and
+  the same single route delta => rebuild/rollback of known code, **no new surface**.
+  `www.ui.com` unchanged (dpl `1307abe3…`).
+- **CyberSecure subscribe bridge (restored) audited:** requires embedded view,
+  `event.source===window.parent`, and `dF(origin)` = `https` + registrable domain in
+  `{ubnt.com, ui.com, uisp.com}`, then Zod-validated; builds internal route with
+  `URLSearchParams`; no HTML sink and no attacker-controlled allowed origin.
+- **Authenticated runtime re-check** (recovered valid A `UBIC_AUTH`, exp 2027-01-01;
+  no new login needed): `/subscriptions/cyber-secure/subscribe?gateway_hardware_id=OCS43MARKER123&org=OCS43ORG&open=OCS43OPEN`
+  -> `200` SPA "Gateway not available"; marker hits in `documentElement.outerHTML` = 0
+  for all three. The `org` marker reached only out-of-scope `enterprise.svc` (400
+  `invalid_organization_id`); no `ips.svc` call (gateway not owned). Client-side
+  **Not Vulnerable**; server-side **Out of Scope**.
+- **Operational:** maildrop OTP delivery returned an empty inbox after two `200`
+  send responses, so a fresh browser login was not possible this session; prior valid
+  A session was reused for read-only navigation. No writes/artifacts created.
+- Route ledger: **64 inventory routes (49 done / 14 blocked / 1 removed)**. No new
+  confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord
+  notification. Evidence:
+  `result/server-side/account.ui.com/traffic/session43-build-runtime.txt`,
+  `result/client-side/account.ui.com/login/javascript/manifest-session43.md`,
+  `result/client-side/account.ui.com/subscriptions-cyber-secure-subscribe/route-report.md`.

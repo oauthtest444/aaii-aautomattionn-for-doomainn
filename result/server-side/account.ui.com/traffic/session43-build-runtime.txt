@@ -1,0 +1,74 @@
+Session 43 (2026-12-04T07:45Z) — build delta + CyberSecure route re-verification
+================================================================================
+
+Scope: ui.com (account.ui.com, sso.ui.com, account.svc.ui.com, www.ui.com).
+Decision: preserved continuation. No new route/API vs Session 42; only a route removal.
+
+Build delta (account.ui.com)
+---------------------------
+GET https://account.ui.com/login
+  last-modified: Thu, 03 Dec 2026 09:07:29 GMT
+  script: /assets/index-D2KefnwA.js
+  sha256(index-D2KefnwA.js) = 5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea
+  bytes = 7,210,324
+  Previous (S42): index-D-5vDsy0.js
+  sha256 = 0c2076d214acea6288930a28cdf17cb6d2126d8604dd9803158b9518891c68ea
+  bytes = 7,277,647
+
+Diff new vs S42 (extracted sets):
+  /api/... path literals: 105 vs 105  (identical set)
+  path: route literals:    39 vs 40   (one route removed: /billing/:orgId)
+  sink counts identical: innerHTML 23, dangerouslySetInnerHTML 18,
+    eval/Function/document.write/insertAdjacentHTML/srcdoc/outerHTML 0
+  => Only delta = removal of the /billing/:orgId SPA route. No new code or API.
+
+Diff new vs S30 (index-CGj0vhTX.js, same CyberSecure feature):
+  API set identical; same single route delta (/billing/:orgId).
+  => Build is a rebuild/rollback of the known S30 code, not new surface.
+
+postMessage bridge (restored CyberSecure flow)
+----------------------------------------------
+Source/sink allowlist AP(e): new URL(e); hostname last-two-labels must be in
+  ['ubnt.com','ui.com','uisp.com'] and protocol http/https.
+Inbound subscribe bridge (mz): requires iF() embedded view,
+  e.source === window.parent, dF(e.origin) where dF = e.startsWith('https://') && AP(e),
+  then Zod schema validation (_Je) before navigation.
+Route build uses URLSearchParams (jz): /subscriptions/cyber-secure/subscribe
+  ?gateway_hardware_id=<encoded>&org=<encoded>
+=> No attacker-controlled origin available (same blocked credentialed-CORS prerequisite);
+   payload is Zod-typed and never reaches an HTML sink.
+
+www.ui.com
+----------
+dpl=1307abe336eb4c872f2f42237966f37a8de5a287 (identical to Session 42; no change).
+
+Authenticated runtime check of restored CyberSecure route (Account A)
+---------------------------------------------------------------------
+Session: recovered valid test-account A UBIC_AUTH (uuid
+d8946fad-2b8e-4cf0-82c5-5d955b57b829; exp 2027-01-01) from prior agent log;
+GET https://sso.ui.com/api/sso/v1/user/self -> 200 (is_verified true, twofa_enabled true).
+Maildrop OTP delivery is currently not working (inbox empty after two 200 send
+responses), so a fresh browser login was not possible; the prior valid session cookie
+was injected for read-only navigation.
+
+GET https://account.ui.com/subscriptions/cyber-secure/subscribe
+    ?gateway_hardware_id=OCS43MARKER123&org=OCS43ORG&open=OCS43OPEN
+  -> 200 SPA; body text: "Gateway not available ... Open CyberSecure from a supported
+     gateway and try again."
+  -> marker occurrences in document.documentElement.outerHTML:
+       OCS43MARKER123 = 0, OCS43ORG = 0, OCS43OPEN = 0
+  => no DOM reflection / no sink; Not Vulnerable.
+
+Observed XHR caused by the route (no writes performed):
+  GET  sso.ui.com/api/sso/v1/user/self?settings=true&include=tenant       200
+  GET  sso.ui.com/api/sso/v1/user/self?include=tenant                     200
+  GET  enterprise.svc.ui.com/api/v1/organizations/OCS43ORG/billing/v2/... 400 (invalid org)
+  GET  enterprise.svc.ui.com/api/v1/organizations?status=active           200 {"data":[]}
+  GET  cloudaccess.svc.ui.com/api/v1/hosts?...                            200 empty
+  GET  cloudaccess.svc.ui.com/api/v1/sites?includeStatistics=true        200 empty
+  (enterprise.svc / cloudaccess.svc / billing.svc / cap.svc / umr.svc /
+   geo.svc / status.ui.com are outside the approved component list; observed only,
+   no auth exploration beyond what the in-scope UI triggered.)
+
+Result: no new confirmed high-impact finding. confirmed-vuln.txt unchanged.
+No Discord notification (notification bar not met).

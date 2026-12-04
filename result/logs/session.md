@@ -973,3 +973,26 @@ target: ui.com; model: deepseek-v4.1-flash-free; cwd: /home/runner/work/aaii-aau
   runtime `?link=` negative; new-backend path probes (geo-ip/announcements ->
   store.ui.com out of scope). No new in-scope endpoint.
 - Result: no new confirmed high-impact finding; no Discord notification.
+
+---
+
+## Session 43 — 2026-12-04T07:45Z (continuation, decision=preserved)
+- Agent/model: opencode / opencode/deepseek-v4.1-flash-free
+- Runner: GitHub Actions ubuntu; Node 22.23.5; Chrome 158.0.8127.107 headless;
+  Chrome DevTools MCP at http://127.0.0.1:9222
+- Scope: `ui.com` apex, `www.ui.com`, `account.ui.com` (preserved scope)
+- Start: 2026-12-04T07:45:03Z
+
+### Session 43 details
+- Build delta: account `index-D2KefnwA.js` sha256 `5fd82858…f32ea`; only route delta
+  vs S42 = removed `/billing/:orgId`; 105 API literals identical; sink counts identical.
+  www unchanged (dpl `1307abe3…`). Diff vs S30 (`970b5e85…`) same => rebuild only.
+- Restored CyberSecure subscribe postMessage bridge validated (source===parent,
+  https + {ubnt,ui,uisp}.com registrable domain, Zod, URLSearchParams, no sink).
+- Runtime (recovered valid A UBIC_AUTH): CyberSecure route markers
+  OCS43MARKER123/OCS43ORG/OCS43OPEN -> 0 DOM hits; "Gateway not available".
+  `org` marker only to out-of-scope enterprise.svc (400); no ips.svc call.
+- Maildrop OTP delivery currently empty (two 200 sends, no message) => fresh login
+  blocked; used prior valid session read-only. No writes/artifacts.
+- No new confirmed finding; no Discord notification.
+== session end 2026-12-04T07:54:00Z ==

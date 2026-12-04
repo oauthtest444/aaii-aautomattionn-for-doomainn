@@ -348,3 +348,14 @@
 - Cleanup: `PUT /zendesk/ticket/6186823/close` as B → `200`. **Not Vulnerable** (no raw
   HTML storage, no collaborator/cross-user delivery). `VULN-20261111-001` stands.
 - Evidence: `result/server-side/account.ui.com/traffic/session36-htmlbody-collab.txt`.
+
+## 24. Session 43 — maildrop OTP delivery unavailable; build rebuild-only
+- `account.ui.com` rebuilt to `index-D2KefnwA.js`; the only code delta vs S42 is the
+  removed `/billing/:orgId` route (already blocked). No new in-scope route/API.
+- Maildrop (`tan.tiger5564`, `overrated.chinchilla337`) returns an empty inbox even
+  after `POST /api/sso/v2/user/self/mfa/email/{id}/send` -> `200` twice. A fresh
+  email-OTP browser login was therefore not possible. A previously issued valid
+  Account A `UBIC_AUTH` (exp 2027-01-01) was reused read-only; no destructive tests.
+- This is an operational delivery blocker only. It does not change any prior finding,
+  and no authenticated write/IDOR test was performed this session.
+- Detail/evidence: `result/server-side/account.ui.com/traffic/session43-build-runtime.txt`.

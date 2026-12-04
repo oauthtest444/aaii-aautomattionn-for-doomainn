@@ -55,3 +55,18 @@ an org context (`F8 orgId`) only when `org` is present.
   `ips.svc.ui.com` / `enterprise.svc.ui.com` (not approved components) and requires an
   owned eligible gateway / org that the test accounts do not have. No scope expansion
   was performed.
+
+## Session 43 re-check (2026-12-04T07:53Z) — bundle `index-D2KefnwA.js`
+- Build delta vs S42 is only removal of `/billing/:orgId`; the CyberSecure API set and
+  sink counts are unchanged (105 API paths, 18 dangerouslySetInnerHTML / 23 innerHTML /
+  0 eval/Function/document.write/insertAdjacentHTML/srcdoc). Static source→sink review
+  re-confirmed: `gateway_hardware_id`/`host_id`/`org`/`open` only build URLSearchParams
+  queries (no HTML sink).
+- Authenticated runtime re-check (recovered valid A `UBIC_AUTH`): navigated to
+  `/subscriptions/cyber-secure/subscribe?gateway_hardware_id=OCS43MARKER123&org=OCS43ORG&open=OCS43OPEN`.
+  Body rendered "Gateway not available"; marker counts in `documentElement.outerHTML`:
+  `OCS43MARKER123`=0, `OCS43ORG`=0, `OCS43OPEN`=0. No reflection.
+- Network: `org` marker reached only out-of-scope
+  `enterprise.svc.ui.com/.../organizations/OCS43ORG/...` -> `400 invalid_organization_id`;
+  no `ips.svc` call because the gateway was not in A's own device list.
+- Status unchanged: client-side **Not Vulnerable**; server-side **Out of Scope**.

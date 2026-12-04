@@ -1123,3 +1123,29 @@ No new confirmed high-impact vulnerability. `confirmed-vuln.txt` unchanged.
   finding; `confirmed-vuln.txt` unchanged; no Discord notification.
 - Evidence: `result/client-side/www.ui.com/traffic/session42-rebuild.txt`,
   `result/server-side/account.ui.com/session42-ledger.md`.
+
+## Session 43 (2026-12-04T07:53Z) — rebuild only; /billing/:orgId removed; no new finding
+- Build delta: `account.ui.com` rotated to `assets/index-D2KefnwA.js`
+  (7,210,324 B, sha256 `5fd82858…f32ea`; previous S42 `index-D-5vDsy0.js`
+  `0c2076d2…68ea`). Extracted sets: 105 `/api/...` literals **identical** to S42;
+  `path:` route literals **39 vs 40 — only `/billing/:orgId` removed**; sink counts
+  identical (innerHTML 23, dangerouslySetInnerHTML 18, eval/Function/document.write/
+  insertAdjacentHTML/srcdoc/outerHTML 0). Secondary diff vs S30 `index-CGj0vhTX.js`
+  (`970b5e85…`) shows identical API set + same single route delta => rebuild/rollback
+  of known code, no new surface. `www.ui.com` unchanged (dpl `1307abe3…`).
+- Restored CyberSecure subscribe postMessage bridge audited: embedded-view +
+  `event.source===window.parent` + `dF` = https & registrable domain in
+  {ubnt.com,ui.com,uisp.com}, Zod-validated, URLSearchParams route build; no HTML sink.
+- Authenticated runtime re-check (recovered valid A `UBIC_AUTH`, exp 2027-01-01):
+  `/subscriptions/cyber-secure/subscribe?gateway_hardware_id=OCS43MARKER123&org=OCS43ORG&open=OCS43OPEN`
+  -> 200 SPA "Gateway not available"; marker hits in outerHTML = 0 for all three.
+  `org` marker reached only out-of-scope `enterprise.svc` (400 invalid org); no
+  `ips.svc` call (gateway not owned). Client-side Not Vulnerable; server-side Out of Scope.
+- Operational note: maildrop OTP delivery returned empty inbox after two `200`
+  send responses, so a fresh browser login was not possible; prior valid A session
+  reuse only (read-only navigation).
+- Status: **64 inventory routes (49 done / 14 blocked / 1 removed)**; no new
+  high-impact finding; `confirmed-vuln.txt` unchanged; no Discord notification.
+- Evidence: `result/server-side/account.ui.com/traffic/session43-build-runtime.txt`,
+  `result/client-side/account.ui.com/login/javascript/manifest-session43.md`,
+  `result/client-side/account.ui.com/subscriptions-cyber-secure-subscribe/route-report.md`.
