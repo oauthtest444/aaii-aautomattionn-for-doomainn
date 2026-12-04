@@ -996,3 +996,40 @@ target: ui.com; model: deepseek-v4.1-flash-free; cwd: /home/runner/work/aaii-aau
   blocked; used prior valid session read-only. No writes/artifacts.
 - No new confirmed finding; no Discord notification.
 == session end 2026-12-04T07:54:00Z ==
+
+---
+
+## Session 44 — 2026-12-04T20:41Z (continuation, decision=preserved)
+- Agent/model: opencode / opencode/deepseek-v4.1-flash-free
+- Runner: GitHub Actions ubuntu; Node 22.23.5; Chrome 158.0.8127.107 headless;
+  Chrome DevTools MCP at http://127.0.0.1:9222 (list_pages OK)
+- Scope: `ui.com` apex, `www.ui.com`, `account.ui.com`, `sso.ui.com`,
+  `account.svc.ui.com` (preserved scope)
+- Start: 2026-12-04T20:41:20Z
+
+### Session 44 details
+- Build delta: **none**. `account.ui.com` `assets/index-D2KefnwA.js`
+  sha256 `5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea`
+  (identical to S43). `www.ui.com` deploy `dpl=1307abe336eb4c872f2f42237966f37a8de5a287`
+  (identical to S42/S43); all 36 initial Turbopack chunk filenames identical to the
+  S42 manifest (index byte size differs only by dynamic content).
+- Fresh Account A email-OTP login succeeded (password -> 499 -> maildrop OTP ->
+  `/login/2fa` 200 -> `UBIC_AUTH`); `/user/self` 200.
+- Tested the two remaining untested in-scope sso paths:
+  - `POST /api/sso/v1/suspicious/confirm` — reachable unauthenticated; requires
+    `confirm_token` + `decision` (invalid choice -> `VALIDATION_ERROR`); rate-limited
+    (`429`). No token bypass; not exploitable without an emailed token.
+  - `POST /api/sso/v1/suspicious/confirm/inspect` — dummy token -> `INVALID_CONFIRMATION_TOKEN`.
+  - `PUT/GET /api/sso/v1/legacy/user/self/email` — always `403 AUTHENTICATION_FAILED`
+    (legacy change-email gated by absent `email_changeable`); no OTP bypass.
+- `/captcha.js` on `sso.ui.com` is a static 302 to `www.google.com/recaptcha/api.js`
+  (no user input); `/robots.txt` `Disallow: /`; `/sitemap.xml` 404.
+- Re-reviewed login redirect handling: `RH` parses `redirect`/`innerRedirect`;
+  `AP` requires http(s) + registrable domain in {ubnt.com, ui.com, uisp.com};
+  `NP` restricts inner routes. No external/javascript redirect (same blocked
+  `*.ui.com` prerequisite as CORS).
+- Exposed `GOOGLE_RECAPTCHA_SECRET_*` / `GOOGLE_MAPS_SECRET` constants were
+  re-observed; already assessed in S6 as public reCAPTCHA site keys (not a finding).
+  No new secret/validation finding.
+- No new confirmed finding; no Discord notification.
+== session end 2026-12-04T20:55:00Z ==

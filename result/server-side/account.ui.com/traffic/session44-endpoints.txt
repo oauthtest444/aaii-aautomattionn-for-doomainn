@@ -1,0 +1,25 @@
+Session 44 endpoint probes — 2026-12-04T20:48:18Z
+Auth: fresh Account A (email OTP) UBIC_AUTH present; test account only.
+
+== POST /api/sso/v1/suspicious/confirm (unauth) ==
+status=400
+{"confirm_token":["This field is required."],"decision":["This field is required."],"error":"VALIDATION_ERROR"}
+== POST /api/sso/v1/suspicious/confirm (auth, dummy token + invalid decision) ==
+status=400
+{"decision":["\"approve\" is not a valid choice."],"error":"VALIDATION_ERROR"}
+== POST /api/sso/v1/suspicious/confirm/inspect (unauth, dummy token) ==
+status=400
+{"detail":"Invalid token","error_code":"invalid_token","error":"INVALID_CONFIRMATION_TOKEN"}
+== PUT /api/sso/v1/legacy/user/self/email (auth, {}) ==
+status=403
+{"detail":"Incorrect authentication credentials.","error":"AUTHENTICATION_FAILED"}
+== GET https://sso.ui.com/captcha.js (redirect) ==
+HTTP/2 302 
+content-type: text/html; charset=utf-8
+location: https://www.google.com/recaptcha/api.js
+server: nginx
+
+
+== GET https://sso.ui.com/robots.txt ==
+User-agent: *
+Disallow: /

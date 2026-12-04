@@ -1529,6 +1529,18 @@
       ],
       "status": "not-vulnerable",
       "notes": "Session 41: exact bundle-config path (no call site) -> 404 nginx HTML for GET and OPTIONS. Dead config; prior S19 tested only /2fa/reset."
+    },
+    {
+      "method": "PUT",
+      "url": "https://sso.ui.com/api/sso/v1/legacy/user/self/email",
+      "auth": true,
+      "observations": "S44: 403 AUTHENTICATION_FAILED (legacy change-email gated by absent email_changeable). No OTP bypass. Not Vulnerable"
+    },
+    {
+      "method": "GET",
+      "url": "https://sso.ui.com/captcha.js",
+      "auth": false,
+      "observations": "S44: static 302 to https://www.google.com/recaptcha/api.js; no user input. Not Vulnerable"
     }
   ],
   "listeners": [
@@ -1574,10 +1586,10 @@
     }
   ],
   "last_session": {
-    "session": 43,
-    "date": "2026-12-04T07:53:00Z",
-    "build": "account index-D2KefnwA.js sha256 5fd82858...f32ea (new build; only delta vs S42 = removed /billing/:orgId route); www.ui.com dpl=1307abe3 unchanged",
-    "result": "no new confirmed high-impact finding; CyberSecure route re-check Not Vulnerable/Out of Scope",
+    "session": 44,
+    "date": "2026-12-04T20:55:00Z",
+    "build": "account index-D2KefnwA.js sha256 5fd82858...f32ea (unchanged vs S43); www.ui.com dpl=1307abe3 unchanged (36/36 chunk names identical to S42)",
+    "result": "no new confirmed high-impact finding; tested last untested sso paths (suspicious/confirm, legacy email verify) -> Not Vulnerable",
     "routes_done": 49,
     "routes_blocked": 14
   }

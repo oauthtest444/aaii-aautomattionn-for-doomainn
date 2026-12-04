@@ -1149,3 +1149,23 @@ No new confirmed high-impact vulnerability. `confirmed-vuln.txt` unchanged.
 - Evidence: `result/server-side/account.ui.com/traffic/session43-build-runtime.txt`,
   `result/client-side/account.ui.com/login/javascript/manifest-session43.md`,
   `result/client-side/account.ui.com/subscriptions-cyber-secure-subscribe/route-report.md`.
+
+## Session 44 (2026-12-04T20:41Z) — builds unchanged; remaining sso paths tested; no new finding
+- Build check: `account.ui.com` `assets/index-D2KefnwA.js` sha256 `5fd82858…f32ea`
+  (identical to S43). `www.ui.com` deploy `dpl=1307abe3…` unchanged; 36/36 initial
+  Turbopack chunk filenames identical to S42 manifest. No new surface.
+- Fresh A email-OTP login -> `UBIC_AUTH`; `/user/self` 200.
+- Newly tested (last untested in-scope sso paths):
+  - `POST /api/sso/v1/suspicious/confirm` (unauth reachable) -> `400 VALIDATION_ERROR`
+    (requires `confirm_token` + valid `decision`); rate-limited `429`. No token bypass.
+  - `POST /api/sso/v1/suspicious/confirm/inspect` dummy token -> `INVALID_CONFIRMATION_TOKEN`.
+  - `PUT/GET /api/sso/v1/legacy/user/self/email` -> `403 AUTHENTICATION_FAILED`
+    (legacy change-email gated by absent `email_changeable`). No OTP bypass.
+  - `sso.ui.com/captcha.js` -> static 302 to Google reCAPTCHA; `/robots.txt`
+    `Disallow: /`; `/sitemap.xml` 404. Not Vulnerable.
+- Login redirect parsing re-reviewed: `AP` = http(s) + registrable domain in
+  {ubnt.com,ui.com,uisp.com}; `NP` = internal-route allowlist. No external/js redirect
+  (same blocked `*.ui.com` prerequisite as credentialed CORS).
+- Status: **64 inventory routes (49 done / 14 blocked / 1 removed)**; no new
+  high-impact finding; `confirmed-vuln.txt` unchanged; no Discord notification.
+- Evidence: `result/server-side/account.ui.com/traffic/session44-endpoints.txt`.

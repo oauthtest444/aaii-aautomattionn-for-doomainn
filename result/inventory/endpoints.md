@@ -250,3 +250,13 @@ All requests used test accounts A/B. Cookies: `UBIC_AUTH` (HttpOnly, `.ui.com`, 
 | POST | /newsletters/ | www.ui.com | none | 403 | Django CSRF required; no unauth state change. Not Vulnerable |
 | GET | /support/warranty/?q= | www.ui.com | none | 200 | query percent-encoded into `og:url` + inline globals script; no XSS. Not Vulnerable |
 | GET | /compliance/?q= | www.ui.com | none | 200 | same encoded reflection. Not Vulnerable |
+
+## Session 44 additions (builds unchanged; last untested in-scope sso paths)
+| Method | Path | Host | Auth | Status | Result / notes |
+|--------|------|------|------|--------|----------------|
+| POST | /api/sso/v1/suspicious/confirm | sso.ui.com | none (token) | 400/429 | Reachable unauthenticated; requires `confirm_token` + valid `decision` (`VALIDATION_ERROR` for bad values); `429 RATE_LIMITED`. No token bypass. Not Vulnerable |
+| POST | /api/sso/v1/suspicious/confirm/inspect | sso.ui.com | none (token) | 400 | Dummy token -> `INVALID_CONFIRMATION_TOKEN`; no data. Not Vulnerable |
+| PUT/GET | /api/sso/v1/legacy/user/self/email | sso.ui.com | A L2 | 403 | `AUTHENTICATION_FAILED` for empty/dummy/`oneTimePassword`; legacy change-email gated by absent `email_changeable`. No OTP bypass. Not Vulnerable |
+| GET | /captcha.js | sso.ui.com | none | 302 | Static redirect to `https://www.google.com/recaptcha/api.js`; no user input. Not Vulnerable |
+| GET | /robots.txt | sso.ui.com | none | 200 | `User-agent: * Disallow: /`. |
+| GET | /sitemap.xml, /.well-known/security.txt | sso.ui.com | none | 404 | Not found. |

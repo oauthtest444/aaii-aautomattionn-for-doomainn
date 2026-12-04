@@ -885,3 +885,29 @@
   `result/server-side/account.ui.com/traffic/session43-build-runtime.txt`,
   `result/client-side/account.ui.com/login/javascript/manifest-session43.md`,
   `result/client-side/account.ui.com/subscriptions-cyber-secure-subscribe/route-report.md`.
+
+## Session 44 (2026-12-04T20:41Z; continuation, decision=preserved)
+- **Build delta: none.** `account.ui.com` `assets/index-D2KefnwA.js` sha256
+  `5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea` (identical
+  to S43). `www.ui.com` deploy `dpl=1307abe3…` unchanged; all 36 initial Turbopack
+  chunk filenames identical to the S42 manifest (index byte size differs only by
+  dynamic content). No new routes, API literals, or sinks.
+- Fresh Account A email-OTP login succeeded (password -> `499` -> maildrop OTP ->
+  `/login/2fa` 200 -> `UBIC_AUTH`); `/user/self` 200.
+- **Last untested in-scope sso paths tested (Not Vulnerable):**
+  `POST /api/sso/v1/suspicious/confirm` is reachable unauthenticated but requires a
+  `confirm_token` + valid `decision` (`400 VALIDATION_ERROR`), rate-limits (`429`),
+  and has no token bypass; `POST .../suspicious/confirm/inspect` returns
+  `INVALID_CONFIRMATION_TOKEN` for a dummy token; `PUT/GET
+  /api/sso/v1/legacy/user/self/email` always `403 AUTHENTICATION_FAILED` (legacy
+  change-email gated by absent `email_changeable`). `sso.ui.com/captcha.js` is a
+  static 302 to Google reCAPTCHA; `/robots.txt` `Disallow: /`.
+- Login redirect parsing re-checked: `AP` requires http(s) + registrable domain in
+  {ubnt.com, ui.com, uisp.com}; `NP` restricts inner routes. No external/`javascript:`
+  redirect (same blocked `*.ui.com` prerequisite as credentialed CORS).
+- Re-observed exposed `GOOGLE_RECAPTCHA_SECRET_*` / `GOOGLE_MAPS_SECRET` constants;
+  S6 already established the reCAPTCHA values are public site keys, not findings.
+- Route ledger unchanged: **64 inventory routes (49 done / 14 blocked / 1 removed)**.
+  No new confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord
+  notification. Evidence:
+  `result/server-side/account.ui.com/traffic/session44-endpoints.txt`.
