@@ -1,0 +1,27 @@
+timestamp=2026-12-05T20:17:48.828Z level=INFO run=f5180cfc message="creating instance" directory=/home/runner/work/_temp
+timestamp=2026-12-05T20:17:48.830Z level=INFO run=f5180cfc message=fromDirectory directory=/home/runner/work/_temp
+timestamp=2026-12-05T20:17:48.836Z level=INFO run=f5180cfc message=bootstrapping directory=/home/runner/work/_temp
+timestamp=2026-12-05T20:17:48.842Z level=INFO run=f5180cfc message=loading path=/home/runner/.config/opencode/config.json
+timestamp=2026-12-05T20:17:48.842Z level=INFO run=f5180cfc message=loading path=/home/runner/.config/opencode/opencode.json
+timestamp=2026-12-05T20:17:48.842Z level=INFO run=f5180cfc message=loading path=/home/runner/.config/opencode/opencode.jsonc
+timestamp=2026-12-05T20:17:48.944Z level=INFO run=f5180cfc message=loading path=/home/runner/.opencode/opencode.json
+timestamp=2026-12-05T20:17:48.944Z level=INFO run=f5180cfc message=loading path=/home/runner/.opencode/opencode.jsonc
+timestamp=2026-12-05T20:17:49.019Z level=INFO run=f5180cfc message="all LSPs are disabled"
+timestamp=2026-12-05T20:17:49.019Z level=INFO run=f5180cfc message="all formatters are disabled"
+timestamp=2026-12-05T20:17:49.019Z level=INFO run=f5180cfc message=init
+timestamp=2026-12-05T20:17:49.146Z level=INFO run=f5180cfc message=created id=ses_db824eda5ffebZOx2woQ5Y65KX slug=playful-star version=1.19.6 projectID=global directory=/home/runner/work/_temp path=home/runner/work/_temp workspaceID=undefined parentID=undefined title="New session - 2026-12-05T20:17:49.146Z" agent=undefined model=undefined metadata=undefined permission="[{\"permission\":\"question\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"plan_enter\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"plan_exit\",\"pattern\":\"*\",\"action\":\"deny\"}]" cost=0 tokens.input=0 tokens.output=0 tokens.reasoning=0 tokens.cache.read=0 tokens.cache.write=0 time.created=1796501869146 time.updated=1796501869146
+timestamp=2026-12-05T20:17:49.155Z level=INFO run=f5180cfc message="event connected"
+timestamp=2026-12-05T20:17:49.210Z level=INFO run=f5180cfc message=loop session.id=ses_db824eda5ffebZOx2woQ5Y65KX step=0
+timestamp=2026-12-05T20:17:49.601Z level=INFO run=f5180cfc message="shell tool using shell" shell=/bin/bash
+timestamp=2026-12-05T20:17:49.607Z level=INFO run=f5180cfc message=init count=1
+timestamp=2026-12-05T20:17:49.613Z level=INFO run=f5180cfc message=stream providerID=opencode modelID=deepseek-v4.1-flash-free session.id=ses_db824eda5ffebZOx2woQ5Y65KX small=true agent=title mode=primary
+timestamp=2026-12-05T20:17:49.617Z level=INFO run=f5180cfc message="llm runtime selected" llm.runtime=ai-sdk llm.provider=opencode llm.model=deepseek-v4.1-flash-free
+timestamp=2026-12-05T20:17:49.651Z level=INFO run=f5180cfc message="watcher backend" directory=/home/runner/work/_temp platform=linux backend=inotify
+timestamp=2026-12-05T20:17:49.657Z level=INFO run=f5180cfc message="project copy refresh started" projectID=global
+timestamp=2026-12-05T20:17:49.657Z level=INFO run=f5180cfc message="project copy refresh done" projectID=global updated=[] removed=[]
+timestamp=2026-12-05T20:17:49.673Z level=INFO run=f5180cfc message="booting location services" directory=/home/runner/work/_temp workspaceID=undefined
+timestamp=2026-12-05T20:17:49.918Z level=INFO run=f5180cfc message=process session.id=ses_db824eda5ffebZOx2woQ5Y65KX messageID=msg_247db141a001tf1wal9vWPZJgj
+timestamp=2026-12-05T20:17:49.919Z level=INFO run=f5180cfc message=stream providerID=opencode modelID=deepseek-v4.1-flash-free session.id=ses_db824eda5ffebZOx2woQ5Y65KX small=false agent=build mode=primary
+timestamp=2026-12-05T20:17:49.921Z level=INFO run=f5180cfc message="llm runtime selected" llm.runtime=ai-sdk llm.provider=opencode llm.model=deepseek-v4.1-flash-free
+timestamp=2026-12-05T20:17:49.970Z level=ERROR run=f5180cfc message="stream error" providerID=opencode modelID=deepseek-v4.1-flash-free session.id=ses_db824eda5ffebZOx2woQ5Y65KX small=false agent=build mode=primary error.error="AI_APICallError: Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go"
+timestamp=2026-12-05T20:18:47.398Z level=ERROR run=f5180cfc message="stream error" providerID=opencode modelID=deepseek-v4.1-flash-free session.id=ses_db824eda5ffebZOx2woQ5Y65KX small=true agent=title mode=primary error.error="AI_RetryError: Failed after 3 attempts. Last error: Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go"
