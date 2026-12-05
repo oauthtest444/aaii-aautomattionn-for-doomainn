@@ -1,0 +1,31 @@
+# Session 45 www.ui.com rebuild audit — 2026-12-05T07:22Z
+# Unauthenticated GETs only; www.ui.com is an approved component.
+
+Deploy rotated: dpl=7a3f0ac4aff10d9b7ae2fc06643f767b59fdb18c
+(index hash 6ef3efa76fad0a6d864a953b9a3353999fe02697cede21207c645a527cf86859).
+
+Initial chunk set: 36 referenced /_next/static/chunks/*.js filenames, all new vs S42-S44
+(full Turbopack rebuild). 18 chunks served (1.4 MB) fetched for audit; the other 18
+returned HTTP 404 from CloudFront (stale HTML references a partially-propagated deploy;
+not a security issue).
+
+Sink scan of served chunks:
+  dangerouslySetInnerHTML  2 files  -> React internals (react-dom) only, e.g.
+                                      htmlRef/rootHtml bootstrap + element validation
+  innerHTML                2 files  -> library internals
+  outerHTML/insertAdjacentHTML/document.write/eval/new Function/srcdoc -> 0
+  postMessage              3 files  -> React scheduler MessageChannel, axios
+                                      (source===window, random token), app bridge
+  addEventListener("message") 2 files -> Promise lib + axios; app listeners use
+                                      exact-origin (window.parent) or dF(origin)
+                                      https+registrable-domain allowlist
+  /api/ literals: only /api/sso/v1/user/self (account menu, withCredentials, text render)
+  route path literals: only app-internal (/login,/logout,/register) + static slugs
+=> No app-level HTML sink, no server action, no user-controlled DOM source. Same model
+   as prior sessions; no new client-side issue.
+
+Account bundle (unchanged) message-listener re-audit:
+  mz: e.source===window.parent && dF(e.origin) && Zod schema   (Megaphone/CyberSecure)
+  IdP: r.origin===window.location.origin only                  (msp-idp-setup-result)
+=> Both safe; any exploit still needs an attacker-controlled https://*.ui.com origin
+   (same blocked CORS/clickjacking prerequisite recorded in unresolved.md).

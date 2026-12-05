@@ -911,3 +911,31 @@
   No new confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord
   notification. Evidence:
   `result/server-side/account.ui.com/traffic/session44-endpoints.txt`.
+
+## Session 45 (2026-12-05T07:21Z; continuation, decision=preserved)
+- **Builds:** `account.ui.com` `assets/index-D2KefnwA.js` sha256
+  `5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea` (identical to
+  S43/S44). `www.ui.com` new Turbopack deploy `dpl=7a3f0ac4aff10d9b7ae2fc06643f767b59fdb18c`;
+  all 36 initial chunk filenames rotated (full rebuild). 18 served chunks audited:
+  `dangerouslySetInnerHTML`/`innerHTML` are React/axios internals only; no app-level
+  source→sink, no server action, only `/api/sso/v1/user/self` (text render). Same model.
+  The other 18 referenced chunks returned CloudFront 404 (partial deploy propagation).
+- **Fresh Account A email-OTP login succeeded** (password → `499` → maildrop OTP →
+  `/login/2fa` 200 → `UBIC_AUTH`); `/user/self` 200.
+- **Zendesk search endpoints** (`/zendesk/search_tickets`, `/zendesk/search_ccd`) are
+  reachable but reCAPTCHA-gated (`400 BAD_REQUEST "reCAPTCHA token was not provided"`);
+  no captcha bypass attempted → **Unresolved** (no practical route).
+- **Zendesk lists requester-scoped:** open `[]`, closed = A's own test ticket,
+  ccd `[]`, `/zendesk/user` = A's own. No cross-tenant data.
+- **Stored-XSS renderer:** only Zendesk-escaped `html_body` is passed to
+  `html-react-parser`; ticket `description` is not parsed. **Not Vulnerable**
+  (consistent with VULN-20261111-001).
+- **Message listeners safe:** `mz` = `event.source===window.parent` + `dF` (https +
+  registrable domain allowlist) + Zod; IdP listener = exact `window.location.origin`.
+  Any exploit still needs an attacker-controlled `https://*.ui.com` origin (none found).
+- Route ledger unchanged: **64 inventory routes (49 done / 14 blocked / 1 removed)**.
+  No new confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord
+  notification. Evidence:
+  `result/server-side/account.ui.com/traffic/session45-checks.txt`,
+  `result/server-side/account.ui.com/session45-ledger.md`,
+  `result/client-side/www.ui.com/traffic/session45-rebuild.txt`.

@@ -1033,3 +1033,10 @@ target: ui.com; model: deepseek-v4.1-flash-free; cwd: /home/runner/work/aaii-aau
   No new secret/validation finding.
 - No new confirmed finding; no Discord notification.
 == session end 2026-12-04T20:55:00Z ==
+
+## Session 45 — 2026-12-05T07:21Z
+- Agent: opencode (deepseek-v4.1-flash-free), Chrome DevTools MCP (Chrome/158.0.8127.107).
+- Run: continuation, decision=preserved (target_hash 3353d9c6... unchanged).
+- Build check: account.ui.com bundle `assets/index-D2KefnwA.js` sha256
+  `5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea` (identical to S43/S44).
+  www.ui.com deploy rotated to `dpl=7a3f0ac4aff10d9b7ae2fc06643f767b59fdb18c`.

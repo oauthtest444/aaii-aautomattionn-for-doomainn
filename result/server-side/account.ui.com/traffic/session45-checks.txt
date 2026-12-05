@@ -1,0 +1,36 @@
+# Session 45 server-side checks — 2026-12-05T07:24Z
+# Authorized test Account A: tan.tiger5564@maildrop.cc (disposable/public)
+# Scope: account.svc.ui.com (approved), sso.ui.com (approved). Read-only unless noted.
+
+## Build identity
+GET https://account.ui.com/ -> 200, references assets/index-D2KefnwA.js
+sha256(assets/index-D2KefnwA.js) = 5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea
+=> identical to S43/S44 (no new account code).
+
+## Fresh authenticated session (email OTP via maildrop)
+POST https://sso.ui.com/api/sso/v1/login {user,password} -> 499 required:2fa (sets UBIC_2FA)
+maildrop GraphQL inbox -> OTP email "MFA Login Authentication" -> code redeemed
+POST https://sso.ui.com/api/sso/v1/login/2fa {token:"<otp>"} -> 200 (sets UBIC_AUTH)
+GET  https://sso.ui.com/api/sso/v1/user/self -> 200 (user testttt12, twofa_enabled:true)
+=> auth confirmed; no writes performed.
+
+## Zendesk search endpoints (previously "dead UI code")
+POST https://account.svc.ui.com/zendesk/search_tickets {"query":"","status":"OPEN"}
+  -> 400 {"code":"BAD_REQUEST","message":"Invalid input, reCAPTCHA token was not provided"}
+POST https://account.svc.ui.com/zendesk/search_ccd {"query":"","status":"OPEN"}
+  -> 400 same reCAPTCHA-required error
+=> search is reCAPTCHA-gated (header x-captcha-token); not testable without a solved
+   token. No brute force / captcha bypass attempted (policy). Server-side search remains
+   untested; marked Unresolved (no practical route).
+
+## Zendesk list endpoints (read-only, requester-scoped by session cookie)
+GET https://account.svc.ui.com/zendesk/user         -> 200 (A's own Zendesk user)
+GET https://account.svc.ui.com/zendesk/tickets      -> 200 {"tickets":[],"totalTickets":0}
+GET https://account.svc.ui.com/zendesk/tickets/closed -> 200 (A's own prior test ticket 6138711)
+GET https://account.svc.ui.com/zendesk/tickets/ccd  -> 200 {"tickets":[],"totalTickets":0}
+=> requester scoping holds; no cross-tenant data.
+
+## Stored-XSS renderer confirmation (current bundle)
+Only call site of the html-react-parser (`r7t(i)`) is the comment component where
+`i = html_body` (Zendesk-escaped for end-user comments; re-confirmed S7 evidence).
+Ticket `description` is not passed to the parser. => no HTML sink for ticket description.
