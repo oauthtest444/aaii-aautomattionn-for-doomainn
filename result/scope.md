@@ -70,3 +70,11 @@
   `account.svc.ui.com`). Bounded unauth discovery only; no scope expansion.
 - www.ui.com live `sitemap.xml` (82 URLs) screened for reflected params and redirects
   (in-scope marketing microsite, unauthenticated GETs only).
+
+## Session 47 scope notes
+- Re-verified build delta only on approved components: `account.ui.com`
+  (unchanged bundle) and `www.ui.com`/`ui.com` (new deploy
+  `dpl=ad776059…`, 36 rotated Turbopack chunks). Audited the new chunks and ran a
+  bounded 48-probe reflection/redirect screen on 8 `www.ui.com` routes; no
+  Location header and only percent-encoded RSC reflection. Out-of-scope
+  `billing.svc.ui.com` remains observed-only; no scope expansion.

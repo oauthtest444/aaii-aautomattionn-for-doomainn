@@ -239,7 +239,7 @@
         "https://www.ui.com/microsite/static/Landing-BaDyOaz_.js",
         "https://www.ui.com/microsite/static/layout-CgCwx8Gc.js"
       ],
-      "notes": "Session 5: no URL-driven DOM source/sink; static-config redirect only; no in-scope message listener. Session 21: rebuilt as Next.js/Turbopack App Router on Vercel; middleware rewrites to /us/en; no server actions, /_next/image and source maps 404; CVE-2025-29927 middleware-subrequest payloads ineffective"
+      "notes": "Session 5: no URL-driven DOM source/sink; static-config redirect only; no in-scope message listener. Session 21: rebuilt as Next.js/Turbopack App Router on Vercel; middleware rewrites to /us/en; no server actions, /_next/image and source maps 404; CVE-2025-29927 middleware-subrequest payloads ineffective S47: new www deploy dpl=ad776059 (36 rotated chunks) audited; static i18n/framework sinks only, no URL source->sink; 48-probe reflection/redirect screen negative."
     },
     {
       "url": "https://unifi.ui.com/ (wildcard *.ui.com)",
@@ -1586,10 +1586,10 @@
     }
   ],
   "last_session": {
-    "session": 46,
-    "date": "2026-12-06T07:07:00Z",
-    "build": "account index-D2KefnwA.js sha256 5fd82858...f32ea (unchanged vs S43-S45); www/ui.com dpl=7a3f0ac4 unchanged vs S45",
-    "result": "no new confirmed high-impact finding; surface re-diff (119 API / 39 route literals) all ledgered; registration captcha enforced (403 invalid captcha) -> Not Vulnerable",
+    "session": 47,
+    "date": "2026-12-06T20:19:00Z",
+    "build": "account index-D2KefnwA.js sha256 5fd82858...f32ea (unchanged vs S43-S46); www/ui.com NEW dpl=ad776059c078b388fc6517040b6e7ec19dd4320b (36 chunks rotated)",
+    "result": "no new confirmed high-impact finding; new www deploy audited (36 chunks, static i18n/framework sinks only); 48-probe reflection/redirect screen negative (RSC percent-encoding); fresh A login OK; blocked-route preconditions unchanged",
     "routes_done": 57,
     "routes_blocked": 14
   }

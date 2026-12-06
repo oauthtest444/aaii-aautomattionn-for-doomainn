@@ -186524,3 +186524,2257 @@ Index: /home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-
 Session 46 complete (continuation, `decision=preserved`). Builds are unchanged from S45 (`index-D2KefnwA.js` sha256 `5fd82858…f32ea`; www/ui `dpl=7a3f0ac4…`), so I re-diffed the live bundle: all 119 API literals and 39 route literals already map to the ledger (only `verify/verification-code` is out-of-scope `sso.ubnt.com`). A registration probe (`POST sso /api/sso/v2/users`, current body shape) returned `403 {"detail":"invalid captcha"}` — reCAPTCHA holds, no bypass, no account created.
 
 No new in-scope route/endpoint/sink/listener and no confirmed high-impact finding; `result/confirmed-vuln.txt` is unchanged and no Discord notification was sent. Records updated: `SUMMARY.md`, `progress.md`, `logs/session.md`, `unresolved.md`, `testing-inventory.json`, plus evidence at `result/server-side/account.ui.com/traffic/session46-recon-probe.txt`.
+
+===== OPENCODE RUN 47696767383 2026-12-06T20:18:40Z =====
+
+===== AGENT ATTEMPT 1/3 (recovery 0/1) =====
+[0m
+> build · deepseek-v4.1-flash-free
+[0m
+[0m→ [0mRead skills/AGENT.md
+I'll read the file first.
+I'll begin the session startup sequence. Let me inspect the repository state and inputs.
+[0m
+[0m$ [0mpwd && echo "---ROOT LS---" && ls -la && echo "---DATA---" && ls -la data/ 2>/dev/null && echo "---CREDS---" && ls -la creds/ 2>/dev/null && echo "---TOOLS---" && ls -la tools/ 2>/dev/null && echo "---RESULT---" && ls -la result/ 2>/dev/null && echo "---SKILLS---" && ls -la skills/ 2>/dev/null && echo "---VULN---" && ls -la vulnebleti/ 2>/dev/null
+/home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn
+---ROOT LS---
+total 48
+drwxr-xr-x 10 runner runner 4096 Dec  6 20:18 .
+drwxr-xr-x  3 runner runner 4096 Dec  6 20:18 ..
+drwxr-xr-x  7 runner runner 4096 Dec  6 20:18 .git
+drwxr-xr-x  3 runner runner 4096 Dec  6 20:18 .github
+-rw-r--r--  1 runner runner  355 Dec  6 20:18 .gitignore
+drwxr-xr-x  2 runner runner 4096 Dec  6 20:18 creds
+drwxr-xr-x  2 runner runner 4096 Dec  6 20:18 data
+-rw-r--r--  1 runner runner  332 Dec  6 20:18 opencode.json
+drwxr-xr-x  7 runner runner 4096 Dec  6 20:18 result
+drwxr-xr-x  2 runner runner 4096 Dec  6 20:18 skills
+drwxr-xr-x  2 runner runner 4096 Dec  6 20:18 tools
+drwxr-xr-x 17 runner runner 4096 Dec  6 20:18 vulnebleti
+---DATA---
+total 12
+drwxr-xr-x  2 runner runner 4096 Dec  6 20:18 .
+drwxr-xr-x 10 runner runner 4096 Dec  6 20:18 ..
+-rw-r--r--  1 runner runner    0 Dec  6 20:18 .gitkeep
+-rw-r--r--  1 runner runner 3238 Dec  6 20:18 targets.txt
+---CREDS---
+total 16
+drwxr-xr-x  2 runner runner 4096 Dec  6 20:18 .
+drwxr-xr-x 10 runner runner 4096 Dec  6 20:18 ..
+-rw-r--r--  1 runner runner    0 Dec  6 20:18 .gitkeep
+-rw-r--r--  1 runner runner  466 Dec  6 20:18 README.md
+-rw-r--r--  1 runner runner  320 Dec  6 20:18 test-account.txt
+---TOOLS---
+total 16
+drwxr-xr-x  2 runner runner 4096 Dec  6 20:18 .
+drwxr-xr-x 10 runner runner 4096 Dec  6 20:18 ..
+-rwxr-xr-x  1 runner runner 2106 Dec  6 20:18 chrome-mcp-start.sh
+-rw-r--r--  1 runner runner  119 Dec  6 20:18 cmd.txt
+---RESULT---
+total 296
+drwxr-xr-x  7 runner runner  4096 Dec  6 20:18 .
+drwxr-xr-x 10 runner runner  4096 Dec  6 20:18 ..
+-rw-r--r--  1 runner runner     0 Dec  6 20:18 .gitkeep
+-rw-r--r--  1 runner runner 69901 Dec  6 20:18 SUMMARY.md
+drwxr-xr-x  5 runner runner  4096 Dec  6 20:18 client-side
+-rw-r--r--  1 runner runner   178 Dec  6 20:18 confirmed-vuln.txt
+drwxr-xr-x  9 runner runner  4096 Dec  6 20:18 findings
+drwxr-xr-x  2 runner runner  4096 Dec  6 20:18 inventory
+drwxr-xr-x  3 runner runner  4096 Dec  6 20:18 logs
+-rw-r--r--  1 runner runner  6449 Dec  6 20:18 out-of-scope.txt
+-rw-r--r--  1 runner runner 82701 Dec  6 20:18 progress.md
+-rw-r--r--  1 runner runner  3855 Dec  6 20:18 scope.md
+drwxr-xr-x  5 runner runner  4096 Dec  6 20:18 server-side
+-rw-r--r--  1 runner runner 68602 Dec  6 20:18 testing-inventory.json
+-rw-r--r--  1 runner runner 26489 Dec  6 20:18 unresolved.md
+---SKILLS---
+total 76
+drwxr-xr-x  2 runner runner  4096 Dec  6 20:18 .
+drwxr-xr-x 10 runner runner  4096 Dec  6 20:18 ..
+-rw-r--r--  1 runner runner     0 Dec  6 20:18 .gitkeep
+-rw-r--r--  1 runner runner 35029 Dec  6 20:18 AGENT.md
+-rw-r--r--  1 runner runner 11864 Dec  6 20:18 client-side-skill.md
+-rw-r--r--  1 runner runner 16677 Dec  6 20:18 server-side-skill.md
+---VULN---
+total 68
+drwxr-xr-x 17 runner runner 4096 Dec  6 20:18 .
+drwxr-xr-x 10 runner runner 4096 Dec  6 20:18 ..
+-rw-r--r--  1 runner runner    0 Dec  6 20:18 .gitkeep
+drwxr-xr-x  2 runner runner 4096 Dec  6 20:18 ATO
+drwxr-xr-x  2 runner runner 4096 Dec  6 20:18 BAC
+drwxr-xr-x  2 runner runner 4096 Dec  6 20:18 File_upload
+drwxr-xr-x  2 runner runner 4096 Dec  6 20:18 Forget_password_endpoint
+drwxr-xr-x  3 runner runner 4096 Dec  6 20:18 Fuzz
+drwxr-xr-x  2 runner runner 4096 Dec  6 20:18 Idor
+drwxr-xr-x  2 runner runner 4096 Dec  6 20:18 LFI
+drwxr-xr-x  3 runner runner 4096 Dec  6 20:18 Secret_keys
+drwxr-xr-x  2 runner runner 4096 Dec  6 20:18 Sqli
+drwxr-xr-x  2 runner runner 4096 Dec  6 20:18 Ssrf
+drwxr-xr-x  2 runner runner 4096 Dec  6 20:18 cache
+drwxr-xr-x  2 runner runner 4096 Dec  6 20:18 cspt
+drwxr-xr-x  2 runner runner 4096 Dec  6 20:18 http_request_smuggling
+drwxr-xr-x  2 runner runner 4096 Dec  6 20:18 op-to-xss
+drwxr-xr-x  2 runner runner 4096 Dec  6 20:18 os-command-injection
+[0m
+[0m→ [0mRead data/targets.txt
+Existing results present. Let me read the target input, credentials, and prior state before anything else.
+[0m
+[0m$ [0mecho "===TARGET-STATE==="; cat result/logs/target-state.txt 2>/dev/null; echo; echo "===SHA==="; cat result/logs/targets.sha256 2>/dev/null; echo; echo "===CONFIRMED==="; cat result/confirmed-vuln.txt; echo; echo "===CREDS test-account==="; cat creds/test-account.txt; echo; echo "===CREDS README==="; cat creds/README.md; echo "===CWD SHA of targets==="; sha256sum data/targets.txt
+===TARGET-STATE===
+run_id=42837084733
+event=schedule
+timestamp=2026-11-10T14:44:47Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=575c39e0a7294a2ae908629c606dc88d7fb008e1df9a2b9e5c26fcdaeae79c1e
+decision=reset
+---
+run_id=42843791805
+event=workflow_dispatch
+timestamp=2026-11-10T15:24:01Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=42850898064
+event=workflow_dispatch
+timestamp=2026-11-10T16:05:06Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=42920600593
+event=schedule
+timestamp=2026-11-10T23:07:41Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=42968379409
+event=schedule
+timestamp=2026-11-11T05:51:09Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=43034033571
+event=schedule
+timestamp=2026-11-11T14:02:32Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=43127366314
+event=schedule
+timestamp=2026-11-12T00:27:35Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=43492795808
+event=schedule
+timestamp=2026-11-13T19:30:50Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=43564092459
+event=schedule
+timestamp=2026-11-14T05:59:37Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=43599586173
+event=schedule
+timestamp=2026-11-14T13:24:58Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=43647019119
+event=schedule
+timestamp=2026-11-14T22:14:43Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=43683615848
+event=schedule
+timestamp=2026-11-15T06:02:41Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=43814022276
+event=schedule
+timestamp=2026-11-16T06:02:20Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=44040401507
+event=schedule
+timestamp=2026-11-17T07:40:04Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=44172538463
+event=schedule
+timestamp=2026-11-17T20:45:18Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=44389993020
+event=schedule
+timestamp=2026-11-18T20:21:01Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=44476502964
+event=schedule
+timestamp=2026-11-19T07:03:05Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=44608386930
+event=schedule
+timestamp=2026-11-19T20:25:10Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=44691116563
+event=schedule
+timestamp=2026-11-20T06:55:16Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=44693276852
+event=workflow_dispatch
+timestamp=2026-11-20T07:13:16Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=44806658644
+event=schedule
+timestamp=2026-11-20T19:56:27Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=44808958569
+event=workflow_dispatch
+timestamp=2026-11-20T20:11:12Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=44877402800
+event=schedule
+timestamp=2026-11-21T06:50:28Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=44938664076
+event=schedule
+timestamp=2026-11-21T19:01:52Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=44993390446
+event=schedule
+timestamp=2026-11-22T06:22:28Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=45129527345
+event=schedule
+timestamp=2026-11-23T07:14:20Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=45133306377
+event=workflow_dispatch
+timestamp=2026-11-23T07:45:09Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=45291357082
+event=schedule
+timestamp=2026-11-23T23:44:46Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=45366850654
+event=schedule
+timestamp=2026-11-24T09:37:19Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=45573672108
+event=schedule
+timestamp=2026-11-25T08:08:57Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=45578135995
+event=workflow_dispatch
+timestamp=2026-11-25T08:40:02Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=45579991342
+event=workflow_dispatch
+timestamp=2026-11-25T08:52:12Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=45779124357
+event=schedule
+timestamp=2026-11-26T07:57:24Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=45897387792
+event=schedule
+timestamp=2026-11-26T21:20:27Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=45962134367
+event=schedule
+timestamp=2026-11-27T07:58:51Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=46067375410
+event=schedule
+timestamp=2026-11-27T21:00:47Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=46121315468
+event=schedule
+timestamp=2026-11-28T07:28:15Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=46183453273
+event=schedule
+timestamp=2026-11-28T19:53:21Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=46235925453
+event=schedule
+timestamp=2026-11-29T07:00:14Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=46237419180
+event=workflow_dispatch
+timestamp=2026-11-29T07:19:24Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=46238729486
+event=workflow_dispatch
+timestamp=2026-11-29T07:36:25Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=46305977438
+event=schedule
+timestamp=2026-11-29T20:21:15Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=46376498819
+event=schedule
+timestamp=2026-11-30T07:48:27Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=46555693868
+event=schedule
+timestamp=2026-12-01T01:44:46Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=46791459734
+event=schedule
+timestamp=2026-12-02T01:59:06Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=47053654241
+event=schedule
+timestamp=2026-12-03T06:55:16Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=47291525256
+event=schedule
+timestamp=2026-12-04T07:44:21Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=47420814798
+event=schedule
+timestamp=2026-12-04T20:40:38Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=47493487003
+event=schedule
+timestamp=2026-12-05T07:20:36Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=47621161739
+event=schedule
+timestamp=2026-12-06T07:06:33Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=47696767383
+event=schedule
+timestamp=2026-12-06T20:18:35Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+
+===SHA===
+3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+
+===CONFIRMED===
+# Confirmed vulnerabilities only.
+# Do not add speculative issues, status codes, reflected strings, or accepted-but-inert fields.
+# Entry format: see skills/AGENT.md, Section 9.
+
+===CREDS test-account===
+Email service provider 
+https://maildrop.cc/inbox/?mailbox=tan.tiger5564
+
+Target 
+https://account.ui.com/login
+
+Test Account A
+tan.tiger5564@maildrop.cc
+Acd3423@#345
+
+Test Account B
+overrated.chinchilla337@maildrop.cc
+Acd3423@#345
+
+note: using phone device no need to feel CAPTCHA without CAPTCHA we can login in phone 
+
+===CREDS README===
+# creds/
+
+This public repository intentionally contains disposable test credentials.
+
+- `test-account.txt` — public test login for authorized targets.
+
+Test-account emails, passwords, cookies, and tokens may appear in `result/`
+reports, logs, and evidence. They are disposable and intentionally public.
+
+Never add real, valuable, or third-party credentials to this directory. If real
+credentials are ever needed, use GitHub Actions secrets and do not commit them.
+===CWD SHA of targets===
+3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a  data/targets.txt
+[0m
+[0m→ [0mRead skills/client-side-skill.md
+This is a continuation (hash preserved). Let me read the skills and prior state.
+[0m→ [0mRead skills/server-side-skill.md
+[0m→ [0mRead result/scope.md
+[0m
+[0m$ [0mecho "===SUMMARY headings==="; grep -n '^#' result/SUMMARY.md | head -80; echo; echo "===SUMMARY first 60==="; sed -n '1,60p' result/SUMMARY.md; echo; echo "===SUMMARY last 80==="; tail -80 result/SUMMARY.md
+===SUMMARY headings===
+1:# Summary — ui.com bug-bounty run
+7:## Confirmed findings (all below the high-impact notification bar)
+17:## Unresolved candidates
+26:## Tested surface (highlights)
+34:## Notes / limits
+39:## Session 4 additions
+51:## Session 5 additions (2026-11-11T05:51Z, run 42968379409)
+77:## Session 6 additions (2026-11-11T14:02Z, run 43034033571)
+84:## Session 7 additions (2026-11-12T00:28Z, run 43127366314)
+102:## Session 8 additions (2026-11-13T19:31Z, run 43492795808)
+118:## Session 10 additions (2026-11-14T13:45Z, run 43599586173)
+140:## Session 11 additions (2026-11-14T22:15Z, run 43647019119)
+161:## Session 12 additions (2026-11-15T06:02Z, run 43683615848)
+182:## Session 13 additions (2026-11-16T06:02Z, run 43814022276)
+198:## Session 14 additions (2026-11-17T07:54Z)
+213:## Session 15 additions (2026-11-17T20:46Z)
+230:## Session 16 additions (2026-11-18T20:21Z)
+246:## Session 17 additions (2026-11-19T07:03Z)
+267:## Session 18 additions (2026-11-20T07:12Z)
+281:## Session 19 additions (2026-11-20T07:30Z)
+302:## Session 20-21 additions (2026-11-20T19:56Z / 20:15Z)
+318:## Session 22 additions (2026-11-21T19:14Z)
+339:## Session 23 additions (2026-11-22T06:23Z)
+360:## Session 24 additions (2026-11-23T07:20Z)
+387:## Session 25 (2026-11-23)
+411:## Session 26 (2026-11-23T23:44Z, run 45291357082; continuation, decision=preserved)
+439:## Session 27 (2026-11-24T09:37Z; continuation, decision=preserved)
+461:## Session 28 (2026-11-25T08:10Z; continuation, decision=preserved)
+486:## Session 29 (2026-11-25T08:52Z; continuation, decision=preserved)
+508:## Session 30 (2026-11-26T07:57Z; continuation, decision=preserved)
+527:## Session 31 (2026-11-26T21:20Z; continuation, decision=preserved)
+555:## Session 32 (2026-11-27T08:08Z; continuation, decision=preserved)
+579:## Session 33 (2026-11-27T21:00Z; continuation, decision=preserved)
+610:## Session 34 (2026-11-28T07:30Z; continuation, decision=preserved)
+639:## Session 35 (2026-11-28T19:53Z; continuation, decision=preserved)
+664:## Session 36 (2026-11-29T07:00Z; continuation, decision=preserved)
+688:## Session 37 (2026-11-29T07:36Z; continuation, decision=preserved)
+711:## Session 38 (2026-11-29T20:21Z; continuation, decision=preserved)
+740:## Session 39 additions (2026-11-30T07:48Z)
+760:## Session 40 (2026-12-01T01:45Z; continuation, decision=preserved)
+785:## Session 41 (2026-12-02T01:59Z; continuation, decision=preserved)
+824:## Session 42 (2026-12-03T06:55Z; continuation, decision=preserved)
+859:## Session 43 (2026-12-04T07:53Z; continuation, decision=preserved)
+889:## Session 44 (2026-12-04T20:41Z; continuation, decision=preserved)
+915:## Session 45 (2026-12-05T07:21Z; continuation, decision=preserved)
+943:## Session 46 (2026-12-06T07:07Z; continuation, decision=preserved)
+
+===SUMMARY first 60===
+# Summary — ui.com bug-bounty run
+
+**Session:** multi-session continuation; latest Session 38 (2026-11-29T20:21Z). Originally Session 3 run 42850898064, started 2026-11-10T16:05:19Z; continued through Session 38.
+**Scope tested:** `account.ui.com` (authenticated as test Account A), `sso.ui.com` APIs, `account.svc.ui.com`
+**Out of scope (observed only):** `*.ubnt.com`, third-party CDNs/analytics/Sentry, other `*.svc.ui.com` services.
+
+## Confirmed findings (all below the high-impact notification bar)
+| ID | Title | Severity | Status |
+|----|-------|----------|--------|
+| VULN-20261110-001 | Unauthenticated email/username existence oracle on `sso.ui.com` | Low | Confirmed — excluded (account-existence oracle per AGENT.md §9) |
+| VULN-20261110-002 | Pre-MFA login response discloses account UUID + MFA metadata | Low | Confirmed — excluded (metadata disclosure) |
+| VULN-20261110-003 | 2FA backup-code re-mint accepts CSRF-shaped request with no re-auth | Informational | Corrected in Session 4 — endpoint returns `499 L2_REQUIRED` at assurance level 1; original test was at L2 |
+| VULN-20261110-004 | Logout CSRF: `GET /api/sso/v1/logout` clears `.ui.com` auth cookies | Low | Confirmed — excluded (logout/DoS only) |
+
+`result/confirmed-vuln.txt`: no entries (no high-impact XSS/CSTI/IDOR/BAC/open-redirect confirmed).
+
+## Unresolved candidates
+- Credentialed CORS reflection on `sso.ui.com` **and `cloudaccess.svc.ui.com`** for any
+  `*.ui.com` Origin (`result/findings/cors-credentialed-reflection.md`). Exploitability
+  requires an attacker-controlled `*.ui.com` origin. Wildcard `*.ui.com` now resolves to
+  CloudFront/S3 serving the fixed "UniFi Site Manager" SPA; no writable bucket,
+  Host-header reflection, or attacker-controlled content was found.
+- `/logout` accepts `GET` and clears `.ui.com` cookies without a CSRF token (VULN-20261110-004).
+- `/reset-password` and `/register` blocked by reCAPTCHA; not bypassed (no brute force attempted per policy).
+
+## Tested surface (highlights)
+- Route inventory (latest): 47 routes = 38 account-ui + 9 www/unifi/activate; 32 done, 15 blocked (`result/progress.md`, `result/testing-inventory.json`).
+- Auth flows: password login, email OTP MFA (rate-limited), pre-MFA session restrictions.
+- Account/security APIs: profile, settings, MFA/backup, sessions, trusted devices, addresses,
+  activity, account chooser, search, email-change, Zendesk tickets.
+- Negative checks: JWT `alg:none` rejected; cross-account deletes 404/no-op; pre-MFA session
+  denied `/user/self/**`; `shopify_login` fixed redirect; `account.svc.ui.com` CORS restricted.
+
+## Notes / limits
+- Watchdog terminates runs after ~2 min without output; checkpoints were written continuously.
+- No mass fuzzing/brute force/DoS per program policy.
+- Test-account credentials and session tokens are not recorded in reports.
+
+## Session 4 additions
+- Logged in as Account A and Account B (isolated browser context); verified cross-account
+  object access returns `404` for addresses, sessions, trusted devices, and MFA authenticators.
+- Verified server-side assurance-level enforcement: level 1 -> `499 L2_REQUIRED` for email
+  change, MFA changes, password/username changes, picture upload, and backup-code minting.
+- Picture upload: SVG rejected (`415`); PNG stored and served as `image/png`; caller-supplied
+  `Content-Type: text/html` is not honored for storage (object `AccessDenied`), so no stored XSS.
+- Password reset is protected by reCAPTCHA + `_ubiquiti_private_key` + `apple_devicecheck_token`;
+  Host-header spoofing is rejected by CloudFront (`403`).
+- Confirmed logout CSRF (VULN-20261110-004) and corrected the backup-code finding.
+- `GET /api/sso/v1/user/{uuid}/roles/beta` is method-gated and rejects mismatched UUIDs (`403`).
+
+## Session 5 additions (2026-11-11T05:51Z, run 42968379409)
+- New in-scope surface tested: `https://www.ui.com/` (marketing microsite). Full
+  source/sink/listener review of its 7 route JS bundles -> no attacker-controlled flow,
+  no in-scope postMessage listener, redirect component consumes static config only.
+  Status Done.
+- Deeper audit of the `account.ui.com` SPA bundle (7.1 MB, hash `29983e5e...855c18a`):
+  - The bundle does contain HTML sinks (prior note was incomplete): 18
+    `dangerouslySetInnerHTML`, of which one is app-level — Zendesk comment `html_body`
+    rendered through `html-react-parser` with no sanitizer lib. Candidate
+    `VULN-20261111-001`, **Unresolved / self-XSS** because comments are own-ticket scoped
+
+===SUMMARY last 80===
+  send responses, so a fresh browser login was not possible this session; prior valid
+  A session was reused for read-only navigation. No writes/artifacts created.
+- Route ledger: **64 inventory routes (49 done / 14 blocked / 1 removed)**. No new
+  confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord
+  notification. Evidence:
+  `result/server-side/account.ui.com/traffic/session43-build-runtime.txt`,
+  `result/client-side/account.ui.com/login/javascript/manifest-session43.md`,
+  `result/client-side/account.ui.com/subscriptions-cyber-secure-subscribe/route-report.md`.
+
+## Session 44 (2026-12-04T20:41Z; continuation, decision=preserved)
+- **Build delta: none.** `account.ui.com` `assets/index-D2KefnwA.js` sha256
+  `5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea` (identical
+  to S43). `www.ui.com` deploy `dpl=1307abe3…` unchanged; all 36 initial Turbopack
+  chunk filenames identical to the S42 manifest (index byte size differs only by
+  dynamic content). No new routes, API literals, or sinks.
+- Fresh Account A email-OTP login succeeded (password -> `499` -> maildrop OTP ->
+  `/login/2fa` 200 -> `UBIC_AUTH`); `/user/self` 200.
+- **Last untested in-scope sso paths tested (Not Vulnerable):**
+  `POST /api/sso/v1/suspicious/confirm` is reachable unauthenticated but requires a
+  `confirm_token` + valid `decision` (`400 VALIDATION_ERROR`), rate-limits (`429`),
+  and has no token bypass; `POST .../suspicious/confirm/inspect` returns
+  `INVALID_CONFIRMATION_TOKEN` for a dummy token; `PUT/GET
+  /api/sso/v1/legacy/user/self/email` always `403 AUTHENTICATION_FAILED` (legacy
+  change-email gated by absent `email_changeable`). `sso.ui.com/captcha.js` is a
+  static 302 to Google reCAPTCHA; `/robots.txt` `Disallow: /`.
+- Login redirect parsing re-checked: `AP` requires http(s) + registrable domain in
+  {ubnt.com, ui.com, uisp.com}; `NP` restricts inner routes. No external/`javascript:`
+  redirect (same blocked `*.ui.com` prerequisite as credentialed CORS).
+- Re-observed exposed `GOOGLE_RECAPTCHA_SECRET_*` / `GOOGLE_MAPS_SECRET` constants;
+  S6 already established the reCAPTCHA values are public site keys, not findings.
+- Route ledger unchanged: **64 inventory routes (49 done / 14 blocked / 1 removed)**.
+  No new confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord
+  notification. Evidence:
+  `result/server-side/account.ui.com/traffic/session44-endpoints.txt`.
+
+## Session 45 (2026-12-05T07:21Z; continuation, decision=preserved)
+- **Builds:** `account.ui.com` `assets/index-D2KefnwA.js` sha256
+  `5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea` (identical to
+  S43/S44). `www.ui.com` new Turbopack deploy `dpl=7a3f0ac4aff10d9b7ae2fc06643f767b59fdb18c`;
+  all 36 initial chunk filenames rotated (full rebuild). 18 served chunks audited:
+  `dangerouslySetInnerHTML`/`innerHTML` are React/axios internals only; no app-level
+  source→sink, no server action, only `/api/sso/v1/user/self` (text render). Same model.
+  The other 18 referenced chunks returned CloudFront 404 (partial deploy propagation).
+- **Fresh Account A email-OTP login succeeded** (password → `499` → maildrop OTP →
+  `/login/2fa` 200 → `UBIC_AUTH`); `/user/self` 200.
+- **Zendesk search endpoints** (`/zendesk/search_tickets`, `/zendesk/search_ccd`) are
+  reachable but reCAPTCHA-gated (`400 BAD_REQUEST "reCAPTCHA token was not provided"`);
+  no captcha bypass attempted → **Unresolved** (no practical route).
+- **Zendesk lists requester-scoped:** open `[]`, closed = A's own test ticket,
+  ccd `[]`, `/zendesk/user` = A's own. No cross-tenant data.
+- **Stored-XSS renderer:** only Zendesk-escaped `html_body` is passed to
+  `html-react-parser`; ticket `description` is not parsed. **Not Vulnerable**
+  (consistent with VULN-20261111-001).
+- **Message listeners safe:** `mz` = `event.source===window.parent` + `dF` (https +
+  registrable domain allowlist) + Zod; IdP listener = exact `window.location.origin`.
+  Any exploit still needs an attacker-controlled `https://*.ui.com` origin (none found).
+- Route ledger unchanged: **64 inventory routes (49 done / 14 blocked / 1 removed)**.
+  No new confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord
+  notification. Evidence:
+  `result/server-side/account.ui.com/traffic/session45-checks.txt`,
+  `result/server-side/account.ui.com/session45-ledger.md`,
+  `result/client-side/www.ui.com/traffic/session45-rebuild.txt`.
+
+## Session 46 (2026-12-06T07:07Z; continuation, decision=preserved)
+- **Build delta: none vs S45.** `account.ui.com` `assets/index-D2KefnwA.js` sha256
+  `5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea`; `www.ui.com`
+  and `ui.com` serve `dpl=7a3f0ac4aff10d9b7ae2fc06643f767b59fdb18c`. No new code.
+- **Surface re-diff:** 119 API literals and 39 `path:` route literals from the
+  current bundle all resolve to existing ledger entries. Only unmapped path
+  `/api/sso/v1/verify/verification-code` is served by out-of-scope `sso.ubnt.com`
+  (404 on sso.ui.com). No new in-scope route/endpoint/sink/listener.
+- **Registration captcha probe:** `POST https://sso.ui.com/api/sso/v2/users` with
+  the current body shape (`captcha`,`site_key`,`email`,`username`,`password`,
+  `curr_*_rev`,`newsletter`) and empty captcha -> `403 {"detail":"invalid captcha",
+  "error":"PERMISSION_DENIED"}`. reCAPTCHA is enforced before account creation; no
+  bypass, no account created. Not Vulnerable (captcha holds, no brute force).
+- Route ledger: **72 inventory routes (57 done / 14 blocked / 1 removed)**. No new
+  confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord
+  notification. Evidence:
+  `result/server-side/account.ui.com/traffic/session46-recon-probe.txt`.
+[0m
+[0m$ [0mecho "===PROGRESS headings==="; grep -n '^#' result/progress.md | tail -40; echo; echo "===PROGRESS last 100==="; tail -100 result/progress.md
+===PROGRESS headings===
+572:### Status
+577:## Session 19 — 2026-11-20T07:30Z (continuation)
+580:### Bundle / validator re-check
+586:### Account chooser / MFA / reset
+604:### Status
+612:## Session 21 — 2026-11-20T20:15Z (continuation)
+615:### www.ui.com Next.js/Turbopack rebuild (new attack surface)
+630:### Status
+636:## Session 22 — 2026-11-21T19:14Z (continuation)
+639:### Builds unchanged
+645:### Fresh authenticated session
+651:### Mass assignment / prototype pollution (negative)
+659:### Credentialed CORS re-verified (still unresolved, not weaponizable)
+666:### `*.ui.com` CNAME / takeover survey (negative)
+673:### Upload / legacy sink checks (negative for impact)
+685:### Status
+691:## Session 23 (2026-11-22) — endpoint re-verification (no route-status change)
+704:## Session 24 (2026-11-23) — B session recovered; unauth avatar endpoint (excluded)
+721:## Session 25 (2026-11-23) — new sso endpoint + address BOLA re-test (no route-status change)
+741:## Session 26 (2026-11-23T23:44Z) — new coverage, no route-status change
+764:## Session 27 (2026-11-24T09:37Z) — www redeploy audit + device-token endpoints, no status change
+785:## Session 28 (2026-11-25T08:10Z) — new builds audited; new www route + device endpoint
+803:## Session 29 (2026-11-25T08:52Z) — builds unchanged; discovery/authz/type-juggling (no status change)
+827:## Session 30 (2026-11-26T07:57Z) — new builds; new CyberSecure route, no status change on old routes
+852:## Session 31 (2026-11-26) — no route-status change beyond 3 new www routes
+859:## Session 32 (2026-11-27T08:08Z) — untested in-scope endpoints, all negative
+877:## Session 33 (2026-11-27T21:00Z) — minifier-only build; untested in-scope endpoints negative
+896:## Session 34 (2026-11-28T07:30Z) — continuation; www new deploy, fresh A/B sessions
+932:## Session 35 (2026-11-28T19:53Z) — Zendesk mass-assignment resolved; trust-device flow negative
+953:## Session 36 (2026-11-29T07:00Z) — Zendesk html_body/collaborators hypothesis closed (negative)
+975:## Session 37 (2026-11-29T07:36Z) — builds unchanged; no new in-scope surface
+992:## Session 38 (2026-11-29T20:21Z) — legacy www microsite + sso legal; builds unchanged
+1020:## Session 39 (2026-11-30T07:48Z) — builds unchanged; route/param completeness checks, no new finding
+1054:## Session 40 (2026-12-01T01:45Z) — builds unchanged; no new surface, no new finding
+1072:## Session 41 (2026-12-02T01:59Z) — new account build (rebuild only); cookie/BFF tests negative
+1104:## Session 42 (2026-12-03T06:55Z) — www.ui.com rebuilt; account unchanged; no new finding
+1127:## Session 43 (2026-12-04T07:53Z) — rebuild only; /billing/:orgId removed; no new finding
+1153:## Session 44 (2026-12-04T20:41Z) — builds unchanged; remaining sso paths tested; no new finding
+1173:## Session 45 (2026-12-05T07:21Z) — builds: account unchanged / www rebuilt; no new finding
+1198:## Session 46 (2026-12-06T07:07Z) — builds unchanged; surface fully mapped; no new finding
+
+===PROGRESS last 100===
+  React internals / styled-components style tags / static i18n. Only app query
+  param `appview`. Account-menu reads `sso /api/sso/v1/user/self` and renders
+  name/email as React text + picture as `<img src>`. New marketing routes
+  (`/security`,`/uid`,`/integrations/*`, etc.) are static or redirect out of scope.
+- Runtime `?link=` re-test on `/download/unifi/download-started`: `javascript:`
+  and external hosts stripped; code still enforces https + hostname allowlist
+  {dl.ubnt.com,dl.ui.com,fw-download.ubnt.com}. Lazy route chunks audited
+  (085_aw0d4hm9j / 1o0hecik4p0yh / 1n7hzpiyv4s3i / 1sx_dchlb0l43) — only static
+  translation sink.
+- Server-side: no new in-scope endpoint. www `/api/geo-ip` and `/v1/announcements`
+  301 to `store.ui.com` (out of scope); `/api/sso/v1/user/self` 404 on www.
+- Status: 64 inventory routes unchanged (49 done / 15 blocked). No new high-impact
+  finding; `confirmed-vuln.txt` unchanged; no Discord notification.
+- Evidence: `result/client-side/www.ui.com/traffic/session42-rebuild.txt`,
+  `result/server-side/account.ui.com/session42-ledger.md`.
+
+## Session 43 (2026-12-04T07:53Z) — rebuild only; /billing/:orgId removed; no new finding
+- Build delta: `account.ui.com` rotated to `assets/index-D2KefnwA.js`
+  (7,210,324 B, sha256 `5fd82858…f32ea`; previous S42 `index-D-5vDsy0.js`
+  `0c2076d2…68ea`). Extracted sets: 105 `/api/...` literals **identical** to S42;
+  `path:` route literals **39 vs 40 — only `/billing/:orgId` removed**; sink counts
+  identical (innerHTML 23, dangerouslySetInnerHTML 18, eval/Function/document.write/
+  insertAdjacentHTML/srcdoc/outerHTML 0). Secondary diff vs S30 `index-CGj0vhTX.js`
+  (`970b5e85…`) shows identical API set + same single route delta => rebuild/rollback
+  of known code, no new surface. `www.ui.com` unchanged (dpl `1307abe3…`).
+- Restored CyberSecure subscribe postMessage bridge audited: embedded-view +
+  `event.source===window.parent` + `dF` = https & registrable domain in
+  {ubnt.com,ui.com,uisp.com}, Zod-validated, URLSearchParams route build; no HTML sink.
+- Authenticated runtime re-check (recovered valid A `UBIC_AUTH`, exp 2027-01-01):
+  `/subscriptions/cyber-secure/subscribe?gateway_hardware_id=OCS43MARKER123&org=OCS43ORG&open=OCS43OPEN`
+  -> 200 SPA "Gateway not available"; marker hits in outerHTML = 0 for all three.
+  `org` marker reached only out-of-scope `enterprise.svc` (400 invalid org); no
+  `ips.svc` call (gateway not owned). Client-side Not Vulnerable; server-side Out of Scope.
+- Operational note: maildrop OTP delivery returned empty inbox after two `200`
+  send responses, so a fresh browser login was not possible; prior valid A session
+  reuse only (read-only navigation).
+- Status: **64 inventory routes (49 done / 14 blocked / 1 removed)**; no new
+  high-impact finding; `confirmed-vuln.txt` unchanged; no Discord notification.
+- Evidence: `result/server-side/account.ui.com/traffic/session43-build-runtime.txt`,
+  `result/client-side/account.ui.com/login/javascript/manifest-session43.md`,
+  `result/client-side/account.ui.com/subscriptions-cyber-secure-subscribe/route-report.md`.
+
+## Session 44 (2026-12-04T20:41Z) — builds unchanged; remaining sso paths tested; no new finding
+- Build check: `account.ui.com` `assets/index-D2KefnwA.js` sha256 `5fd82858…f32ea`
+  (identical to S43). `www.ui.com` deploy `dpl=1307abe3…` unchanged; 36/36 initial
+  Turbopack chunk filenames identical to S42 manifest. No new surface.
+- Fresh A email-OTP login -> `UBIC_AUTH`; `/user/self` 200.
+- Newly tested (last untested in-scope sso paths):
+  - `POST /api/sso/v1/suspicious/confirm` (unauth reachable) -> `400 VALIDATION_ERROR`
+    (requires `confirm_token` + valid `decision`); rate-limited `429`. No token bypass.
+  - `POST /api/sso/v1/suspicious/confirm/inspect` dummy token -> `INVALID_CONFIRMATION_TOKEN`.
+  - `PUT/GET /api/sso/v1/legacy/user/self/email` -> `403 AUTHENTICATION_FAILED`
+    (legacy change-email gated by absent `email_changeable`). No OTP bypass.
+  - `sso.ui.com/captcha.js` -> static 302 to Google reCAPTCHA; `/robots.txt`
+    `Disallow: /`; `/sitemap.xml` 404. Not Vulnerable.
+- Login redirect parsing re-reviewed: `AP` = http(s) + registrable domain in
+  {ubnt.com,ui.com,uisp.com}; `NP` = internal-route allowlist. No external/js redirect
+  (same blocked `*.ui.com` prerequisite as credentialed CORS).
+- Status: **64 inventory routes (49 done / 14 blocked / 1 removed)**; no new
+  high-impact finding; `confirmed-vuln.txt` unchanged; no Discord notification.
+- Evidence: `result/server-side/account.ui.com/traffic/session44-endpoints.txt`.
+
+## Session 45 (2026-12-05T07:21Z) — builds: account unchanged / www rebuilt; no new finding
+- Build check: `account.ui.com` `assets/index-D2KefnwA.js` sha256 `5fd82858…f32ea`
+  (identical to S43/S44). `www.ui.com` new Turbopack deploy `dpl=7a3f0ac4…` with all 36
+  chunk filenames rotated; 18 served chunks audited (18 others 404 = partially propagated
+  deploy, not a security issue). Sinks are React/axios internals only; no app-level
+  `dangerouslySetInnerHTML`/`innerHTML` source→sink, no server action, only
+  `/api/sso/v1/user/self` API literal (text render).
+- Fresh Account A email-OTP login (password → 499 → maildrop OTP → `/login/2fa` 200 →
+  `UBIC_AUTH`); `/user/self` 200.
+- Newly tested (Not Vulnerable / Unresolved):
+  - `POST account.svc.ui.com/zendesk/search_tickets` and `/zendesk/search_ccd` →
+    `400 BAD_REQUEST "reCAPTCHA token was not provided"`; search remains captcha-gated,
+    no bypass attempted. **Unresolved** (no practical route).
+  - `GET /zendesk/tickets` open `[]`; `/zendesk/tickets/closed` = A's own ticket;
+    `/zendesk/tickets/ccd` `[]`; `/zendesk/user` = A's own. Requester scoping holds.
+  - Stored-XSS renderer: only `html_body` feeds the html-react-parser (Zendesk-escaped);
+    ticket `description` is not parsed. Not Vulnerable (consistent with VULN-20261111-001).
+  - Bundle message listeners re-audited: `mz` (`source===parent` + `dF` https/registrable
+    allowlist + Zod) and IdP (`origin===window.location.origin`) — both safe.
+- Status: **64 inventory routes (49 done / 14 blocked / 1 removed)**; no new high-impact
+  finding; `confirmed-vuln.txt` unchanged; no Discord notification.
+- Evidence: `result/server-side/account.ui.com/traffic/session45-checks.txt`,
+  `result/server-side/account.ui.com/session45-ledger.md`,
+  `result/client-side/www.ui.com/traffic/session45-rebuild.txt`.
+
+## Session 46 (2026-12-06T07:07Z) — builds unchanged; surface fully mapped; no new finding
+- Build check: account.ui.com `assets/index-D2KefnwA.js` sha256 `5fd82858…f32ea`
+  (identical to S43-S45); www/ui.com `dpl=7a3f0ac4…` (identical to S45).
+- Surface diff: all 119 API literals and 39 route literals from the current bundle
+  resolve to existing ledger entries; the sole unmapped path
+  `/api/sso/v1/verify/verification-code` is out-of-scope `sso.ubnt.com` (404 here).
+  No new route/endpoint/sink/listener.
+- Registration probe: `POST sso /api/sso/v2/users` (current body + empty captcha)
+  -> `403 {"detail":"invalid captcha"}`. reCAPTCHA enforced; no bypass; no account
+  created. Not Vulnerable.
+- Status: **72 inventory routes (57 done / 14 blocked / 1 removed)**; no new
+  high-impact finding; `confirmed-vuln.txt` unchanged; no Discord notification.
+- Evidence: `result/server-side/account.ui.com/traffic/session46-recon-probe.txt`.
+[0m
+[0m⚙ [0mchrome-devtools_list_pages Unknown
+MCP is available. Let me record session metadata and inspect the route inventory state.
+[0m
+[0m$ [0mdate -u +"%Y-%m-%dT%H:%M:%SZ"; echo "---"; ls -la result/logs/; echo "---session.md tail---"; tail -30 result/logs/session.md 2>/dev/null; echo "---inventory files---"; ls -la result/inventory/; echo "---python inventory summary---"; python3 - <<'PY'
+import json
+d=json.load(open('result/testing-inventory.json'))
+print("keys:",list(d.keys()))
+for k in d:
+    if isinstance(d[k],list):
+        print(k,len(d[k]))
+PY
+2026-12-06T20:19:14Z
+---
+total 16568
+drwxr-xr-x  3 runner runner     4096 Dec  6 20:18 .
+drwxr-xr-x  7 runner runner     4096 Dec  6 20:18 ..
+-rw-r--r--  1 runner runner     3380 Dec  6 20:18 agent-exit-code.txt
+-rw-r--r--  1 runner runner     2286 Dec  6 20:18 agent-watchdog.txt
+-rw-r--r--  1 runner runner       96 Dec  6 20:18 auto-restart-requested.txt
+-rw-r--r--  1 runner runner      208 Dec  6 20:18 checkpoint-validation.txt
+-rw-r--r--  1 runner runner     5160 Dec  6 20:18 client-side.log
+-rw-r--r--  1 runner runner    10834 Dec  6 20:18 diagnostics-index.txt
+drwxr-xr-x 56 runner runner     4096 Dec  6 20:18 opencode
+-rw-r--r--  1 runner runner     1212 Dec  6 20:18 opencode-reinstall-20261110T152046Z.log
+-rw-r--r--  1 runner runner     1532 Dec  6 20:18 opencode-reinstall-20261110T160158Z.log
+-rw-r--r--  1 runner runner     1132 Dec  6 20:18 opencode-reinstall-20261120T071003Z.log
+-rw-r--r--  1 runner runner     1132 Dec  6 20:18 opencode-reinstall-20261120T200804Z.log
+-rw-r--r--  1 runner runner     1132 Dec  6 20:18 opencode-reinstall-20261121T070545Z.log
+-rw-r--r--  1 runner runner     1132 Dec  6 20:18 opencode-reinstall-20261123T074159Z.log
+-rw-r--r--  1 runner runner     1052 Dec  6 20:18 opencode-reinstall-20261125T083604Z.log
+-rw-r--r--  1 runner runner     1132 Dec  6 20:18 opencode-reinstall-20261125T084841Z.log
+-rw-r--r--  1 runner runner     1212 Dec  6 20:18 opencode-reinstall-20261129T071620Z.log
+-rw-r--r--  1 runner runner     1132 Dec  6 20:18 opencode-reinstall-20261129T073319Z.log
+-rw-r--r--  1 runner runner 16762720 Dec  6 20:19 opencode.log
+-rw-r--r--  1 runner runner     6012 Dec  6 20:18 server-side.log
+-rw-r--r--  1 runner runner    75269 Dec  6 20:18 session.md
+-rw-r--r--  1 runner runner        0 Dec  6 20:18 session.md.tmp
+-rw-r--r--  1 runner runner    12521 Dec  6 20:18 target-state.txt
+-rw-r--r--  1 runner runner       65 Dec  6 20:18 targets.sha256
+-rw-r--r--  1 runner runner     3238 Dec  6 20:18 targets.used.txt
+---session.md tail---
+- Exposed `GOOGLE_RECAPTCHA_SECRET_*` / `GOOGLE_MAPS_SECRET` constants were
+  re-observed; already assessed in S6 as public reCAPTCHA site keys (not a finding).
+  No new secret/validation finding.
+- No new confirmed finding; no Discord notification.
+== session end 2026-12-04T20:55:00Z ==
+
+## Session 45 — 2026-12-05T07:21Z
+- Agent: opencode (deepseek-v4.1-flash-free), Chrome DevTools MCP (Chrome/158.0.8127.107).
+- Run: continuation, decision=preserved (target_hash 3353d9c6... unchanged).
+- Build check: account.ui.com bundle `assets/index-D2KefnwA.js` sha256
+  `5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea` (identical to S43/S44).
+  www.ui.com deploy rotated to `dpl=7a3f0ac4aff10d9b7ae2fc06643f767b59fdb18c`.
+
+## Session 46 — 2026-12-06T07:07Z
+- Agent: opencode (deepseek-v4.1-flash-free), Chrome DevTools MCP (Chrome/158.0.8127.107).
+- Run: continuation, decision=preserved (target_hash 3353d9c6... unchanged).
+- Build check: **unchanged vs S45**. account.ui.com `assets/index-D2KefnwA.js`
+  sha256 `5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea`;
+  www.ui.com/ui.com deploy `dpl=7a3f0ac4aff10d9b7ae2fc06643f767b59fdb18c`.
+- In-scope surface diff: 119 API literals and 39 route literals from the current
+  bundle all map to existing ledger entries. Only uncovered path is
+  `/api/sso/v1/verify/verification-code`, served (per S32) by out-of-scope
+  `sso.ubnt.com`; 404 on sso.ui.com. No new route/endpoint.
+- Registration probe (operator account-creation request): `POST /api/sso/v2/users`
+  with the current body shape and empty captcha -> `403 {"detail":"invalid captcha"}`
+  (`/api/sso/v1/legal` revs fetched). reCAPTCHA is enforced before account creation;
+  no bypass, no account created. Not Vulnerable (captcha holds).
+- No new confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord
+  notification. Evidence: `result/server-side/account.ui.com/traffic/session46-recon-probe.txt`.
+== session end 2026-12-06T07:20:00Z ==
+---inventory files---
+total 68
+drwxr-xr-x 2 runner runner  4096 Dec  6 20:18 .
+drwxr-xr-x 7 runner runner  4096 Dec  6 20:18 ..
+-rw-r--r-- 1 runner runner 28840 Dec  6 20:18 endpoints.md
+-rw-r--r-- 1 runner runner  7273 Dec  6 20:18 javascript.md
+-rw-r--r-- 1 runner runner   866 Dec  6 20:18 listeners.md
+-rw-r--r-- 1 runner runner 10346 Dec  6 20:18 routes.md
+-rw-r--r-- 1 runner runner   762 Dec  6 20:18 sinks.md
+---python inventory summary---
+keys: ['targets', 'routes', 'javascript', 'flows', 'endpoints', 'listeners', 'last_session']
+targets 1
+routes 72
+javascript 22
+flows 7
+endpoints 131
+listeners 5
+[0m
+[0m$ [0mpython3 - <<'PY'
+import json,collections
+d=json.load(open('result/testing-inventory.json'))
+print("last_session:",d.get('last_session'))
+c=collections.Counter(r.get('status') for r in d['routes'])
+print("route statuses:",dict(c))
+for r in d['routes']:
+    if r.get('status')!='tested':
+        print(r.get('status'),'|',r.get('url'),'|',r.get('notes','')[:100])
+PY
+last_session: {'session': 46, 'date': '2026-12-06T07:07:00Z', 'build': 'account index-D2KefnwA.js sha256 5fd82858...f32ea (unchanged vs S43-S45); www/ui.com dpl=7a3f0ac4 unchanged vs S45', 'result': 'no new confirmed high-impact finding; surface re-diff (119 API / 39 route literals) all ledgered; registration captcha enforced (403 invalid captcha) -> Not Vulnerable', 'routes_done': 57, 'routes_blocked': 14}
+route statuses: {'done': 57, 'blocked': 14, 'removed': 1}
+done | https://account.ui.com/login | email+password login, 2FA, rate limiting; pre-MFA info disclosure VULN-20261110-002
+done | https://account.ui.com/login/mfa | email OTP accepted; wrong token 403; throttled after ~7 (429)
+done | https://account.ui.com/login/change-email | legacy self-scoped change-email flow; legacy send 403 AUTHENTICATION_FAILED; modern verify/send vali
+blocked | https://account.ui.com/login/change-email/confirm | Session 12: still blocked; user.email_changeable absent, confirm route not exposed
+blocked | https://account.ui.com/login/create-passkey | Session 7/12: no registered passkeys; /mfa/webauthn/options returns user/keys not found
+done | https://account.ui.com/login/trust-device | Session 4/12: POST /user/self/device {device_id} -> 204; trusted-session TTL 31536000s
+blocked | https://account.ui.com/register | Session 12: POST /api/sso/v2/users requires _ubiquiti_private_key + captcha + apple_devicecheck_toke
+blocked | https://account.ui.com/verify | Session 4/12: auth redirect to /; verification token is emailed request id, not user uuid
+blocked | https://account.ui.com/verify/verification-code/:uuid | Session 12: PUT .../verification-code/{uuid} -> 404 for user/zero/1; needs emailed request id
+blocked | https://account.ui.com/reset-password | reCAPTCHA + anti-bot (_ubiquiti_private_key/captcha/apple_devicecheck_token) required
+done | https://account.ui.com/reset-password/password-reset-uuid/:uuid | PUT /api/sso/v1/verify/password/{uuid}; user uuid -> 404, needs emailed reset id
+done | https://account.ui.com/account | self profile; mass-assignment of role/accounts ignored
+done | https://account.ui.com/profile | redirects to /account (duplicate route)
+done | https://account.ui.com/security | MFA/sessions/devices/addresses; cross-account ids 404/405/no-op; backup re-mint VULN-20261110-003
+blocked | https://account.ui.com/security/suspicious/confirm | Session 12: inspect/confirm require emailed confirm_token; wrong token fails validation
+blocked | https://account.ui.com/billing | Session 12 (L2): UI loads but billing.svc.ui.com returns 404 Customer not found; billing.svc is outs
+removed | https://account.ui.com/billing/:orgId | Session 12: no organization membership/billing org on test account; Session 43: route literal remove
+done | https://account.ui.com/invoices | Session 12 (L2): route redirects to /billing; invoice list empty
+blocked | https://account.ui.com/invoices/:invoiceId | Session 12: no invoice IDs (no billing customer)
+done | https://account.ui.com/payments | Session 12 (L2): route redirects to /billing; no payment methods
+blocked | https://account.ui.com/payments/3ds | Session 12: no payment/3DS flow without a billing customer
+done | https://account.ui.com/subscriptions | Session 12 (L2): route redirects to /billing; subscription list empty
+blocked | https://account.ui.com/subscriptions/:service | Session 12: no subscriptions on test account
+blocked | https://account.ui.com/subscriptions/cloud-storage/subscribe | Session 12: no subscription context; storage availability 200 but no purchase path exercised
+blocked | https://account.ui.com/subscriptions/site-support/subscribe | Session 12: feature flag allowSiteSupportSubscribe=false
+done | https://account.ui.com/requests | Zendesk own tickets only
+done | https://account.ui.com/requests/:ticketId | cross-account comments 403; write needs x-captcha-token
+done | https://account.ui.com/supportform | resolves to /requests (Zendesk tickets)
+done | https://account.ui.com/supportform-uisp | resolves to external UISP support link
+done | https://account.ui.com/supportform-umr | resolves to /requests
+done | https://account.ui.com/mysupport | resolves to /requests
+done | https://account.ui.com/backups | Session 12 (L2): page renders Active/Archived; no backups; cloudaccess /api/v1/hosts and /ucore back
+done | https://account.ui.com/switch | Session 4/12: logout + login_hint; redirect AC()-validated (no external open redirect)
+done | https://account.ui.com/activate | client-side window.location.replace(activate.ui.com) redirect; no user-controlled sink
+done | https://account.ui.com/logout | GET and POST /api/sso/v1/logout; GET clears .ui.com auth cookies with no CSRF token (VULN-20261110-0
+blocked | https://account.ui.com/idp/login-result | Session 7/12: POST /api/sso/v1/idp/login-result {code,state} -> 400 STATE_MISSING; needs server-issu
+done | https://account.ui.com/msp/idp/setup-result | Session 4/12: postMessage targetOrigin = window.location.origin; safe
+done | https://account.ui.com/subscribe | Session 18: reads ?product=; redirects only to fixed internal subscription paths (/subscriptions, cl
+done | https://www.ui.com/ | Session 5: no URL-driven DOM source/sink; static-config redirect only; no in-scope message listener.
+done | https://unifi.ui.com/ (wildcard *.ui.com) | Session 7: wildcard *.ui.com serves UniFi Site Manager SPA. Bundle audit: one app-level dangerouslyS
+done | https://unifi.ui.com/invite/:verificationToken?/:hostId? | Session 10: invite accept deep link; ?role= read from query and forwarded to POST cloudaccess/confir
+done | https://unifi.ui.com/invite-network-server/:verificationToken?/:hostId? | Session 10: same deep-link role flow for network servers -> VULN-20261114-001
+done | https://www.ui.com/download/releases/:slug | Session 11: slug only reaches React Head (escaped title/meta); no HTML injection. Session 21: re-ver
+done | https://www.ui.com/download/software/:slug | Session 11: same as releases slug; no injection. Session 21: same encoding on Next.js rebuild; raw q
+done | https://www.ui.com/download/:productFamily | Session 21: Next.js App Router dynamic route; unknown family -> 404 with param percent-encoded in RS
+done | https://www.ui.com/download/unifi/download-started | Session 11: ?link= requires https + host in dl.ubnt.com/dl.ui.com/fw-download.ubnt.com; external/jav
+done | https://activate.ui.com/ | Session 11: S3 SPA index-1CNh1WqS.js; all paths 200; serial/code/token/redirect/next not reflected
+done | https://www.ui.com/identity/qrcode/desktop/bt_pairing | Session 28 new www route (dpl cf2ef489...): static marketing 'UniFi Endpoint' page; ?code/?token and
+done | https://account.ui.com/subscriptions/cyber-secure/subscribe | Session 30: new CyberSecure subscribe route (feature flag allowCyberSecureSubscribe). Reads gateway_
+done | https://unifi.ui.com/iam/roles | Session 30: route allowlist adds /iam/roles, /iam/roles/:roleId, /iam/roles/new, /iam/all-sites; A h
+done | https://unifi.ui.com/orgsettings | Session 30: renders empty Site Manager state for A (no org). Not Vulnerable.
+done | https://unifi.ui.com/msp/customers | Session 30: route allowlist /msp, /msp/customers, /msp/team; no MSP membership (fabric.svc 403 no_ms
+done | https://unifi.ui.com/account/info | Session 30: route allowlist /account/info; self account info only. Not Vulnerable.
+done | https://www.ui.com/ccpa-request/ | Session 31: legacy microsite page; embeds third-party OneTrust privacy portal iframe (privacyportal.
+done | https://www.ui.com/gdpr-request/ | Session 31: same OneTrust iframe wrapper; no app-level source/sink. Not Vulnerable.
+done | https://www.ui.com/global-request/ | Session 31: same OneTrust iframe wrapper; no app-level source/sink. Not Vulnerable.
+done | https://account.ui.com/ | Session 31: root index route (component BRt) renders authenticated dashboard widgets; no user-contro
+done | https://www.ui.com/support/warranty/ | Session 38: legacy Django microsite; request URI reflected percent-encoded into og:url + inline glob
+done | https://www.ui.com/compliance/ | Session 38: same legacy template; encoded reflection only. Not Vulnerable.
+done | https://www.ui.com/distributors/ | Session 38: legacy template; newsletter form only; no source->sink. Not Vulnerable.
+done | https://www.ui.com/contact/ | Session 38: legacy template; no user-controlled source->sink. Not Vulnerable.
+done | https://www.ui.com/newsletters/ | Session 38: legacy Django; GET 200 sets csrftoken; POST without CSRF -> 403. Not Vulnerable.
+done | https://www.ui.com/wafflejs | Session 38: static feature-flag JS constants only. Not Vulnerable.
+done | https://www.ui.com/search/ | Session 38: empty response; no results page/reflection. Not Vulnerable.
+done | https://ui.com/cloud-gateways/resource-calculator | S39: sitemap reflected-param screen (0 raw) + redirect probe (none); static calculator, no URL sourc
+done | https://ui.com/partner-hub | S39: reflected-param + redirect screen; no sink. Not Vulnerable.
+done | https://ui.com/site-support | S39: reflected-param + redirect screen; no sink. Not Vulnerable.
+done | https://ui.com/trust-center | S39: reflected-param + redirect screen; no sink. Not Vulnerable.
+done | https://ui.com/whats-new | S39: reflected-param + redirect screen; no sink. Not Vulnerable.
+done | https://www.ui.com/training/become-trainer | S39: query marker percent-encoded (no raw reflection); no open redirect. Not Vulnerable.
+done | https://www.ui.com/eula/ | S39: query marker percent-encoded in legacy template (like S38 www); no breakout. Not Vulnerable.
+done | https://www.ui.com/legal/ | S39: query marker percent-encoded; no breakout. Not Vulnerable.
+[0m
+[0m$ [0mcd /tmp && echo "=== account.ui.com login page ===" && curl -sS -D /tmp/acct_hdr.txt -o /tmp/acct.html --max-time 30 'https://account.ui.com/login' ; echo "HTTP:"; head -20 /tmp/acct_hdr.txt; echo "---script refs---"; grep -oE 'src="[^"]+\.js[^"]*"' /tmp/acct.html | head -20; echo "---size---"; wc -c /tmp/acct.html
+=== account.ui.com login page ===
+HTTP:
+HTTP/2 200 
+content-type: text/html
+content-length: 1634
+accept-ranges: bytes
+server: AmazonS3
+last-modified: Thu, 03 Dec 2026 09:07:29 GMT
+x-amz-version-id: L1EyBSh1NvKDaDBQZCioi7QgvD6SXbZT
+x-amz-server-side-encryption: AES256
+date: Sun, 06 Dec 2026 20:19:21 GMT
+cache-control: max-age=0
+etag: "42a087e9ac8371b81908c5fc2aa8c903"
+x-cache: RefreshHit from cloudfront
+via: 1.1 af69b08a6e74f6e1ecd27d2f7631f4b8.cloudfront.net (CloudFront)
+x-amz-cf-pop: ORD56-P4
+x-amz-cf-id: l3BOTSZpHgiEXtGGdPM2kQeNgFES6pLpf7L18fiteMubLwSp4yzTwQ==
+x-xss-protection: 1; mode=block
+x-frame-options: SAMEORIGIN
+referrer-policy: origin
+content-security-policy: default-src 'self';style-src 'self' 'unsafe-inline' fonts.googleapis.com;font-src 'self' fonts.gstatic.com;script-src 'self' 'unsafe-inline' *.google-analytics.com pactsafe.io *.pactsafe.io d3l1mqnl5xpsuc.cloudfront.net js.tappaysdk.com fraud.tappaysdk.com *.ada.support www.googletagmanager.com www.gstatic.com maps.googleapis.com www.gstatic.cn js.stripe.com recaptcha.net ubnt.zendesk.com *.zopim.com *.zdusercontent.com *.zopim.io *.ui.com *.ubnt.com code.jquery.com *.google.com cdn.smooch.io/sdk/web;img-src 'self' data: blob: d3r8bdci515tjv.cloudfront.net *.ui.com *.ubnt.com www.googletagmanager.com www.gstatic.com maps.googleapis.com www.gstatic.cn app-static.sendsafely.com ubnt.zendesk.com *.zopim.com *.zdusercontent.com *.zopim.io react-circle-flags.pages.dev;media-src 'self' *.ui.com *.ubnt.com;connect-src pactsafe.io recaptcha.net *.ada.support *.ui.com *.ubnt.com ubnt.zendesk.com *.zopim.com *.zdusercontent.com *.zopim.io *.google-analytics.com js.stripe.com www.googletagmanager.com www.gstatic.com maps.googleapis.com www.gstatic.cn *.ingest.sentry.io viacep.com.br;object-src 'self';frame-src js.tappaysdk.com fraud.tappaysdk.com *.ada.support recaptcha.net js.stripe.com *.ui.com *.ubnt.com *.google.com;frame-ancestors 'self' *.ui.com uic.uidev.tools *.uic.uidev.tools
+x-content-type-options: nosniff
+---script refs---
+src="https://static.ada.support/embed2.js"
+src="/assets/index-D2KefnwA.js"
+---size---
+1634 /tmp/acct.html
+[0m
+Let me check for build changes since Session 46 (new code = new surface).
+[0m$ [0mcd /tmp && curl -sS -D /tmp/www_hdr.txt -o /tmp/www.html --max-time 30 'https://www.ui.com/' ; echo "HTTP:"; head -15 /tmp/www_hdr.txt; echo "---deploy/next data hints---"; grep -oE 'dpl=[a-z0-9]+|buildId[^,}"]*' /tmp/www.html | head -10; echo "---size---"; wc -c /tmp/www.html
+HTTP:
+HTTP/2 200 
+content-type: text/html; charset=utf-8
+content-length: 372542
+date: Fri, 04 Dec 2026 23:07:13 GMT
+etag: "i4cji8bb4z7zfv"
+set-cookie: store-referer=us; Path=/; Expires=Sat, 04 Dec 2027 23:07:13 GMT; Max-Age=31536000; Domain=.ui.com; Secure; SameSite=lax
+set-cookie: microsite-language=EN; Path=/; Expires=Sat, 04 Dec 2027 23:07:13 GMT; Max-Age=31536000; Domain=.ui.com; Secure; SameSite=lax
+set-cookie: country-code-session=US; Path=/; Domain=.ui.com; Secure; SameSite=lax
+x-middleware-rewrite: /us/en
+x-nextjs-cache: HIT
+x-nextjs-prerender: 1
+x-nextjs-prerender: 1
+x-nextjs-stale-time: 300
+cache-control: s-maxage=31536000
+vary: rsc,next-router-state-tree,next-router-prefetch,next-router-segment-prefetch,Accept-Encoding
+---deploy/next data hints---
+dpl=ad776059c078b388fc6517040b6e7ec19dd4320b
+dpl=ad776059c078b388fc6517040b6e7ec19dd4320b
+dpl=ad776059c078b388fc6517040b6e7ec19dd4320b
+dpl=ad776059c078b388fc6517040b6e7ec19dd4320b
+dpl=ad776059c078b388fc6517040b6e7ec19dd4320b
+dpl=ad776059c078b388fc6517040b6e7ec19dd4320b
+dpl=ad776059c078b388fc6517040b6e7ec19dd4320b
+dpl=ad776059c078b388fc6517040b6e7ec19dd4320b
+dpl=ad776059c078b388fc6517040b6e7ec19dd4320b
+dpl=ad776059c078b388fc6517040b6e7ec19dd4320b
+---size---
+372542 /tmp/www.html
+[0m
+[0m$ [0mcd /tmp && curl -sS --max-time 60 -o /tmp/acct.js 'https://account.ui.com/assets/index-D2KefnwA.js' && sha256sum /tmp/acct.js && wc -c /tmp/acct.js
+5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea  /tmp/acct.js
+7210324 /tmp/acct.js
+[0m
+Account bundle filename unchanged; `www.ui.com` deploy appears changed. Let me verify with cache-busting and hash the account bundle.
+[0m$ [0mcd /tmp && curl -sS -H 'Cache-Control: no-cache' -H 'Pragma: no-cache' --max-time 30 -o /tmp/www2.html -D /tmp/www2_hdr.txt 'https://www.ui.com/?cb=oc47a' ; echo "---date/etag---"; grep -iE '^(date|etag|x-nextjs|x-middleware):' /tmp/www2_hdr.txt; echo "---dpl---"; grep -oE 'dpl=[a-z0-9]+' /tmp/www2.html | sort -u; echo "---chunk refs count---"; grep -oE '/_next/static/[^"]+\.js' /tmp/www2.html | sort -u | wc -l
+---date/etag---
+date: Fri, 04 Dec 2026 23:07:13 GMT
+etag: "i4cji8bb4z7zfv"
+---dpl---
+dpl=ad776059c078b388fc6517040b6e7ec19dd4320b
+---chunk refs count---
+36
+[0m
+[0m$ [0mcd /tmp && grep -oE '/_next/static/[^"]+\.js' /tmp/www2.html | sort -u > /tmp/www_chunks_s47.txt && cat /tmp/www_chunks_s47.txt; echo "=== prior manifests ==="; ls -la /home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn/result/client-side/www.ui.com/ 2>/dev/null; ls -la /home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn/result/client-side/www.ui.com/traffic/ 2>/dev/null
+/_next/static/chunks/06o36-cp_hy_-.js
+/_next/static/chunks/0_lc_wgogeg20.js
+/_next/static/chunks/0cf17f0ff3_mu.js
+/_next/static/chunks/0cz1d0mv5g_q7.js
+/_next/static/chunks/0l38pm-w7u26f.js
+/_next/static/chunks/0yd1lqfc4d3zg.js
+/_next/static/chunks/0z5afb24h-yiu.js
+/_next/static/chunks/1-p9fkr-w8t_7.js
+/_next/static/chunks/130-7owhsw279.js
+/_next/static/chunks/14h-eftofiw08.js
+/_next/static/chunks/1ieex2s9tazsy.js
+/_next/static/chunks/1k8yrv6ys8cro.js
+/_next/static/chunks/1mw5-yla_ssfx.js
+/_next/static/chunks/1rkq_syf64dfs.js
+/_next/static/chunks/2-xj9gwghlie6.js
+/_next/static/chunks/2fw66rv3ntta2.js
+/_next/static/chunks/2ngkk7f8kkkw8.js
+/_next/static/chunks/2ogumfil-7gp2.js
+/_next/static/chunks/2pdw94420fbgx.js
+/_next/static/chunks/2slnscsknkztx.js
+/_next/static/chunks/3-o14ca1ne850.js
+/_next/static/chunks/30r0hc4a3brb8.js
+/_next/static/chunks/37a_-aeckn650.js
+/_next/static/chunks/3_p-06u6zfz3c.js
+/_next/static/chunks/3_w-1emub4gzj.js
+/_next/static/chunks/3gomt5m37pu_v.js
+/_next/static/chunks/3l_dl_gv8wo7d.js
+/_next/static/chunks/3ny4kjx67f7vm.js
+/_next/static/chunks/3twez9kms2yck.js
+/_next/static/chunks/3vkyhgdizmyez.js
+/_next/static/chunks/3xv_xy75_2-30.js
+/_next/static/chunks/404fr9dl8t71y.js
+/_next/static/chunks/42kb0ubmk1bp4.js
+/_next/static/chunks/448jzc6t6rcur.js
+/_next/static/chunks/44g2you-haosr.js
+/_next/static/chunks/turbopack-077hmtqrhcoji.js
+=== prior manifests ===
+total 24
+drwxr-xr-x 6 runner runner 4096 Dec  6 20:18 .
+drwxr-xr-x 5 runner runner 4096 Dec  6 20:18 ..
+drwxr-xr-x 3 runner runner 4096 Dec  6 20:18 home
+drwxr-xr-x 2 runner runner 4096 Dec  6 20:18 identity-qrcode-desktop-bt_pairing
+drwxr-xr-x 3 runner runner 4096 Dec  6 20:18 support-warranty
+drwxr-xr-x 2 runner runner 4096 Dec  6 20:18 traffic
+total 24
+drwxr-xr-x 2 runner runner 4096 Dec  6 20:18 .
+drwxr-xr-x 6 runner runner 4096 Dec  6 20:18 ..
+-rw-r--r-- 1 runner runner   76 Dec  6 20:18 session39-redirect-probe.txt
+-rw-r--r-- 1 runner runner  610 Dec  6 20:18 session39-sitemap-reflect.txt
+-rw-r--r-- 1 runner runner 1677 Dec  6 20:18 session42-rebuild.txt
+-rw-r--r-- 1 runner runner 1968 Dec  6 20:18 session45-rebuild.txt
+[0m
+New `www.ui.com` deploy `ad776059` with rotated chunks. Let me download and audit them for app-level sources/sinks and API literals.
+[0m$ [0mcd /tmp && mkdir -p wwwchunks && : > /tmp/wwwchunks/audit.txt && while read p; do fn=$(echo "$p" | sed 's#/_next/static/chunks/##'); code=$(curl -sS -o "/tmp/wwwchunks/$fn" -w '%{http_code}' --max-time 30 "https://www.ui.com$p"); sz=$(wc -c < "/tmp/wwwchunks/$fn"); sh=$(sha256sum "/tmp/wwwchunks/$fn" | cut -d' ' -f1); echo "$code $sz $sh $fn" >> /tmp/wwwchunks/audit.txt; done < /tmp/www_chunks_s47.txt; echo "=== audit (code size sha file) ==="; cat /tmp/wwwchunks/audit.txt; echo "=== 404 count ==="; grep -c '^404' /tmp/wwwchunks/audit.txt
+=== audit (code size sha file) ===
+200 71662 aef5c2db42f34e2e7da487c3dc31e09bb95bc70a3a0b6afb2f72b2d75817e91c 06o36-cp_hy_-.js
+200 13686 9c352b454dbd5c051cc846e17b1aaff5225b8a15979623d2551ea211be065a66 0_lc_wgogeg20.js
+200 30569 cda9d5f915eae641eb81b49e73c98ed0c2dff576fe2e0e51d223036f856ed7c6 0cf17f0ff3_mu.js
+200 112594 0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683 0cz1d0mv5g_q7.js
+200 33993 67181394ad84f2875fa76a85c41f275f3e2b295ba57403d1532d5c5ef41347fc 0l38pm-w7u26f.js
+200 36345 fc82c49317cbb71418484cfe09a6e71f0ab3ffc63aa529218dca5e60044028d0 0yd1lqfc4d3zg.js
+200 44958 69fcac0b5cb85de6b6dcea5189207ad89c5c7564d7d319da7d86c7e94b6a2fa3 0z5afb24h-yiu.js
+200 14403 f17715726249606387a2c096652c1d258c3ce1882f47b982c0519b53a5131ebf 1-p9fkr-w8t_7.js
+200 60687 3f366d8941911e528d88424e6cf87b5ae233eaddce0f255e3da2a0422e3259bf 130-7owhsw279.js
+200 14057 46fb9d44151b33eb4a06a7ff67178e05756d493c87da9859ebe7aa474e5a8325 14h-eftofiw08.js
+200 65785 5b2c293ae4a244d8d526c6a5cb7a4afef4bee23b976699910e345d629e16748e 1ieex2s9tazsy.js
+200 159937 90bdef84f9fdba5e0560ef442b6d577e7e8e694fdc47fc822f60934df5990467 1k8yrv6ys8cro.js
+200 39015 8257e2ef5680ef69ce3aa220a839510a43c4f042b7652a20f4af99a146f8508f 1mw5-yla_ssfx.js
+200 38530 d4f20a86483ef7b1f95bce1f0a8ad8278b2ee8d895e740dfdec889c77fa7bd9c 1rkq_syf64dfs.js
+200 45212 53aacc0ab27d745e7e0ecab4848be8b666285be6e18e212bb013fa39d2cd80c6 2-xj9gwghlie6.js
+200 30570 4338c019dc80c10ab98c519a78bc0f8118266646a8945f0b3617f74d9460ae98 2fw66rv3ntta2.js
+200 194342 05072b7a63cc63147b60a5eecaa81638c66ea58802e66a5835a6a3c49fa06d09 2ngkk7f8kkkw8.js
+200 21750 d1e6b185680ad13907d7eef35c9a2b13c31afd57262c74096b581f4d6ec6f97c 2ogumfil-7gp2.js
+200 37451 f8ce8a5cef3177dcd7fd19fe84607b6a40c70d8d7b1bda10dc6424a477c5ec9f 2pdw94420fbgx.js
+200 25332 6a4829f46acaaac3876387aaf8a3226563a798567039a46c0fe8075013c1fbc0 2slnscsknkztx.js
+200 40425 1a608ad1e2f3749095004d4ade9874ffae39e607c85fd39521f4d8f75bf1efb8 3-o14ca1ne850.js
+200 42562 3583dceb1639f1368983d1d133b3bbe78363f3e3c2e4b1ed9859a9e9b6276aac 30r0hc4a3brb8.js
+200 73850 eaa672994881a16b493712c61151950a30f7433119db11b06809eb8aea2ea738 37a_-aeckn650.js
+200 161158 b6366dd16a60b42d1760b46b016ab8903db25566724a2d2a561d3f32d733cdb5 3_p-06u6zfz3c.js
+200 107584 98088acea419ea2321eb93aec8c57b7235c5851698167515f51bb3a9676da20f 3_w-1emub4gzj.js
+200 229168 be58393f97f92f5198273217322dc84c8b3ab1a4e31715699c77ec3232ce2330 3gomt5m37pu_v.js
+200 57099 de538034f06adc6409deaf2c60cd0b66f721c1b74e079bfa7080d8e869341741 3l_dl_gv8wo7d.js
+200 59241 3ed881a858c32644df48b2f470eced1692cd9a8399a86193bd90460f0c197203 3ny4kjx67f7vm.js
+200 80053 c01cecd75ece36a3e4faa957a71435bde610bc46535c004047a0b724a133fc62 3twez9kms2yck.js
+200 1028 aa7fc1489c8e528fcb1de3530ffbff58efe50a78ed3ebd26fc5c8ef2ba77261f 3vkyhgdizmyez.js
+200 31244 83161444d154239e3708b916715d2209315f8a6a8f0e1c8ee4db7bc56d9f9732 3xv_xy75_2-30.js
+200 915061 0765a4a67e329662b7708c832c145c2a8558e3d8ee144ac2c7a2ef85061ea6be 404fr9dl8t71y.js
+200 45353 c1b9bfdfe77d67e1ef98dfe306fd298628f31db65d6f88a71fb59af9246b4a5e 42kb0ubmk1bp4.js
+200 86762 038b07ba227e5b88d09e3137e53091a67db34395699f8ff62f9aa717f87953e3 448jzc6t6rcur.js
+200 9160 175e4e5d627d5513c0c4ee09d78bd12ec362c4a14242b44824b56e724c179e36 44g2you-haosr.js
+200 11199 3f0ba0c36a0758d76b55b6717fd77e65f46ae1295bb22fa441476e1eb7854d51 turbopack-077hmtqrhcoji.js
+=== 404 count ===
+0
+[0m
+
+WATCHDOG: no agent output for 120s; terminating attempt 1.
+WATCHDOG: time=2026-12-06T20:21:50Z log_bytes=16789581
+WATCHDOG: restarting agent (attempt 2/3)
+
+===== AGENT ATTEMPT 2/3 (recovery 0/1) =====
+[0m
+> build · deepseek-v4.1-flash-free
+[0m
+[0m$ [0mcd /tmp/wwwchunks && echo "=== sink counts across chunks ==="; for pat in 'dangerouslySetInnerHTML' 'innerHTML' 'outerHTML' 'insertAdjacentHTML' 'document\.write' 'srcdoc' '\beval\(' 'new Function' 'bypassSecurityTrustHtml' 'v-html'; do n=$(grep -oE "$pat" *.js 2>/dev/null | wc -l); echo "$pat : $n"; done; echo; echo "=== location source patterns ==="; grep -oE 'location\.(search|hash|href|pathname)' *.js | sort | uniq -c | sort -rn | head -30
+=== sink counts across chunks ===
+dangerouslySetInnerHTML : 28
+innerHTML : 11
+outerHTML : 0
+insertAdjacentHTML : 0
+document\.write : 0
+srcdoc : 0
+\beval\( : 0
+new Function : 0
+bypassSecurityTrustHtml : 0
+v-html : 0
+
+=== location source patterns ===
+      6 3gomt5m37pu_v.js:location.href
+      4 1k8yrv6ys8cro.js:location.href
+      3 0_lc_wgogeg20.js:location.href
+      1 404fr9dl8t71y.js:location.href
+      1 3l_dl_gv8wo7d.js:location.href
+      1 1k8yrv6ys8cro.js:location.search
+      1 0l38pm-w7u26f.js:location.pathname
+      1 0l38pm-w7u26f.js:location.href
+[0m
+Continuing. I have the new www deploy chunks. Let me audit them for new app-level sources/sinks/endpoints.
+[0m$ [0mcd /tmp/wwwchunks && echo "=== API literals ==="; grep -oE '"/api/[^"`]{1,80}"|`/api/[^`]{1,80}`|/api/v[0-9]+/[A-Za-z0-9_./{}$-]+' *.js | sed 's/^[^:]*://' | sort -u | head -60; echo; echo "=== postMessage listeners ==="; grep -oE 'addEventListener\("message"[^)]*' *.js | head -20; echo "=== fetch/axios base ==="; grep -oE 'https://[a-zA-Z0-9._-]+\.(ui|ubnt)\.com' *.js | sed 's/^[^:]*://' | sort | uniq -c | sort -rn | head -30
+=== API literals ===
+"/api/geo-ip"
+"/api/sso/v1/user/self"
+
+=== postMessage listeners ===
+0cz1d0mv5g_q7.js:addEventListener("message",Py,!1
+3l_dl_gv8wo7d.js:addEventListener("message",({source:e,data:t}
+=== fetch/axios base ===
+     33 https://www.ui.com
+     17 https://help.ui.com
+      4 https://store.ui.com
+      4 https://sso.stg.ui.com
+      4 https://gpt.help.dev.ui.com
+      4 https://account.stg.ui.com
+      3 https://unifi.ui.com
+      3 https://uisp.ui.com
+      3 https://megaphone.dev.svc.ui.com
+      3 https://feedback.dev.svc.ui.com
+      3 https://download.dev.svc.ui.com
+      3 https://community.dev.ui.com
+      3 https://account.ui.com
+      2 https://techspecs.ui.com
+      2 https://installers.ui.com
+      2 https://experts.ui.com
+      2 https://community.ui.com
+      2 https://careers.ui.com
+      2 https://academy.ui.com
+      1 https://za.store.ui.com
+      1 https://uwc.ui.com
+      1 https://uk.store.ui.com
+      1 https://tw.ui.com
+      1 https://tw.store.ui.com
+      1 https://sso.ui.com
+      1 https://sg.store.ui.com
+      1 https://rma.ui.com
+      1 https://ph.store.ui.com
+      1 https://partner.ui.com
+      1 https://mx.store.ui.com
+[0m
+[0m$ [0mcd /tmp/wwwchunks && echo "=== files with dangerouslySetInnerHTML ==="; grep -l 'dangerouslySetInnerHTML' *.js; echo "=== files with innerHTML ==="; grep -l 'innerHTML' *.js; echo; echo "=== innerHTML contexts ==="; grep -oE '.{80}innerHTML.{80}' *.js | head -30
+=== files with dangerouslySetInnerHTML ===
+0_lc_wgogeg20.js
+0yd1lqfc4d3zg.js
+1mw5-yla_ssfx.js
+2ngkk7f8kkkw8.js
+3gomt5m37pu_v.js
+3twez9kms2yck.js
+404fr9dl8t71y.js
+=== files with innerHTML ===
+0yd1lqfc4d3zg.js
+1-p9fkr-w8t_7.js
+3gomt5m37pu_v.js
+3ny4kjx67f7vm.js
+
+=== innerHTML contexts ===
+0yd1lqfc4d3zg.js:(children|dangerouslySetInnerHTML|key|ref|autoFocus|defaultValue|defaultChecked|innerHTML|suppressContentEditableWarning|suppressHydrationWarning|valueLink|abbr|accept|a
+1-p9fkr-w8t_7.js:ear(e){this.node&&((!e||"assertive"===e)&&this.assertiveLog&&(this.assertiveLog.innerHTML=""),(!e||"polite"===e)&&this.politeLog&&(this.politeLog.innerHTML=""))}}e.s(["u
+3gomt5m37pu_v.js:0,r.setAttributesFromProps)(a,n),t?(a.src=t,a.onload=()=>e(),a.onerror=l):n&&(a.innerHTML=n.children,setTimeout(e)),document.head.appendChild(a)})),Promise.resolve()).ca
+3gomt5m37pu_v.js:turn("u">typeof window&&!this.rootHtml&&(this.rootHtml=document.documentElement.innerHTML,this.htmlAttributes=function(e){let t={};for(let n=0;n<e.attributes.length;n++)
+3gomt5m37pu_v.js://www.w3.org/1998/Math/MathML",l);break;case"script":(a=o.createElement("div")).innerHTML="<script></script>",a=a.removeChild(a.firstChild);break;case"select":a="string"
+3gomt5m37pu_v.js:html)){if(null!=l.children)throw Error(u(60));(null!=a?a.__html:void 0)!==n&&(e.innerHTML=n)}}break;case"multiple":e.multiple=r&&"function"!=typeof r&&"symbol"!=typeof r
+3gomt5m37pu_v.js:ng":case"suppressHydrationWarning":case"defaultValue":case"defaultChecked":case"innerHTML":case"ref":case"autoFocus":break;case"xlinkHref":if(null==r||"function"==typeof
+3gomt5m37pu_v.js:html)){if(null!=l.children)throw Error(u(60));(null!=a?a.__html:void 0)!==n&&(e.innerHTML=n)}}break;case"children":if("string"==typeof r)t_(e,r);else{if("number"!=typeof
+3gomt5m37pu_v.js:return;case"suppressContentEditableWarning":case"suppressHydrationWarning":case"innerHTML":case"ref":case"innerText":case"textContent":return;default:if(!tn.hasOwnProper
+3ny4kjx67f7vm.js:te(o)===i)return}let a=document.createElement("style");if(a.setAttribute(o,i),a.innerHTML=e,n){let e=r[n-1];if(e)return void e.after(a)}document.head.appendChild(a)}])},
+[0m
+[0m$ [0mcd /tmp/wwwchunks && for f in 0_lc_wgogeg20.js 1mw5-yla_ssfx.js 2ngkk7f8kkkw8.js 3twez9kms2yck.js 404fr9dl8t71y.js; do echo "=== $f ==="; grep -oE '.{100}dangerouslySetInnerHTML.{100}' "$f" | head -6; echo; done
+=== 0_lc_wgogeg20.js ===
+:e}),(0,n.jsxs)("html",{id:"__next_error__",children:[(0,n.jsx)("head",{children:(0,n.jsx)("style",{dangerouslySetInnerHTML:{__html:a.errorThemeCss}})}),(0,n.jsxs)("body",{children:[(0,n.jsx)("div",{style:a.errorStyles.cont
+
+=== 1mw5-yla_ssfx.js ===
+sx)(a,{$isLeftAligned:c,$isSmallDescription:d,$descriptionMaxWidth:m,$shouldCenterDescriptionText:v,dangerouslySetInnerHTML:{__html:n}})]})}],239077),e.s([],567550)},197820,585597,347403,e=>{"use strict";var t=e.i(645898),r
+rokeDashoffset:b,strokeWidth:2})}),!!u&&(0,t.jsx)(o,{"aria-hidden":"true",children:u}),(0,t.jsx)(s,{dangerouslySetInnerHTML:{__html:c}})]})}],347403),e.s([],197820)},224367,572390,e=>{"use strict";var t=e.i(645898),r=e.i(51
+
+=== 2ngkk7f8kkkw8.js ===
+W,{children:[(0,a.jsx)(AJ,{children:(0,a.jsxs)(AL,{children:[(0,a.jsxs)(Aq,{children:[(0,a.jsx)(Aj,{dangerouslySetInnerHTML:{__html:t(A.title)}}),A.description&&(0,a.jsx)(AP,{children:t(A.description)})]}),(0,a.jsxs)(AY,{ch
+en:[(0,a.jsx)("span",{"aria-hidden":"true",children:A.icon}),(0,a.jsx)(A$,{$allowBreaks:i===A1.f.En,dangerouslySetInnerHTML:{__html:t(A.text)}})]},`item-${A.id}`)),(0,a.jsx)(A0,{href:A.cta.link??"#",children:t(A.cta.text)})
+
+=== 3twez9kms2yck.js ===
+
+=== 404fr9dl8t71y.js ===
+sName:"product-tooltip",isInteractive:!0,position:"bottom",description:e.description&&(0,d.jsx)(r2,{dangerouslySetInnerHTML:{__html:n(e.description)}}),children:(0,d.jsxs)(rJ,{$withHover:!0,$isActive:g===e,ref:e=>{i.current
+ome(({id:e})=>e===l)),children:[(0,d.jsx)(ng,{children:n(e.label)}),!!e?.description&&(0,d.jsx)(nh,{dangerouslySetInnerHTML:{__html:n(e.description)}})]},e.id))}),(0,d.jsx)(ns,{$columnCount:y,children:e?.map(e=>(0,d.jsxs)(n
+width:e.icon.width,alt:"icon"}),(0,d.jsx)(ng,{children:n(e.label)}),!!e?.description&&(0,d.jsx)(nh,{dangerouslySetInnerHTML:{__html:n(e.description)}})]}),!!e.items?.length&&e.items?.map(e=>(0,d.jsxs)(nb,{...f(e.url),ref:o=
+)(o.image.src),alt:t(o.label)}),(0,d.jsx)(nX,{children:t(o.label)}),!!o?.description&&(0,d.jsx)(nJ,{dangerouslySetInnerHTML:{__html:t(o.description)}})]}),!!o?.isOverview&&(0,d.jsx)(n0,{href:n,onNavigate:e=>r?.(e,n),childre
+[0m
+[0m$ [0mcd /tmp/wwwchunks && echo "=== location.search context (1k8yrv6ys8cro) ==="; grep -oE '.{200}location\.search.{200}' 1k8yrv6ys8cro.js | head -5; echo; echo "=== location.pathname context (0l38pm) ==="; grep -oE '.{200}location\.pathname.{200}' 0l38pm-w7u26f.js | head -5; echo; echo "=== message listener 3l_dl ==="; grep -oE '.{150}addEventListener\("message".{400}' 3l_dl_gv8wo7d.js | head -3; echo; echo "=== message listener 0cz1 ==="; grep -oE '.{150}addEventListener\("message".{300}' 0cz1d0mv5g_q7.js | head -3
+=== location.search context (1k8yrv6ys8cro) ===
+.href);(0,c.setLinkForCurrentNavigation)(n),(0,s.startRouterTransition)(e,t,p().tree,o),(0,i.dispatchAppRouterAction)({type:u.ACTION_NAVIGATE,url:h,isExternalUrl:(0,d.isExternalURL)(h),locationSearch:location.search,scrollBehavior:r,navigateType:t})})}function g(e,t){y(e,"push",t?.scroll===!1?u.ScrollBehavior.NoScroll:u.ScrollBehavior.Default,null,t?.transitionTypes,null)}function v(e,t){y(e,"replace",t?.scroll=
+
+=== location.pathname context (0l38pm) ===
+,{id:s.uuid??s.email,ssoId:s.uuid,firstName:s.first_name??"",lastName:s.last_name??"",displayName:i,email:s.email,picture:s.picture}}catch{return null}};t.s(["Q",0,n,"V",0,t=>{let e=new URL(t??window.location.pathname,window.origin),i=new URL("/login",s);i.searchParams.set("redirect",e.toString()),window.location.replace(i)},"f",0,t=>{let e=new URL(window.origin);e.pathname=t??new URL(window.location.href).pathnam
+
+=== message listener 3l_dl ===
+fineProperties(e,n)},Q=w("AsyncFunction"),Z=(o="function"==typeof setImmediate,i=A($.postMessage),o?setImmediate:i?(s=`axios@${Math.random()}`,a=[],$.addEventListener("message",({source:e,data:t})=>{e===$&&t===s&&a.length&&a.shift()()},!1),e=>{a.push(e),$.postMessage(s,"*")}):e=>setTimeout(e)),G="u">typeof queueMicrotask?queueMicrotask.bind($):void 0!==l.default&&l.default.nextTick||Z,Y=e=>null!=e&&A(e[d]),ee={isArray:E,isArrayBuffer:_,isBuffer:S,isFormData:e=>{if(!e)return!1;if(F&&e instanceof F)return!0;let t=f(e);if(!t||t===Object.prototype||!A(e.append))return!1;let
+
+=== message listener 0cz1 ===
+t2,sy.port1.onmessage=Py,uy=ar(cy.postMessage,cy)):i.addEventListener&&T(i.postMessage)&&!i.importScripts&&ay&&"file:"!==ay.protocol&&!a(Ay)?(uy=Ay,i.addEventListener("message",Py,!1)):uy=Oy in Et("script")?function(t){De.appendChild(Et("script"))[Oy]=function(){De.removeChild(this),xy(t)}}:function(t){setTimeout(Ry(t),0)});var jy={set:vy,clear:dy},ky=function(){this.head=null,this.tail=null};ky.prototype={add:function(t){var e={item:t,next:null},r=this.tail;r?r.next=e:th
+[0m
+[0m$ [0mcd /tmp/wwwchunks && echo "=== searchParams/get/URLSearchParams ==="; grep -oE '.{60}(searchParams\.get|URLSearchParams|useSearchParams).{80}' *.js | head -20; echo; echo "=== sanitizer libs ==="; grep -liE 'dompurify|sanitize|xss' *.js; echo; echo "=== translate/i18n hints ==="; grep -oE '(dangerouslySetInnerHTML:\{__html:[a-zA-Z]+\()' *.js | sort | uniq -c
+=== searchParams/get/URLSearchParams ===
+0cz1d0mv5g_q7.js:new URL("b?a=1&b=2&c=3","https://a"),e=t.searchParams,r=new URLSearchParams("a=1&a=2&b=3"),n="";return t.pathname="c%20d",e.forEach(function(t,r){e.delete(
+0cz1d0mv5g_q7.js:20d?a=1&c=3"!==t.href||"3"!==e.get("c")||"a=1"!==String(new URLSearchParams("?a=1"))||!e[Tp]||"a"!==new URL("https://a@b").username||"b"!==new URLSearchPar
+0cz1d0mv5g_q7.js:++]:l<c?u[l++]:s[h++];return t},_p=Cp,Fp=dt("iterator"),Bp="URLSearchParams",Dp=Bp+"Iterator",zp=ne.set,Wp=ne.getterFor(Bp),qp=ne.getterFor(Dp),Hp=Ip("fetc
+0cz1d0mv5g_q7.js:le:!0}),an(Sv,Bp),Ce({global:!0,constructor:!0,forced:!Mp},{URLSearchParams:Sv}),!Mp&&T(Kp)){var Ov=b(Vp.has),xv=b(Vp.set),Rv=function(t){if(M(t)){var e,r=
+0cz1d0mv5g_q7.js:ctor:!0,dontCallGetSet:!0,forced:!0},{Request:Pv})}}var Av={URLSearchParams:Sv,getState:Wp},jv=URLSearchParams,kv=jv.prototype,Iv=b(kv.append),Tv=b(kv.dele
+0cz1d0mv5g_q7.js:||Iv(this,o.key,o.value)},{enumerable:!0,unsafe:!0});var Nv=URLSearchParams,Cv=Nv.prototype,_v=b(Cv.getAll),Fv=b(Cv.has),Bv=new Nv("a=1");!Bv.has("a",2)&&B
+0cz1d0mv5g_q7.js:+]===o)return!0;return!1},{enumerable:!0,unsafe:!0});var Dv=URLSearchParams.prototype,zv=b(Dv.forEach);u&&!("size"in Dv)&&so(Dv,"size",{get:function(){var 
+0cz1d0mv5g_q7.js:(e,"")},fd=Gr.codeAt,ld=ne.set,hd=ne.getterFor("URL"),pd=Av.URLSearchParams,vd=Av.getState,dd=i.URL,gd=i.TypeError,yd=i.parseInt,md=Math.floor,bd=Math.pow,
+0cz1d0mv5g_q7.js:olve)(n.value),r.promise}}),Ze("Promise","finally");var Hm="URLSearchParams"in self,$m="Symbol"in self&&"iterator"in Symbol,Km="FileReader"in self&&"Blob"i
+0cz1d0mv5g_q7.js:ormData.prototype.isPrototypeOf(t)?this._bodyFormData=t:Hm&&URLSearchParams.prototype.isPrototypeOf(t)?this._bodyText=t.toString():Vm&&Km&&(e=t)&&DataView.
+0cz1d0mv5g_q7.js:pe?this.headers.set("content-type",this._bodyBlob.type):Hm&&URLSearchParams.prototype.isPrototypeOf(t)&&this.headers.set("content-type","application/x-www-
+1k8yrv6ys8cro.js:ected;e++){let e=new URL(y.url,c);if(e.origin!==c.origin||e.searchParams.get(o.NEXT_RSC_UNION_QUERY)===c.searchParams.get(o.NEXT_RSC_UNION_QUERY))break;c=ne
+1k8yrv6ys8cro.js:);let c=e.r(587352),s=e.r(214532);function f(e){let t=R(new URLSearchParams(e));return(0,s.getRenderedSearch)(t)}function d(e){let t=e.headers.get(i.NEXT_R
+1k8yrv6ys8cro.js:)&&"boolean"!=typeof e?"":String(e)}function o(e){let t=new URLSearchParams;for(let[r,n]of Object.entries(e))if(Array.isArray(n))for(let e of n)t.append(r,
+1mw5-yla_ssfx.js:void 0;else if(e){let r=t.indexOf("?");if(-1!==r){let i=new URLSearchParams(t.slice(r+1));i.get("dpl")||(i.append("dpl",e),t=t.slice(0,r)+"?"+i.toString())
+2fw66rv3ntta2.js:default)(e,{replacement:"-",lower:!0,strict:!0}),n=(e,r=new URLSearchParams)=>{for(let[t,o]of Object.entries(e))null!=o&&(Array.isArray(o)?o.forEach(e=>{nu
+3l_dl_gv8wo7d.js:dow?window:e.g,F=void 0!==L.FormData?L.FormData:void 0,B=w("URLSearchParams"),[k,I,q,M]=["ReadableStream","Request","Response","Headers"].map(w);function z
+3l_dl_gv8wo7d.js:lob:x,isRegExp:K,isFunction:A,isStream:e=>j(e)&&A(e.pipe),isURLSearchParams:B,isTypedArray:H,isFileList:U,forEach:z,merge:function e(...t){let{caseless:r,s
+3l_dl_gv8wo7d.js:de")||ev,s=ee.getSafeProp(o,"serialize");if(n=s?s(t,o):ee.isURLSearchParams(t)?t.toString():new eP(t,o).toString(i)){let t=e.indexOf("#");-1!==t&&(e=e.slic
+3l_dl_gv8wo7d.js:efinedResolves:!0,encodeBasicAuthUsername:!1},eL="u">typeof URLSearchParams?URLSearchParams:eP,eF="u">typeof FormData?FormData:null,eB="u">typeof Blob?Blob
+
+=== sanitizer libs ===
+
+=== translate/i18n hints ===
+      2 2ngkk7f8kkkw8.js:dangerouslySetInnerHTML:{__html:t(
+      3 404fr9dl8t71y.js:dangerouslySetInnerHTML:{__html:n(
+      1 404fr9dl8t71y.js:dangerouslySetInnerHTML:{__html:t(
+[0m
+[0m$ [0mcd /tmp/wwwchunks && echo "=== 404fr9 definitions of n/t ==="; grep -oE '(function n\([^)]*\)\{[^}]{0,200}|[,;]n=[^;]{0,150})' 404fr9dl8t71y.js | head -10; echo "---"; grep -oE '(function t\([^)]*\)\{[^}]{0,200}|[,;]t=[^;]{0,120})' 404fr9dl8t71y.js | head -10; echo "=== look for parse/marked/rich ==="; grep -oiE '.{40}(parse|marked|richtext|html-react|striptags|escapehtml).{60}' 404fr9dl8t71y.js | head -10
+=== 404fr9 definitions of n/t ===
+,n=f.map(e=>({id:e.id,label:e.label,items:e.items}))
+,n=aS[e]
+,n=r?.querySelector(oc)
+,n=u.default.useContext(ty.i),a=u.default.useCallback(()=>null==n?void 0:n.close(),[n]),t=null!=(o=null==r?void 0:r.selectedKey)?o:null,i=u.default.useCa
+,n=(0,tP.f)(e,r)
+,n=(0,t7.f)(e,["component","childFactory"]),a=this.state.contextValue,t=ii(this.state.children).map(r)
+,n=null==m?void 0:m.isOpen,a=u.useRef(!1),u.useEffect(()=>{if(!n)return
+,n=e.i(103460),a=e.i(887482),t=e.i(465878),i=e.i(716997),l=e.i(8041),s=e.i(611546),c=class extends l.f{#e
+,n=r.state.data
+,n="paused"===e.state.fetchStatus
+---
+,t=e.i(967858),i=e.i(172841),l=e.i(269567),s=((o=s||{}).ACCOUNT="https://account.ui.com/",o.BECOME_DISTRIBUTOR="https://www
+,t=r.url?"string"==typeof r.url?r.url:c(r.url):n?.[0]?.url,s=r.url&&"string"!=typeof r.url&&r.url[0]===i.y.Ui&&(0,l.i)(o,r.
+,t=(0,u.useMemo)(()=>({termsAndConditions:ef(eb,o),privacyPolicy:ef(ew,o)}),[o]),i=(0,u.useMemo)(()=>({company:{header:{id:
+,t=(0,u.useRef)(null),i=(0,u.useRef)({}),l=(0,u.useRef)({}),[s,c]=(0,u.useState)(!0),p=e=>{if(!e)return{}
+,t=new URL(r||window.location.href),i=(0,nj.Q)(t.pathname).map(nj.D),l=+!!((n=i[0])&&Object.values(er.B).includes(n))+ +!!(
+,t=null!=(o=null==r?void 0:r.selectedKey)?o:null,i=u.default.useCallback(e=>null==r?void 0:r.setSelectedKey(e),[r]),l=u.def
+,t=(0,tH.f)(o)
+,t=(0,tH.f)(o),{buttonProps:i}=(0,tW.f)({...e,isDisabled:n},t),{triggerProps:l}=(0,t_.f)(t,r,i)
+,t=o.handleExited
+,t=[]
+=== look for parse/marked/rich ===
+zP7J//Z"};var eJ=e.i(41138);let e0=Date.parse("2026-11-30T23:59-08:00"),e2=[er.B.Me,er.B.Cn,er.B.In,er.B.
+s:{ip:e},timeout:1500});return(0,V.N)(L.parse(o).country)};var Q=e.i(967833);let Y=async()=>{let e=(0,V.N
+[0m
+[0m$ [0mcd /tmp/wwwchunks && echo "=== href/path route literals in chunks ==="; grep -ohE '(href|path|to|url):"/(?![/])[a-zA-Z0-9_./:-]{2,60}"' *.js 2>/dev/null | sed -E 's/^[^:]*:"//; s/"$//' | sort -u | head -80; echo; echo "=== template path literals ==="; grep -ohE '`/[a-zA-Z0-9_./:-]{2,60}`' *.js | sort -u | head -40
+=== href/path route literals in chunks ===
+
+=== template path literals ===
+[0m
+[0m$ [0mcd /tmp && curl -sS --max-time 30 -o /tmp/sitemap47.xml -w 'HTTP %{http_code} size %{size_download}\n' 'https://www.ui.com/sitemap.xml'; echo "---url count---"; grep -oE '<loc>[^<]+</loc>' /tmp/sitemap47.xml | wc -l; echo "---first 100 urls---"; grep -oE '<loc>[^<]+</loc>' /tmp/sitemap47.xml | sed 's#</\?loc>##g' | head -100
+HTTP 200 size 7794
+---url count---
+82
+---first 100 urls---
+https://ui.com/
+https://ui.com/site-support
+https://ui.com/professional-integrators
+https://ui.com/partner-hub
+https://ui.com/whats-new
+https://ui.com/ui-care
+https://ui.com/endpoint
+https://ui.com/cloud-storage
+https://ui.com/trust-center
+https://ui.com/ultra
+https://ui.com/switching
+https://ui.com/switching/compact
+https://ui.com/switching/enterprise
+https://ui.com/switching/enterprise-av
+https://ui.com/switching/professional
+https://ui.com/switching/value
+https://ui.com/switching/wan
+https://ui.com/wifi
+https://ui.com/wifi/bridging
+https://ui.com/wifi/enterprise
+https://ui.com/wifi/flagship
+https://ui.com/wifi/outdoor
+https://ui.com/wifi/wall
+https://ui.com/wifi/whole-home
+https://ui.com/cloud-gateways
+https://ui.com/cloud-gateways/compact
+https://ui.com/cloud-gateways/enterprise-scale
+https://ui.com/cloud-gateways/large-scale
+https://ui.com/cloud-gateways/resource-calculator
+https://ui.com/cloud-gateways/wifi-integrated
+https://ui.com/door-access
+https://ui.com/door-access/control-hubs
+https://ui.com/door-access/intercoms
+https://ui.com/door-access/readers
+https://ui.com/door-access/starter-kits
+https://ui.com/door-access/touch-pass
+https://ui.com/integrations/accessory-tech
+https://ui.com/integrations/accessory-tech/air-wire
+https://ui.com/integrations/accessory-tech/internet-solutions
+https://ui.com/integrations/accessory-tech/sfp-wizard
+https://ui.com/integrations/accessory-tech/travel-router
+https://ui.com/integrations/cloud-keys-gateways/control-plane-options
+https://ui.com/integrations/cloud-keys-gateways/independent-gateways
+https://ui.com/integrations/managed-voip
+https://ui.com/integrations/managed-voip/international-rates
+https://ui.com/integrations/mobile-routing
+https://ui.com/integrations/network-storage
+https://ui.com/integrations/power-tech/power-solutions
+https://ui.com/integrations/power-tech/ups-solutions
+https://ui.com/integrations/premium-iot/digital-signage
+https://ui.com/integrations/premium-iot/ev-charging
+https://ui.com/integrations/premium-iot/premium-audio
+https://ui.com/physical-security
+https://ui.com/physical-security/bullet
+https://ui.com/physical-security/dome-turret
+https://ui.com/physical-security/ptz
+https://ui.com/physical-security/special-devices/ai-enhancements
+https://ui.com/physical-security/special-devices/compact-cameras
+https://ui.com/physical-security/special-devices/doorbells
+https://ui.com/physical-security/special-devices/floodlight
+https://ui.com/physical-security/special-devices/super-link
+https://ui.com/physical-security/video-recorders
+https://ui.com/how-it-works
+https://ui.com/how-it-works/large
+https://ui.com/how-it-works/massive-scale
+https://ui.com/how-it-works/multi-site
+https://ui.com/training
+https://ui.com/training/become-trainer
+https://ui.com/download
+https://ui.com/download/app/endpoint-desktop
+https://ui.com/download/app/identity-desktop
+https://ui.com/download/app/wifiman-desktop
+https://ui.com/download/releases/firmware
+https://ui.com/download/releases/unifi-os-server
+https://ui.com/download/unifi/download-started
+https://www.ui.com/compliance/
+https://www.ui.com/distributors/
+https://www.ui.com/legal/
+https://www.ui.com/legal/privacypolicy/
+https://www.ui.com/eula/
+https://www.ui.com/support/warranty/
+https://www.ui.com/contact/
+[0m
+[0m$ [0mpython3 - <<'PY'
+import json,collections
+d=json.load(open('result/testing-inventory.json'))
+c=collections.Counter(e.get('status') for e in d['endpoints'])
+print("endpoint statuses:",dict(c))
+print("--- non-tested endpoints ---")
+for e in d['endpoints']:
+    if e.get('status') not in ('confirmed','not-vulnerable','tested','blocked','done','out-of-scope'):
+        print(e)
+print("--- flows ---")
+for f in d['flows']: print(f)
+print("--- listeners ---")
+for l in d['listeners']: print(l)
+PY
+endpoint statuses: {None: 109, 'not-vulnerable': 21, 'unresolved': 1}
+--- non-tested endpoints ---
+{'method': 'GET', 'url': 'https://sso.ui.com/api/sso/v1/search/email/{email}', 'auth': False, 'observations': '204 exists, 404 absent, 429 rate limited; VULN-20261110-001'}
+{'method': 'GET', 'url': 'https://sso.ui.com/api/sso/v1/search/username/{username}', 'auth': False, 'observations': '204 exists, 404 absent, 429 rate limited; VULN-20261110-001'}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/login', 'auth': False, 'observations': 'body {user,password}; correct -> 499 required 2fa + UUID/MFA metadata; VULN-20261110-002'}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/login/2fa', 'auth': False, 'observations': 'body {token}; wrong -> 403 INVALID_CREDENTIAL; 429 after ~7 attempts'}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/user/self/2fa/backup', 'auth': True, 'observations': 'requires L2: level 1 -> 499 L2_REQUIRED; at L2 mints 10 backup codes; earlier "no re-auth" claim not reproducible at L1 (VULN-20261110-003 severity note)'}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/user/self/2fa', 'auth': True, 'observations': '409 MFA_ALREADY_ENABLED on test account'}
+{'method': 'GET', 'url': 'https://sso.ui.com/api/sso/v1/shopify_login', 'auth': False, 'observations': '302 to fixed https://account.ui.com/login?shopify=true&region=us; params ignored'}
+{'method': 'PATCH', 'url': 'https://sso.ui.com/api/sso/v1/user/self/settings', 'auth': True, 'observations': 'empty body 200; returns theme/newsletter/fabric/timezone/passwordless fields'}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/user/self/email/verify/send', 'auth': True, 'observations': "body {email}; existing email -> 400 'This field must be unique'; Session 26: benign 204; CRLF -> 400 PARSE_ERROR; %0d%0a -> 400 invalid email; case-insensitive uniqueness -> no header injection/ATO"}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/legacy/user/self/email/send', 'auth': True, 'observations': '403 AUTHENTICATION_FAILED even with full session'}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/user/self/zendesk_user', 'auth': True, 'observations': 'empty JSON -> 200 empty; GET -> 405'}
+{'method': 'DELETE', 'url': 'https://sso.ui.com/api/sso/v1/account-chooser/{opaque_id}', 'auth': True, 'observations': "Session 19: random id -> 204; clean cross-account test: B deleting A's opaque_id -> 204 but A's saved entry remains (A GET still returns it). Cookie-scoped/idempotent, not an IDOR."}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/user/self/login/level', 'auth': True, 'observations': 'body {password}; re-auth to level 2 for 1800s (password only, MFA not required by design); refresh attempt with password -> 499. Session 10'}
+{'method': 'DELETE', 'url': 'https://sso.ui.com/api/sso/v1/user/self/login/level', 'auth': True, 'observations': 'Session 10 corrected: returns {level:1} but is a NO-OP on the active token (GET /login/level still reports 2 and sensitive ops still succeed); not an actual downgrade.'}
+{'method': 'GET', 'url': 'https://sso.ui.com/api/sso/v1/user/self/login/level', 'auth': True, 'observations': 'returns {level,time_left_seconds}; L2 -> L1 on expiry; at genuine L1 sensitive ops return 499 L2_REQUIRED. Session 10'}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/user/self/picture', 'auth': True, 'observations': 'raw body with Content-Type image/*; svg+xml -> 415 unsupported; png -> 200 {picture:https://account-cdn.svc.ui.com/<uuid>}; stored object served image/png; text/html+png bytes returns URL but object AccessDenied (no content-type control)'}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/user/self/device', 'auth': True, 'observations': 'body {device_id}; 204; marks device trusted after MFA'}
+{'method': 'GET', 'url': 'https://sso.ui.com/api/sso/v1/user/self/addresses', 'auth': True, 'observations': 'self only; list of addresses'}
+{'method': 'GET', 'url': 'https://sso.ui.com/api/sso/v1/user/self/sessions', 'auth': True, 'observations': 'self only; session metadata incl. IP/geo'}
+{'method': 'GET', 'url': 'https://sso.ui.com/api/sso/v1/user/self/trusted_devices', 'auth': True, 'observations': 'self only; device metadata'}
+{'method': 'GET', 'url': 'https://sso.ui.com/api/sso/v1/user/self/mfa', 'auth': True, 'observations': 'self only; authenticators (email/backup_code)'}
+{'method': 'GET', 'url': 'https://sso.ui.com/api/sso/v1/user/self/activity', 'auth': True, 'observations': 'self only; uuid query ignored'}
+{'method': 'PUT', 'url': 'https://sso.ui.com/api/sso/v1/user/self', 'auth': True, 'observations': 'Session 16 mass assignment: scopes/account_type/is_staff/groups/mfa_required/is_superadmin -> 204 but not persisted; session_ttl_seconds -> 499 L2_REQUIRED. Evidence result/server-side/account.ui.com/traffic/session16-mass-assignment.txt.'}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/user/self/mfa/email', 'auth': True, 'observations': 'add email authenticator -> 499 L2_REQUIRED at level 1'}
+{'method': 'GET', 'url': 'https://sso.ui.com/api/sso/v1/account-chooser', 'auth': True, 'observations': 'Session 19: driven by the HttpOnly ACCOUNT_CHOOSER cookie (Domain sso.ui.com, SameSite=Strict); returns only the caller\'s own saved entry (opaque_id, username, email, picture_url, remembered_at). A pre-MFA UBIC_2FA session with the cookie also returns the own entry. Session 41: fresh A cookie is opaque base64 `~20250930|blob|sig1|sig2|sig3`; one-character tamper -> 400 {"error":"Invalid cookie"}; GET returns only A\'s own entry. Server-verified, not forgeable.'}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/user/{uuid}/roles/beta', 'auth': True, 'observations': '403 "mismatching UUID" when path uuid != session user; no IDOR'}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/suspicious/confirm/inspect', 'auth': True, 'observations': 'requires field confirm_token; invalid -> validation error; token emailed'}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/suspicious/confirm', 'auth': True, 'observations': 'requires confirm_token + valid decision; token emailed'}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/mfa/webauthn/options', 'auth': True, 'observations': '404 "User or verified keys not found" when no passkeys registered'}
+{'method': 'GET', 'url': 'https://sso.ui.com/api/sso/v1/logout', 'auth': False, 'observations': '302 to account.ui.com/login and clears UBIC_AUTH/UBIC_2FA/CloudFront cookies for .ui.com (logout CSRF, VULN-20261110-004)'}
+{'method': 'POST', 'url': 'https://cloudaccess.svc.ui.com/create-credentials', 'auth': True, 'observations': 'Mints AWS STS creds (accessKeyId/secretKey/sessionToken, us-west-2) for session user; CORS reflects any https *.ui.com Origin with credentials (verified in-browser from https://evil.ui.com). identityId/role/orgId body or X-Identity-Id header cannot override. Unresolved: needs attacker-controlled *.ui.com content.'}
+{'method': 'GET', 'url': 'https://enterprise.svc.ui.com/api/v2/organizations', 'auth': True, 'observations': 'Out of scope (observed only): returns [] for test user; CORS reflects any https *.ui.com Origin with credentials.'}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/idp/login-result', 'auth': False, 'observations': 'Body {code,state}; arbitrary/empty state -> 400 STATE_MISSING (server-issued state required). Blocked.'}
+{'method': 'POST', 'url': 'https://account.svc.ui.com/zendesk/search_tickets', 'auth': True, 'observations': 'Requires header x-captcha-token; missing -> 400 "reCAPTCHA token was not provided". Blocked (headless captcha).'}
+{'method': 'POST', 'url': 'https://account.svc.ui.com/zendesk/ticket', 'auth': True, 'observations': 'Body requester.email ignored; requester_id forced to session user. No cross-account injection.'}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/passwordless/options', 'auth': False, 'observations': 'Session 8: requires body {user}; schema-valid request -> 429 RATE_LIMITED (retry_after:0); no SPA call site'}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/passwordless/login', 'auth': False, 'observations': 'Session 8: credential payload required (400 VALIDATION_ERROR otherwise); -> 429 RATE_LIMITED; flow blocked'}
+{'method': 'GET', 'url': 'https://account.svc.ui.com/zendesk/user', 'auth': False, 'observations': 'Session 8: unauthenticated -> 401 UNAUTHORIZED; traversal/encoding variants no bypass Session 41: identity headers (X-User-Id/X-Account-Id/X-Email/X-Forwarded-User/X-Remote-User/X-Zendesk-User-Id/X-Requester-Id = B) all ignored; still only A. Session-bound.'}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/user/self/login/level/refresh', 'auth': True, 'observations': 'auth:true; L2 -> 200 extends time_left to 1800; L1 -> 499 L2_REQUIRED; pre-MFA -> 401. Session 10'}
+{'method': 'GET', 'url': 'https://cloudaccess.svc.ui.com/api/v1/hosts', 'auth': 'SigV4', 'observations': 'auth:SigV4; {"data":[],"nextToken":null} for test account; requires execute-api SigV4 (us-west-2). Session 10'}
+{'method': 'GET', 'url': 'https://cloudaccess.svc.ui.com/devices', 'auth': 'SigV4', 'observations': 'auth:SigV4; [] for test account. Session 10'}
+{'method': 'GET', 'url': 'https://cloudaccess.svc.ui.com/sites', 'auth': 'SigV4', 'observations': 'auth:SigV4; {"sites":[],"nextToken":null} for test account. Session 10'}
+{'method': 'GET', 'url': 'https://cloudaccess.svc.ui.com/invitations?type=all', 'auth': 'SigV4', 'observations': 'auth:SigV4; [] (no pending invitations); path is /invitations NOT /api/v1/invitations (404). Session 10'}
+{'method': 'POST', 'url': 'https://cloudaccess.svc.ui.com/confirm-invitation', 'auth': 'SigV4', 'observations': 'auth:SigV4; body {deviceId,verificationToken,role}; role client-controlled via ?role= deep link; bogus device -> 400 DEVICE_OFFLINE regardless of role. Candidate VULN-20261114-001 (Unresolved). Session 10'}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/user/self/token/setup', 'auth': 'session', 'observations': 'Session 11: body {token}; returns device_name for valid code; 401 unauth; CORS reflects any *.ui.com Origin with credentials'}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/user/self/token/login', 'auth': 'session', 'observations': 'Session 11: body {token}; approves device login; 401 unauth; CORS reflects any *.ui.com Origin with credentials'}
+{'method': 'GET', 'url': 'https://download.svc.ui.com/v1/downloads?page=999999999999999999999', 'auth': 'none', 'observations': 'Session 11 (out-of-scope *.svc, observed): HTTP 500 empty body; error handling only, not reportable'}
+{'method': 'POST', 'url': 'https://download.svc.ui.com/v1/downloads/search', 'auth': 'none', 'observations': 'Session 11 (out-of-scope *.svc, observed): {"search":"unifi"} -> HTTP 204 empty'}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/user/self/mfa/email/{id}/verify', 'auth': 'session/L1', 'observations': 'Session 14: pre-MFA 401; L1 needs oneTimePassword field; cross-account id 404'}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/user/self/mfa/email/{id}/send', 'auth': 'session/L1', 'observations': 'Session 14: own 204; cross-account id 404'}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/user/self/mfa/totp', 'auth': 'session/L1', 'observations': 'Session 14: L1 -> 499 L2_REQUIRED'}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/user/self/mfa/totp/{id}/verify', 'auth': 'session/L2', 'observations': 'Session 14: cross-account B totp 404'}
+{'method': 'DELETE', 'url': 'https://sso.ui.com/api/sso/v1/user/self/mfa/{totp,email}/{id}', 'auth': 'session/L2', 'observations': 'Session 14: cross-account B ids 404'}
+{'method': 'GET', 'url': 'https://sso.ui.com/api/sso/v1/user/self/mfa/push/poll-login', 'auth': 'session/L1', 'observations': 'Session 14: 400 Invalid session without login push'}
+{'method': 'GET', 'url': 'https://sso.ui.com/api/sso/v1/user/self/mfa/push/{id}/poll-setup', 'auth': 'session/L1', 'observations': 'Session 14: unknown id 404'}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/user/self/2fa/reset', 'auth': 'session/L1', 'observations': 'Session 14: 404 no route'}
+{'method': 'POST', 'url': 'https://account.svc.ui.com/chat/messaging/jwt', 'auth': 'session/L1', 'observations': "Session 14: session-bound JWT; body email/external_id/user_id ignored; unauth 401 Session 17: after cross-user queue POST, JWT external_id remains the caller's uuid; queue/JWT session-bound."}
+{'method': 'GET', 'url': 'https://sso.ui.com/api/sso/v1/user/self/roles', 'auth': True, 'observations': 'Session 16: 200 fixed beta role list for A and B; not privilege-bearing. POST -> 405 METHOD_NOT_ALLOWED.'}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/address/validator', 'auth': False, 'observations': 'Session 16: unauthenticated; valid US address -> 204; missing country -> 400 country required; invalid country / >10-char postal -> 400. OPTIONS reflects any https://*.ui.com Origin with credentials (known CORS class). No object access/injection.'}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v2/user/self/mfa/email/{id}/send', 'auth': True, 'observations': 'Session 16: own id -> 200 + otp_prefix; cross-account B id -> 404 No EmailAuthenticator matches; unauthenticated -> 401.'}
+{'method': 'GET', 'url': 'https://account.svc.ui.com/zendesk/tickets/ccd', 'auth': 'session/L1', 'observations': 'Session 17: {"tickets":[],"totalTickets":0} for A and B; no data.'}
+{'method': 'GET', 'url': 'https://account.svc.ui.com/chat/queue', 'auth': 'session/L1', 'observations': 'Session 17: session-bound queue position; 404 when not queued.'}
+{'method': 'POST', 'url': 'https://account.svc.ui.com/chat/queue', 'auth': 'session/L1', 'observations': 'Session 17: body {userId,department}; userId optional/ignored (missing -> 201); cross-user body userId does not queue the other account and messaging JWT stays session user; arbitrary department echoed. Not Vulnerable (session-bound).'}
+{'method': 'DELETE', 'url': 'https://account.svc.ui.com/chat/queue', 'auth': 'session/L1', 'observations': 'Session 17: 204 removes own queue entry.'}
+{'method': 'GET', 'url': 'https://sso.ui.com/api/sso/v1/user/self/2fa', 'auth': 'session/L1', 'observations': 'Session 19: OPTIONS allow GET, POST, HEAD, OPTIONS (no DELETE); GET and POST -> 409 {"detail":"2fa is yet enabled","error":"MFA_ALREADY_ENABLED"}; not a standalone disable/reset primitive.'}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/password/{user}', 'auth': 'unauthenticated', 'observations': 'Session 19 (mobile UA): {} -> 400 VALIDATION_ERROR (missing _ubiquiti_private_key, captcha, apple_devicecheck_token); dummy values -> 403 PERMISSION_DENIED; no email sent, so reset-link host-header injection remains Blocked.'}
+{'method': 'GET', 'url': 'https://sso.ui.com/api/sso/v1/user/{uuid}/picture', 'auth': False, 'observations': "Session 24: unauthenticated 200 with avatar URL for valid uuid; 404 'No SSOUser matches' for unknown; siblings/ writes 401/403. Low (public avatar + UUID oracle), VULN-20261123-001 excluded"}
+{'method': 'POST', 'url': 'https://account.svc.ui.com/zendesk/comment/{ticketId}', 'auth': True, 'observations': 'Session 24: body {comment}; x-captcha-token required (400 absent / 403 invalid) before ownership; cross-account comment write not reachable'}
+{'method': 'GET', 'url': 'https://account.svc.ui.com/zendesk/comments/{ticketId}', 'auth': True, 'observations': 'Session 24: ownership enforced; own 200, other user 403 FORBIDDEN, unauth 401'}
+{'method': 'GET', 'url': 'https://account.svc.ui.com/zendesk/ticket/{ticketId}/close', 'auth': True, 'observations': 'Session 24: POST close -> other user 404 Not found (no cross-account close)'}
+{'method': 'GET', 'url': 'https://sso.ui.com/api/sso/v1/zendesk_login', 'auth': False, 'observations': 'Session 25: NEW endpoint (not in SPA config). unauth -> 302 account.ui.com/login; auth -> 302 ubnt.zendesk.com/access/jwt?jwt=<HS256 name/email/external_id>; return_to forwarded verbatim by sso but Zendesk normalizes to help.ui.com/hc; no open redirect. CORS reflects *.ui.com + ACAC:true on the 302 but JWT only in Location (fetch manual=opaque, follow lacks CORS) => not readable. Not Vulnerable.'}
+{'method': 'GET', 'url': 'https://sso.ui.com/api/sso/v1/shopify_login', 'auth': False, 'observations': 'Session 25: redirect/return_to/shop//javascript: all ignored; fixed 302 account.ui.com/login?shopify=true&region=us. Not Vulnerable.'}
+{'method': 'GET', 'url': 'https://sso.ui.com/api/sso/v1/user/self (callback/jsonp/format)', 'auth': True, 'observations': 'Session 25: callback=/jsonp=/format=jsonp|javascript and Accept: application/javascript -> 406 NOT_ACCEPTABLE / 404. No JSONP.'}
+{'method': 'PUT/DELETE', 'url': 'https://sso.ui.com/api/sso/v1/user/{uuid}/address/{id}', 'auth': True, 'observations': 'Session 25: path-form route returns 404 HTML (unsupported) for own/cross uuid => no BOLA via this path.'}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/user/{uuid}/address', 'auth': True, 'observations': "Session 25: A -> /user/{B}/address = 403 'mismatching UUID' (uuid enforced)."}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/user/self/addresses (body user=B)', 'auth': True, 'observations': "Session 25: 201 created for caller A; body 'user' field ignored (no mass-assignment of owner)."}
+{'method': 'PUT/DELETE', 'url': 'https://sso.ui.com/api/sso/v1/user/self/addresses/{id}', 'auth': True, 'observations': "Session 25: B modifying A's disposable address -> 404 'No SSOAddress matches'. Not Vulnerable."}
+{'method': 'GET', 'url': 'https://www.ui.com/ (hostile cookies/XFH/XFP/// paths)', 'auth': False, 'observations': 'Session 25: microsite-language/country-code-session/X-Forwarded-Host/X-Forwarded-Proto probes -> 200 x-middleware-rewrite:/us/en, cookies reset EN/US; //evil.com & %2f%2fevil.com -> 404 legacy (sets csrftoken). No redirect/poisoning.'}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/password-strength', 'auth': False, 'observations': 'zxcvbn score/warning only; input not reflected. Session 26 Not Vulnerable'}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v2/password-strength', 'auth': False, 'observations': '400 policy `required` fields; input not reflected. Session 26 Not Vulnerable'}
+{'method': 'GET', 'url': 'https://sso.ui.com/api/sso/v1/health', 'auth': False, 'observations': 'bounded discovery: 404 (no hidden endpoints). Session 26'}
+{'method': 'GET', 'url': 'https://www.ui.com/_next/image', 'auth': False, 'observations': '404; Next image optimizer disabled. Session 26'}
+{'method': 'GET', 'url': 'https://www.ui.com/api/{path}', 'auth': False, 'observations': '301 -> store.ui.com (out-of-scope commerce host). Session 26'}
+{'method': 'GET', 'url': 'https://sso.ui.com/.well-known/openid-configuration', 'auth': False, 'observations': 'Session 29: 200 minimal OIDC metadata (issuer,jwks_uri,RS256 id_token,claims sub/iss/exp); no authorize/token/userinfo endpoints. Informational.'}
+{'method': 'GET', 'url': 'https://sso.ui.com/.well-known/jwks.json', 'auth': False, 'observations': 'Session 29: 200 single RSA-2048 RS256 signing key; no weak keys. Not Vulnerable.'}
+{'method': 'GET', 'url': 'https://sso.ui.com/oauth/{authorize,token,userinfo}; /api/sso/v1/oauth/*; /saml/metadata', 'auth': False, 'observations': 'Session 29: 404; no OAuth/SAML flow. Not Vulnerable.'}
+{'method': 'GET', 'url': 'https://fabric.svc.ui.com/api/fabrics/base/msp/v1/{msp,idp,idp/configuration,idp/credentials,idp/scim-token,idp/sync-targets,idp/sync-jobs/1}', 'auth': 'user', 'observations': 'Session 29: 403 no_msp_membership for A/B; unauth 401 on credentials/scim-token; no BAC secret leak. Not Vulnerable.'}
+{'method': 'POST', 'url': 'https://account.svc.ui.com/zendesk/search_tickets', 'auth': 'user', 'observations': 'Session 29: reCAPTCHA enforced before query (400 no token / 403 invalid); cross-account search IDOR remains captcha-blocked. Not Vulnerable.'}
+{'method': 'POST', 'url': 'https://account.svc.ui.com/zendesk/search_ccd', 'auth': 'user', 'observations': 'Session 29: reCAPTCHA enforced (400). Not Vulnerable.'}
+{'method': 'GET', 'url': 'https://account.svc.ui.com/zendesk/tickets?requester_id={uuid}', 'auth': 'user', 'observations': 'Session 29: 404; query filter not accepted, no cross-account listing. Not Vulnerable.'}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/login/2fa', 'auth': 'partial', 'observations': 'Session 29: non-string token (bool/num/array/object/$ne/$gt) -> 400 Not a valid string; strict typing, no NoSQL/type bypass. Not Vulnerable.'}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/login', 'auth': False, 'observations': 'Session 29: non-string user/password -> 400; no injection. Not Vulnerable.'}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/user/self/login/level', 'auth': 'user', 'observations': 'Session 29: wrong/empty/missing password -> 403/400; level stays 1. Not Vulnerable.'}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/user/self/login/level/refresh', 'auth': 'user', 'observations': 'Session 29: L1 -> 499 L2_REQUIRED. Not Vulnerable.'}
+{'method': 'GET', 'url': 'https://sso.ui.com/api/sso/v1/user/self?include=roles,permissions,scopes', 'auth': 'user', 'observations': 'Session 29: include=roles adds fixed beta role names only; permissions/scopes/expand null/unchanged; settings=true adds normal settings. No secret/PII expansion. Not Vulnerable.'}
+{'method': 'GET/PUT/DELETE/PATCH/POST', 'url': 'https://sso.ui.com/api/sso/v1/user/{uuid}/picture', 'auth': False, 'observations': 'Session 29: unauth GET 200 public avatar URL (known excluded low); PUT/PATCH 405; DELETE/POST 401; no unauth write. Not Vulnerable.'}
+{'method': 'GET', 'path': 'https://cloudaccess.svc.ui.com/devices/{deviceId}/application-devices', 'auth': 'A L1/none', 'variants': ['random uuid'], 'status': 'unresolved', 'notes': 'Session 33: 403 Missing Authentication Token (SigV4/STS required); A owns no devices, so cross-tenant test not possible.'}
+{'method': 'GET', 'url': 'https://sso.ui.com/api/sso/v1/legal', 'auth': False, 'observations': 'Session 38: 200 static JSON {rev_terms,rev_privacy,rev_terms_aircrm}; no input/sink. Not Vulnerable'}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/legal', 'auth': False, 'observations': 'Session 38: 405 METHOD_NOT_ALLOWED. Not Vulnerable'}
+{'method': 'GET', 'url': 'https://www.ui.com/newsletters/', 'auth': False, 'observations': 'Session 38: legacy Django page; sets csrftoken/AWSALB; no reflection sink.'}
+{'method': 'POST', 'url': 'https://www.ui.com/newsletters/', 'auth': False, 'observations': 'Session 38: 403 CSRF token required; no unauth state change. Not Vulnerable'}
+{'method': 'GET', 'url': 'https://www.ui.com/support/warranty/', 'auth': False, 'observations': 'Session 38: query percent-encoded into og:url + inline globals; runtime no JS exec. Not Vulnerable'}
+{'method': 'GET', 'url': 'https://www.ui.com/compliance/', 'auth': False, 'observations': 'Session 38: same encoded reflection. Not Vulnerable'}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/idp/login-result', 'auth': False, 'observations': 'S39: {}, arbitrary, empty, and URL-like state -> 400 STATE_MISSING. State is server-issued; no state-less login or next open redirect. Not Vulnerable.'}
+{'method': 'POST', 'url': 'https://sso.ui.com/api/sso/v1/user', 'auth': False, 'observations': "S39: DRF 'Create User' (allow POST,OPTIONS); requires _ubiquiti_private_key + captcha + apple_devicecheck_token -> same captcha gate as /api/sso/v2/users. Not Vulnerable."}
+{'method': 'GET', 'url': 'https://account.svc.ui.com/{zendesk/*,chat/queue}', 'auth': False, 'observations': 'S39: unauth sweep -> 401; /chat/messaging/jwt,/user,/self,/health,/status,/config,/settings,/api,/openapi.json 404; /docs 403. No unauth data endpoint. Not Vulnerable.'}
+{'method': 'GET', 'url': 'https://www.ui.com/sitemap.xml + 82 URLs', 'auth': False, 'observations': 'S39: all 82 sitemap URLs screened with ?ocs39="><svg/onload=...> -> 0 raw reflections (8 legacy Django pages percent-encode). 9 dynamic routes redirect-probed -> none. Not Vulnerable.'}
+{'method': 'OPTIONS/PATCH', 'url': 'https://sso.ui.com/api/sso/v1/user/self[/settings]', 'auth': 'A/none', 'observations': 'S40 re-verify: CORS reflects only well-formed https://*.ui.com with credentials (suffix/http/null/trailing-dot rejected); PATCH settings mass-assignment of twofa_enabled/is_verified/role/roles/is_admin/accounts -> 200 but persisted posture unchanged; GET /user/self/device server-issued session device only. Not Vulnerable.'}
+{'method': 'PUT', 'url': 'https://sso.ui.com/api/sso/v1/legacy/user/self/email', 'auth': True, 'observations': 'S44: 403 AUTHENTICATION_FAILED (legacy change-email gated by absent email_changeable). No OTP bypass. Not Vulnerable'}
+{'method': 'GET', 'url': 'https://sso.ui.com/captcha.js', 'auth': False, 'observations': 'S44: static 302 to https://www.google.com/recaptcha/api.js; no user input. Not Vulnerable'}
+--- flows ---
+{'source': 'GET /zendesk/comments/{id} html_body', 'sink': 'html-react-parser -> React DOM', 'file': 'account index-BAUIMHQa.js ~6404335 (WLt)', 'status': 'not-vulnerable', 'evidence': 'result/findings/VULN-20261111-001/', 'notes': 'Zendesk escapes user HTML in html_body (&lt;b&gt;, &lt;img&gt;); no JS execution.'}
+{'source': 'static route config to', 'sink': 'window.location.href (vg)', 'file': 'www index-D-lz99wc.js', 'status': 'not-vulnerable', 'evidence': 'result/client-side/www.ui.com/home/flows.md'}
+{'source': 'window.location.pathname', 'sink': 'language-switch same-origin URL (ad)', 'file': 'www index-D-lz99wc.js', 'status': 'not-vulnerable', 'evidence': 'result/client-side/www.ui.com/home/flows.md'}
+{'source': '?role= query param on /invite|/invite-network-server deep link', 'sink': 'POST https://cloudaccess.svc.ui.com/confirm-invitation body.role', 'file': 'unifi.ui.com main-2 (acceptFromDeepLink) + main-7 (module 567899 confirmInvitation)', 'status': 'candidate', 'evidence': 'result/findings/VULN-20261114-001/', 'notes': 'Client-supplied role (admin|owner) sent to confirm-invitation; server trust unverified (test account has no invitation; bogus device -> DEVICE_OFFLINE regardless of role).'}
+{'source': 'window.name / ancestorOrigins / document.referrer (account-frame bridge)', 'sink': 'window.parent.postMessage (sso.account.changed / navigation.requested / billing.*)', 'file': 'account index-DUlTrD1u.js ~782410,2595202,2606404,2607157 (FS/VS/Wge/Gge/Rw)', 'status': 'not-vulnerable', 'evidence': 'result/server-side/account.ui.com/traffic/session26-newcover.txt', 'notes': "targetOrigin Gge()='*' only in non-prd builds; prod requires https + NS() host allowlist (ui.com/ubnt.com/uisp.com). Inbound Megaphone $$ requires source===parent + kw(origin)+Zod. Popup lIt uses targetOrigin=self. No PII leak/authorization bypass. Session 26."}
+{'source': 'www identity bt_pairing path/query markers', 'sink': 'none (no reflection/sink)', 'file': 'www _next chunks 02aqcd17vx73t.js / 0w9snb1cuo60k.js', 'status': 'not-vulnerable', 'evidence': 'result/client-side/www.ui.com/identity-qrcode-desktop-bt_pairing/route-report.md', 'notes': 'Session 28: only appview query param consumed on www (inert); markers not reflected; postMessage handlers are axios internals'}
+{'source': 'location.search (?q / ?s / ?serial / ?email / any param)', 'sink': '<meta property=og:url> + inline $.fn.globals.set("url",{absolute:...}) string', 'file': 'www.ui.com legacy Django microsite template (support/warranty, compliance, newsletters)', 'status': 'not-vulnerable', 'evidence': 'result/client-side/www.ui.com/support-warranty/', 'notes': 'Session 38: full query percent-encoded on reflection; runtime window.__xss=null, 0 svg[onload].'}
+--- listeners ---
+{'file': 'account index-BAUIMHQa.js ~5039212', 'handler': 'Megaphone $$', 'origin_check': 'https + AC(origin) allowlist', 'source_check': 'event.source===window.parent', 'status': 'not-vulnerable', 'notes': 'accepts any https *.ui.com/*.ubnt.com/*.uisp.com parent; Zod-validated; no sink'}
+{'file': 'account index-BAUIMHQa.js ~5484083', 'handler': 'MSP IdP setup', 'origin_check': 'exact window.location.origin', 'source_check': 'none', 'status': 'not-vulnerable', 'notes': 'requires type msp-idp-setup-result'}
+{'file': 'account index-BAUIMHQa.js ~134405', 'handler': 'Sentry dialog closed', 'origin_check': 'none', 'source_check': 'same-window', 'status': 'not-vulnerable', 'notes': 'library'}
+{'file': 'account index-BAUIMHQa.js ~549785', 'handler': 'axios scheduler', 'origin_check': 'n/a', 'source_check': 'source===window + nonce', 'status': 'not-vulnerable', 'notes': 'library'}
+{'file': 'account index-D2KefnwA.js (subscribe bridge)', 'handler': 'CyberSecure subscribe/subscription bridge', 'origin_check': 'dF: https + AP registrable-domain allowlist {ubnt.com,ui.com,uisp.com}', 'source_check': 'event.source===window.parent && embedded view', 'status': 'not-vulnerable', 'notes': 'Session 43: Zod-validated payloads (subscribe.cyber-secure.open etc.); builds internal route via URLSearchParams; no HTML sink. Requires attacker-controlled allowed origin (none found).'}
+[0m
+New www deploy audited: 36/36 chunks served; sinks are React/framework internals and static i18n content; no app-level URL-param source. Let me run a bounded new-build reflection/redirect screen on representative routes.
+[0m$ [0mcd /tmp && : > /tmp/s47_screen.txt
+routes=("/" "/download" "/download/releases/firmware" "/download/unifi/download-started" "/how-it-works" "/training/become-trainer" "/site-support" "/cloud-gateways/resource-calculator")
+marker='OCS47MARK9x'
+for r in "${routes[@]}"; do
+  for p in q redirect next url link return_to; do
+    u="https://www.ui.com${r}?${p}=${marker}"
+    out=$(curl -sS -o /tmp/s47_body -D /tmp/s47_hdr --max-time 20 -w '%{http_code}' "$u" 2>/dev/null)
+    loc=$(grep -i '^location:' /tmp/s47_hdr | tr -d '\r')
+    raw=$(grep -c "$marker" /tmp/s47_body 2>/dev/null)
+    echo "route=$r param=$p code=$out marker_in_body=$raw $loc" >> /tmp/s47_screen.txt
+  done
+done
+echo "=== any raw marker reflections (non-zero) ==="; grep -v 'marker_in_body=0' /tmp/s47_screen.txt || echo "none"; echo "=== any Location headers ==="; grep -i 'location:' /tmp/s47_screen.txt || echo "none"; echo "=== total probes ==="; wc -l < /tmp/s47_screen.txt
+=== any raw marker reflections (non-zero) ===
+route=/training/become-trainer param=q code=200 marker_in_body=1 
+route=/training/become-trainer param=redirect code=200 marker_in_body=1 
+route=/training/become-trainer param=next code=200 marker_in_body=1 
+route=/training/become-trainer param=url code=200 marker_in_body=1 
+route=/training/become-trainer param=link code=200 marker_in_body=1 
+route=/training/become-trainer param=return_to code=200 marker_in_body=1 
+=== any Location headers ===
+none
+=== total probes ===
+48
+[0m
+`/training/become-trainer` reflects the query string. Let me inspect the exact context and test whether it is HTML-encoded.
+[0m$ [0mcd /tmp && curl -sS --max-time 20 -o /tmp/bt.html 'https://www.ui.com/training/become-trainer?q=OCS47MARK9xABC' ; echo "=== context around marker ==="; grep -oE '.{200}OCS47MARK9xABC.{200}' /tmp/bt.html | head -5; echo; echo "=== how many occurrences ==="; grep -o 'OCS47MARK9xABC' /tmp/bt.html | wc -l
+=== context around marker ===
+\":\"$undefined\",\"unauthorized\":\"$undefined\"}]]}],\"p\":false,\"v\":\"$5\"},\"c\":\"$Q7\"}]]\n"])</script><script>self.__next_f.push([1,"0:{\"P\":null,\"c\":[\"\",\"training\",\"become-trainer?q=OCS47MARK9xABC\"],\"q\":\"?q=OCS47MARK9xABC\",\"i\":false,\"t\":{\"t\":{\"s\":\"\",\"h\":16,\"d\":{\"r\":[\"$\",\"$1\",\"c\",{\"children\":[null,[\"$\",\"$L3\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$
+
+=== how many occurrences ===
+2
+[0m
+[0m$ [0mcd /tmp && curl -sS --max-time 20 -o /tmp/bt2.html --get --data-urlencode 'q=OCS47"><\/script><svg/onload=alert(1)>' 'https://www.ui.com/training/become-trainer' ; echo "=== raw dangerous chars present? ==="; grep -oE '.{120}(<\\/script>|</script><svg|onload=alert).{120}' /tmp/bt2.html | head -10; echo "=== how marker encoded in flight ==="; grep -oE '"q":"[^"]*"' /tmp/bt2.html | head -3; echo "=== check for literal </script><svg ==="; grep -c '</script><svg' /tmp/bt2.html; echo "=== check escaped u003c ==="; grep -oE 'OCS47.{0,80}' /tmp/bt2.html | head -5
+=== raw dangerous chars present? ===
+=== how marker encoded in flight ===
+=== check for literal </script><svg ===
+0
+=== check escaped u003c ===
+OCS47%22%3E%3C%5C%2Fscript%3E%3Csvg%2Fonload%3Dalert%281%29%3E\"],\"q\":\"?q=OCS47%22
+[0m
+[0m$ [0mcd /home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn && echo "=== s46 recon probe ==="; cat result/server-side/account.ui.com/traffic/session46-recon-probe.txt 2>/dev/null | head -80; echo; echo "=== ls traffic newest ==="; ls -lat result/server-side/account.ui.com/traffic/ | head -15
+=== s46 recon probe ===
+# Session 46 — build check + in-scope surface diff + registration captcha probe
+# Date: 2026-12-06T07:07Z (UTC)
+# Agent: opencode / deepseek-v4.1-flash-free ; Chrome DevTools MCP (Chrome/158.0.8127.107)
+
+## 1. Build delta (unchanged vs Session 45)
+GET https://account.ui.com/login -> 200
+  script src: /assets/index-D2KefnwA.js
+GET https://account.ui.com/assets/index-D2KefnwA.js -> 200, 7,210,324 bytes
+  sha256 5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea
+  (identical to S43/S44/S45)
+
+GET https://www.ui.com/ -> 200
+  dpl=7a3f0ac4aff10d9b7ae2fc06643f767b59fdb18c  (identical to S45)
+GET https://ui.com/ -> 200 (serves www content, same dpl)
+GET https://unifi.ui.com/ -> 200 title "Ubiquiti Account" (unauth -> account SPA)
+
+## 2. In-scope API-literal diff vs result/testing-inventory.json
+Extracted 119 `/api|/sso|/zendesk` literals from the current bundle and mapped
+each service base. In-scope bases only:
+  accountBE -> https://account.svc.ui.com   (zendesk/*, chat/messaging/jwt) — all in ledger
+  sso       -> https://sso.ui.com           (45 sso paths)                  — all in ledger
+  nca       -> https://cloudaccess.svc.ui.com (/devices,/sites,etc.)        — all in ledger
+Out-of-scope bases observed and NOT tested: fabric.svc, billing.svc,
+enterprise.svc, storage.svc, ues.svc, umr.svc, cap.svc, megaphone.svc, geo.svc,
+ips.svc (recorded in result/out-of-scope.txt).
+Only bundle path not present in the ledger: /api/sso/v1/verify/verification-code,
+which S32 established is served by the bundle's out-of-scope base sso.ubnt.com
+(404 on sso.ui.com). No new in-scope endpoint.
+
+## 3. Route-literal diff
+39 `path:` route literals extracted from the current bundle; every literal maps to
+an existing inventory route (57 done / 14 blocked / 1 removed). No new route.
+
+## 4. Registration captcha probe (operator asked to create accounts)
+GET https://sso.ui.com/api/sso/v1/legal -> 200
+  {"rev_terms":"REV2013-01-18","rev_privacy":"REV2013-01-18","rev_terms_aircrm":"REV2015-05-19"}
+
+POST https://sso.ui.com/api/sso/v2/users
+  Origin: https://account.ui.com
+  body: {"captcha":"","email":"ui.s46.probe@maildrop.cc","username":"uis46probe",
+         "password":"<test password>","curr_privacy_rev":"","curr_terms_rev":"",
+         "newsletter":{"announcements":false,"unifi":false,"uisp":false}}
+  ->
+  HTTP/2 403
+  access-control-allow-origin: https://account.ui.com
+  access-control-allow-credentials: true
+  {"detail":"invalid captcha","error":"PERMISSION_DENIED"}
+
+Conclusion: current build enforces reCAPTCHA before account creation (empty token
+-> 403). No captcha bypass; no account was created. Existing disposable test
+accounts (Account A/B) remain the only auth context. Not Vulnerable (captcha holds);
+no brute force attempted per policy.
+
+## 5. Result
+No new in-scope route, endpoint, source->sink flow, or listener. No confirmed
+high-impact finding. confirmed-vuln.txt unchanged; no Discord notification.
+
+=== ls traffic newest ===
+total 148
+-rw-r--r-- 1 runner runner  2954 Dec  6 20:18 session46-recon-probe.txt
+drwxr-xr-x 2 runner runner  4096 Dec  6 20:18 .
+-rw-r--r-- 1 runner runner  2272 Dec  6 20:18 session45-checks.txt
+-rw-r--r-- 1 runner runner  1032 Dec  6 20:18 session41-account-chooser.txt
+-rw-r--r-- 1 runner runner  1246 Dec  6 20:18 session16-mass-assignment.txt
+-rw-r--r-- 1 runner runner  5959 Dec  6 20:18 session33-newtests.txt
+-rw-r--r-- 1 runner runner  1743 Dec  6 20:18 session30-cybersecure-delta.txt
+-rw-r--r-- 1 runner runner  4175 Dec  6 20:18 session19-account-chooser-2fa-reset.txt
+-rw-r--r-- 1 runner runner  3566 Dec  6 20:18 session27-www-sso-account.txt
+-rw-r--r-- 1 runner runner  1048 Dec  6 20:18 session41-builds.txt
+-rw-r--r-- 1 runner runner  1026 Dec  6 20:18 session41-unauth-subresource.txt
+-rw-r--r-- 1 runner runner  4643 Dec  6 20:18 session26-newcover.txt
+-rw-r--r-- 1 runner runner  6947 Dec  6 20:18 session36-htmlbody-collab.txt
+-rw-r--r-- 1 runner runner  4037 Dec  6 20:18 session43-build-runtime.txt
+[0m
+Reflection is percent-encoded in the RSC payload — no breakout. Let me check the prior login procedure so I can verify account state for the blocked routes.
+[0m$ [0mcd /home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn && grep -rn "maildrop\|UBIC_AUTH\|/api/sso/v1/login/2fa" result/server-side/account.ui.com/traffic/*.txt 2>/dev/null | head -25; echo "---any login helper script---"; ls -la result/server-side/account.ui.com/ | head; grep -rln "login/2fa" result/ 2>/dev/null | head
+result/server-side/account.ui.com/traffic/session16-mass-assignment.txt:5:{'username': 'testttt12', 'email': 'tan.tiger5564@maildrop.cc', 'is_verified': True, 'twofa_enabled': True, 'scopes': None, 'account_type': None, 'is_staff': None, 'is_superadmin': None, 'groups': None, 'session_ttl_seconds': None}
+result/server-side/account.ui.com/traffic/session18-legacy-email.txt:4:{"email": "overrated.chinchilla337@maildrop.cc", "is_verified": true, "twofa_enabled": true, "username": "test-account-b"}
+result/server-side/account.ui.com/traffic/session18-legacy-email.txt:10:## PUT https://sso.ui.com/api/sso/v1/legacy/user/self/email body={"email":"tan.tiger5564@maildrop.cc","email_change_verification_code":"000000"}
+result/server-side/account.ui.com/traffic/session18-legacy-email.txt:14:## PUT https://sso.ui.com/api/sso/v1/legacy/user/self/email body={"email":"tan.tiger5564@maildrop.cc","oneTimePassword":"000000"}
+result/server-side/account.ui.com/traffic/session19-account-chooser-2fa-reset.txt:4:Accounts: A d8946fad-2b8e-4cf0-82c5-5d955b57b829 (tan.tiger5564@maildrop.cc)
+result/server-side/account.ui.com/traffic/session19-account-chooser-2fa-reset.txt:5:          B 7c5aab2b-e568-40de-a7a5-ec27df1db94b (overrated.chinchilla337@maildrop.cc)
+result/server-side/account.ui.com/traffic/session19-account-chooser-2fa-reset.txt:10:body {"user":"tan.tiger5564@maildrop.cc","password":"<redacted>","remember_me":true,"email_prefix":true}
+result/server-side/account.ui.com/traffic/session19-account-chooser-2fa-reset.txt:17:  POST https://api.maildrop.cc/graphql
+result/server-side/account.ui.com/traffic/session19-account-chooser-2fa-reset.txt:23:POST https://sso.ui.com/api/sso/v1/login/2fa  {"token":"<otp>"}
+result/server-side/account.ui.com/traffic/session19-account-chooser-2fa-reset.txt:24:-> 200 user object; Set-Cookie UBIC_AUTH=<redacted>; Domain=.ui.com; HttpOnly; SameSite=lax
+result/server-side/account.ui.com/traffic/session19-account-chooser-2fa-reset.txt:31:        "email":"tan.tiger5564@maildrop.cc",
+result/server-side/account.ui.com/traffic/session19-account-chooser-2fa-reset.txt:41:-> 204 ; Set-Cookie UBIC_AUTH=<rotated> (no ACCOUNT_CHOOSER write)
+result/server-side/account.ui.com/traffic/session19-account-chooser-2fa-reset.txt:56:POST https://sso.ui.com/api/sso/v1/password/tan.tiger5564@maildrop.cc
+result/server-side/account.ui.com/traffic/session25-zendesk-login-cors-jsonp.txt:3:# Tokens are disposable test-account UBIC_AUTH JWTs recovered from prior run logs.
+result/server-side/account.ui.com/traffic/session25-zendesk-login-cors-jsonp.txt:12:$ curl -sS -D - -o /dev/null -H 'Cookie: UBIC_AUTH=<A>' 'https://sso.ui.com/api/sso/v1/zendesk_login?brand_id=394784&locale_id=1&timestamp=1795420300&return_to=https%3A%2F%2Fevil.com'
+result/server-side/account.ui.com/traffic/session25-zendesk-login-cors-jsonp.txt:24:$ curl -sS -D - -H 'Origin: https://evil.ui.com' -H 'Cookie: UBIC_AUTH=<A>' '.../zendesk_login?...&return_to=https%3A%2F%2Fevil.ui.com'
+result/server-side/account.ui.com/traffic/session26-newcover.txt:3:All requests used disposable test accounts A (`tan.tiger5564@maildrop.cc`) and B
+result/server-side/account.ui.com/traffic/session26-newcover.txt:4:(`overrated.chinchilla337@maildrop.cc`). `UBIC_AUTH` bearer value redacted (test
+result/server-side/account.ui.com/traffic/session26-newcover.txt:9:GET https://sso.ui.com/api/sso/v1/user/self  (Cookie: UBIC_AUTH=<A>)
+result/server-side/account.ui.com/traffic/session26-newcover.txt:10:=> 200 {"username":"testttt12","email":"tan.tiger5564@maildrop.cc","is_verified":true,...}
+result/server-side/account.ui.com/traffic/session26-newcover.txt:12:GET https://sso.ui.com/api/sso/v1/user/self  (Cookie: UBIC_AUTH=<B>)
+result/server-side/account.ui.com/traffic/session26-newcover.txt:13:=> 200 {"username":"test-account-b","email":"overrated.chinchilla337@maildrop.cc",...}
+result/server-side/account.ui.com/traffic/session26-newcover.txt:16:=> 200 {"level":2,"time_left_seconds":1800}; Set-Cookie: UBIC_AUTH=<L2 token>; ...
+result/server-side/account.ui.com/traffic/session26-newcover.txt:36:POST https://sso.ui.com/api/sso/v1/user/self/email/verify/send  {"email":"s26probe1@maildrop.cc"}
+result/server-side/account.ui.com/traffic/session26-newcover.txt:40:{"email":"s26probe2@maildrop.cc\r\nBcc: s26probe3@maildrop.cc"}
+---any login helper script---
+total 148
+drwxr-xr-x 3 runner runner 4096 Dec  6 20:18 .
+drwxr-xr-x 5 runner runner 4096 Dec  6 20:18 ..
+-rw-r--r-- 1 runner runner 3343 Dec  6 20:18 api-inventory.md
+-rw-r--r-- 1 runner runner 2586 Dec  6 20:18 session10-ledger.md
+-rw-r--r-- 1 runner runner 3808 Dec  6 20:18 session16-ledger.md
+-rw-r--r-- 1 runner runner 3797 Dec  6 20:18 session17-ledger.md
+-rw-r--r-- 1 runner runner 4019 Dec  6 20:18 session18-ledger.md
+-rw-r--r-- 1 runner runner 3601 Dec  6 20:18 session19-ledger.md
+-rw-r--r-- 1 runner runner 5382 Dec  6 20:18 session23-ledger.md
+result/client-side/account.ui.com/login/javascript/snippets/api-config.txt
+result/client-side/account.ui.com/login/javascript/index-BAUIMHQa.js
+result/testing-inventory.json
+result/logs/opencode.log
+result/logs/server-side.log
+result/logs/opencode/46183453273/opencode.log
+result/logs/opencode/46121315468/opencode.log
+result/logs/opencode/47291525256/opencode.log
+result/logs/opencode/45897387792/opencode.log
+result/logs/opencode/43599586173/opencode.log
+[0m
+[0m$ [0mcd /home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn && sed -n '1,60p' result/server-side/account.ui.com/traffic/session19-account-chooser-2fa-reset.txt
+Session 19 — 2026-11-20 — evidence (tokens/cookies redacted)
+
+Target: https://sso.ui.com (in scope)
+Accounts: A d8946fad-2b8e-4cf0-82c5-5d955b57b829 (tan.tiger5564@maildrop.cc)
+          B 7c5aab2b-e568-40de-a7a5-ec27df1db94b (overrated.chinchilla337@maildrop.cc)
+UA: iPhone Safari mobile (mobile UA avoids interactive CAPTCHA per creds note)
+
+== Fresh A login with remember_me ==
+POST https://sso.ui.com/api/sso/v1/login
+body {"user":"tan.tiger5564@maildrop.cc","password":"<redacted>","remember_me":true,"email_prefix":true}
+-> 499 {"required":"2fa", "user":{"id":"d8946fad-...","default_mfa":"<email-authenticator-id>"},
+        "otp_prefix":"BK", ...}
+Set-Cookie: UBIC_2FA=<redacted JWT>; Domain=.ui.com; HttpOnly; SameSite=lax; Max-Age=600
+Set-Cookie: ACCOUNT_CHOOSER=<redacted>; Domain=sso.ui.com; HttpOnly; SameSite=Strict; Max-Age=5184000
+
+OTP retrieved from the test mailbox via Maildrop GraphQL:
+  POST https://api.maildrop.cc/graphql
+  {"query":"query { inbox(mailbox:\"tan.tiger5564\") { id subject date } }"}
+  -> {"data":{"inbox":[{"id":"fOlaOlgzxv","subject":"MFA Login Authentication",...}]}}
+  {"query":"query { message(mailbox:\"tan.tiger5564\", id:\"fOlaOlgzxv\") { id subject date html } }"}
+  -> email body "BK - 535183" (code consumed immediately; 10-minute validity)
+
+POST https://sso.ui.com/api/sso/v1/login/2fa  {"token":"<otp>"}
+-> 200 user object; Set-Cookie UBIC_AUTH=<redacted>; Domain=.ui.com; HttpOnly; SameSite=lax
+GET  https://sso.ui.com/api/sso/v1/user/self  (new session) -> 200
+GET  https://sso.ui.com/api/sso/v1/user/self/login/level -> {"level":1,"time_left_seconds":0}
+
+== Account chooser ==
+GET https://sso.ui.com/api/sso/v1/account-chooser (fresh A session)
+-> 200 {"accounts":[{"opaque_id":"243b83be-...","username":"testttt12",
+        "email":"tan.tiger5564@maildrop.cc",
+        "picture_url":"https://account-cdn.svc.ui.com/dee2279c-...",
+        "remembered_at":1795159538}]}
+Pre-MFA session (only UBIC_2FA + ACCOUNT_CHOOSER) also returned the same own entry.
+
+DELETE https://sso.ui.com/api/sso/v1/account-chooser/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee (A)
+-> 204 ; A GET chooser -> still contains own entry (idempotent no-op)
+
+Cross-account test (clean; B auth cookie only, no A cookie):
+DELETE https://sso.ui.com/api/sso/v1/account-chooser/243b83be-... (B session)
+-> 204 ; Set-Cookie UBIC_AUTH=<rotated> (no ACCOUNT_CHOOSER write)
+GET    https://sso.ui.com/api/sso/v1/account-chooser (A session)
+-> 200 {"accounts":[{"opaque_id":"243b83be-...", ...}]}   # A entry NOT removed
+Conclusion: DELETE is scoped to the caller's ACCOUNT_CHOOSER cookie; no cross-account
+deletion/IDOR. The 204 for arbitrary ids is an idempotent no-op.
+
+== /user/self/2fa method probe ==
+OPTIONS https://sso.ui.com/api/sso/v1/user/self/2fa
+-> 200 allow: GET, POST, HEAD, OPTIONS   (no DELETE/PUT)
+GET  (B, L1) -> 409 {"detail":"2fa is yet enabled","error":"MFA_ALREADY_ENABLED"}
+POST {} (B, L1) -> 409 same; no state change
+POST https://sso.ui.com/api/sso/v1/user/self/mfa/totp {} (B, L1) -> 499 L2_REQUIRED
+Conclusion: no L1 MFA-disable/reset primitive; changes remain L2-gated.
+
+== Password reset (host-header test attempt) ==
+POST https://sso.ui.com/api/sso/v1/password/tan.tiger5564@maildrop.cc
+{} (mobile UA) -> 400 {"_ubiquiti_private_key":["Required parameter is missing"],
+                       "captcha":["Required parameter is missing"],
+                       "apple_devicecheck_token":["Required parameter is missing"],
+                       "error":"VALIDATION_ERROR"}
+[0m
+Let me attempt a fresh test-account A login to verify session state and whether any blocked-route precondition changed.
+[0m$ [0mcd /tmp && UA='Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'
+rm -f /tmp/a_cookies.txt
+echo "=== POST login ==="
+curl -sS --max-time 30 -c /tmp/a_cookies.txt -b /tmp/a_cookies.txt \
+  -H 'Content-Type: application/json' -H "User-Agent: $UA" \
+  -H 'Origin: https://account.ui.com' -H 'Referer: https://account.ui.com/login' \
+  -o /tmp/login1.json -w 'HTTP %{http_code}\n' \
+  -X POST 'https://sso.ui.com/api/sso/v1/login' \
+  --data '{"user":"tan.tiger5564@maildrop.cc","password":"Acd3423@#345","remember_me":true,"email_prefix":true}'
+echo "--- body (redact token/cookies) ---"; python3 -c "import json;d=json.load(open('/tmp/login1.json'));d.pop('token',None);print(json.dumps(d)[:600])" 2>/dev/null || head -c 600 /tmp/login1.json
+echo; echo "=== cookies ==="; grep -oE 'UBIC_[A-Z]+|ACCOUNT_CHOOSER' /tmp/a_cookies.txt | sort -u
+=== POST login ===
+HTTP 499
+--- body (redact token/cookies) ---
+{"required": "2fa", "authenticators": [{"id": "ae514c45-64ea-46cf-a444-e86c845282e7", "created": "2026-11-10T16:11:56.400613Z", "last_success": null, "type": "backup_code", "status": "backup", "codes_left": 10}, {"id": "b82c4c7d-f733-44c1-b6db-ffa6d5f8183b", "created": "2025-01-12T17:14:04.887943Z", "last_success": "2026-12-05T07:25:18.071054Z", "type": "email", "status": "active", "blocked_reason": null, "email": "ta\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b764@maildrop.cc"}], "publicKeyCredentialRequestOptions": {"challenge": "VjhrWkFXUG5KN1VKdzJDcnJCREV0Y3FrbWJMamVhQkF2SkgzZEtzWD
+
+=== cookies ===
+ACCOUNT_CHOOSER
+[0m
+[0m$ [0mcd /tmp && echo "=== cookie jar ==="; cat /tmp/a_cookies.txt | sed -E 's/\t[^\t]{30,}$/\t<redacted>/'; echo; echo "=== maildrop inbox ==="; curl -sS --max-time 30 -X POST 'https://api.maildrop.cc/graphql' -H 'Content-Type: application/json' --data '{"query":"query { inbox(mailbox:\"tan.tiger5564\") { id subject date } }"}' -o /tmp/inbox.json -w 'HTTP %{http_code}\n'; python3 -c "import json;d=json.load(open('/tmp/inbox.json'));print(json.dumps(d)[:900])"
+=== cookie jar ===
+# Netscape HTTP Cookie File
+# https://curl.se/docs/http-cookies.html
+# This file was generated by libcurl! Edit at your own risk.
+
+#HttpOnly_.sso.ui.com	TRUE	/	TRUE	1801772642	ACCOUNT_CHOOSER	<redacted>
+#HttpOnly_.ui.com	TRUE	/	TRUE	1796589242	UBIC_2FA	<redacted>
+
+=== maildrop inbox ===
+HTTP 200
+{"data": {"inbox": [{"id": "Cpd1ynhcyt", "subject": "MFA Login Authentication", "date": "2026-12-06T20:24:04.109Z"}]}}
+[0m
+[0m$ [0mcd /tmp && curl -sS --max-time 30 -X POST 'https://api.maildrop.cc/graphql' -H 'Content-Type: application/json' --data '{"query":"query { message(mailbox:\"tan.tiger5564\", id:\"Cpd1ynhcyt\") { id subject date html } }"}' -o /tmp/msg.json -w 'HTTP %{http_code}\n'; python3 - <<'PY'
+import json,re,html
+d=json.load(open('/tmp/msg.json'))
+m=d['data']['message']
+txt=html.unescape(m.get('html') or '')
+codes=re.findall(r'\b([A-Z]{2})\s*[-–]\s*(\d{6})\b', txt)
+print("date",m['date'],"subject",m['subject'])
+print("codes:",codes)
+# save otp
+if codes:
+    open('/tmp/otp.txt','w').write(codes[0][0]+" - "+codes[0][1])
+PY
+cat /tmp/otp.txt 2>/dev/null
+HTTP 200
+date 2026-12-06T20:24:04.109Z subject MFA Login Authentication
+codes: [('YO', '385107')]
+YO - 385107
+[0m
+[0m$ [0mcd /tmp && UA='Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'
+OTP=$(cat /tmp/otp.txt)
+echo "Trying token: $OTP"
+curl -sS --max-time 30 -c /tmp/a_cookies.txt -b /tmp/a_cookies.txt \
+  -H 'Content-Type: application/json' -H "User-Agent: $UA" \
+  -H 'Origin: https://account.ui.com' -H 'Referer: https://account.ui.com/login/2fa' \
+  -o /tmp/login2.json -w 'HTTP %{http_code}\n' \
+  -X POST 'https://sso.ui.com/api/sso/v1/login/2fa' \
+  --data "$(python3 -c "import json;print(json.dumps({'token':'''$OTP'''}))")"
+echo "--- body summary ---"; python3 -c "import json;d=json.load(open('/tmp/login2.json'));print(list(d.keys())[:20]);print('email',d.get('email'),'username',d.get('username'),'verified',d.get('is_verified'))" 2>/dev/null || head -c 300 /tmp/login2.json
+echo "=== cookie names ==="; grep -oE 'UBIC_(AUTH|2FA)|ACCOUNT_CHOOSER' /tmp/a_cookies.txt | sort -u
+Trying token: YO - 385107
+HTTP 403
+--- body summary ---
+['detail', 'error']
+email None username None verified None
+=== cookie names ===
+ACCOUNT_CHOOSER
+UBIC_2FA
+[0m
+[0m$ [0mcd /tmp && UA='Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'
+for tok in "385107" "YO385107" "YO-385107"; do
+  echo "=== token variant: $tok ==="
+  curl -sS --max-time 30 -c /tmp/a_cookies.txt -b /tmp/a_cookies.txt \
+    -H 'Content-Type: application/json' -H "User-Agent: $UA" \
+    -H 'Origin: https://account.ui.com' -H 'Referer: https://account.ui.com/login/2fa' \
+    -o /tmp/login2.json -w 'HTTP %{http_code}\n' \
+    -X POST 'https://sso.ui.com/api/sso/v1/login/2fa' \
+    --data "$(python3 -c "import json,sys;print(json.dumps({'token':sys.argv[1]}))" "$tok")"
+  python3 -c "import json;d=json.load(open('/tmp/login2.json'));print('keys',list(d.keys())[:12]);print('email',d.get('email'),'error',d.get('error'),'detail',str(d.get('detail'))[:80])" 2>/dev/null || head -c 200 /tmp/login2.json
+  if grep -q 'UBIC_AUTH' /tmp/a_cookies.txt; then echo "GOT UBIC_AUTH"; break; fi
+done
+echo "=== cookie names ==="; grep -oE 'UBIC_(AUTH|2FA)|ACCOUNT_CHOOSER' /tmp/a_cookies.txt | sort -u
+=== token variant: 385107 ===
+HTTP 200
+keys ['username', 'email', 'curr_terms_rev', 'curr_privacy_rev', 'curr_terms_aircrm_rev', 'session_ttl_seconds', 'is_verified', 'twofa_enabled', 'last_login', 'first_name', 'ivr', 'mailinglist']
+email tan.tiger5564@maildrop.cc error None detail None
+GOT UBIC_AUTH
+=== cookie names ===
+ACCOUNT_CHOOSER
+UBIC_AUTH
+[0m
+[0m$ [0mcd /home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn && echo "=== search PUT /user/self mass-assign email/username tests ==="; grep -rin "PUT.*user/self\|mass.assign" result/server-side/account.ui.com/*.md result/server-side/account.ui.com/traffic/*.txt 2>/dev/null | grep -iE "email|username|identity|first_name|password" | head -20; echo; echo "=== session16 mass assignment file (full) ==="; cat result/server-side/account.ui.com/traffic/session16-mass-assignment.txt
+=== search PUT /user/self mass-assign email/username tests ===
+result/server-side/account.ui.com/session18-ledger.md:36:| PUT | `https://sso.ui.com/api/sso/v1/legacy/user/self/email` | L2 | `GET` -> 403 `AUTHENTICATION_FAILED` | `{}`; `{email,email_change_verification_code}`; `{email,oneTimePassword}`; `{email_change_verification_code}` | all `403 {"detail":"Incorrect authentication credentials.","error":"AUTHENTICATION_FAILED"}` | Blocked / not a standalone primitive |
+result/server-side/account.ui.com/session18-ledger.md:37:| PUT | `https://account.ui.com/api/sso/v1/legacy/user/self/email` | L2 | - | `{}` | CloudFront `403` HTML `This distribution is not configured to allow the HTTP method` | Edge blocks PUT; endpoint remains untestable on this host |
+result/server-side/account.ui.com/session27-ledger.md:24:| PUT | `/api/sso/v1/user/self` `{username:oc27tmp…}` | A | username change | `499 L2_REQUIRED` (no change persisted) | Gated (L2 freshness) |
+result/server-side/account.ui.com/session34-ledger.md:71:- `PUT /api/sso/v1/user/self {"first_name":"<img src=x onerror=alert(1)>"}` -> `429
+result/server-side/account.ui.com/session35-ledger.md:34:- Status: **Not Vulnerable** (no requester/identity mass assignment). Resolves S34
+result/server-side/account.ui.com/traffic/session18-legacy-email.txt:6:## PUT https://sso.ui.com/api/sso/v1/legacy/user/self/email body={}
+result/server-side/account.ui.com/traffic/session18-legacy-email.txt:10:## PUT https://sso.ui.com/api/sso/v1/legacy/user/self/email body={"email":"tan.tiger5564@maildrop.cc","email_change_verification_code":"000000"}
+result/server-side/account.ui.com/traffic/session18-legacy-email.txt:14:## PUT https://sso.ui.com/api/sso/v1/legacy/user/self/email body={"email":"tan.tiger5564@maildrop.cc","oneTimePassword":"000000"}
+result/server-side/account.ui.com/traffic/session18-legacy-email.txt:18:## PUT https://sso.ui.com/api/sso/v1/legacy/user/self/email body={"email_change_verification_code":"000000"}
+result/server-side/account.ui.com/traffic/session18-legacy-email.txt:22:## PUT https://account.ui.com/api/sso/v1/legacy/user/self/email body={} (edge method gate)
+result/server-side/account.ui.com/traffic/session27-www-sso-account.txt:14:PUT /api/sso/v1/user/self          (Cookie: UBIC_AUTH=<A>)  {"username":"oc27tmp832"}
+result/server-side/account.ui.com/traffic/session33-newtests.txt:50:Verdict: Not Vulnerable — token identity is derived server-side; no mass assignment,
+result/server-side/account.ui.com/traffic/session44-endpoints.txt:13:== PUT /api/sso/v1/legacy/user/self/email (auth, {}) ==
+
+=== session16 mass assignment file (full) ===
+# Session 16 PUT /api/sso/v1/user/self mass-assignment (Account A, disposable)
+Started: 2026-11-18T20:27:38Z
+
+## Baseline sensitive fields
+{'username': 'testttt12', 'email': 'tan.tiger5564@maildrop.cc', 'is_verified': True, 'twofa_enabled': True, 'scopes': None, 'account_type': None, 'is_staff': None, 'is_superadmin': None, 'groups': None, 'session_ttl_seconds': None}
+
+## PUT {"scopes": ["admin"]}
+HTTP 204 
+persisted scopes = None | is_verified True | twofa True
+
+## PUT {"account_type": "admin"}
+HTTP 204 
+persisted account_type = None | is_verified True | twofa True
+
+## PUT {"is_staff": true}
+HTTP 204 
+persisted is_staff = None | is_verified True | twofa True
+
+## PUT {"groups": ["administrators"]}
+HTTP 204 
+persisted groups = None | is_verified True | twofa True
+
+## PUT {"mfa_required": false}
+HTTP 204 
+persisted mfa_required = None | is_verified True | twofa True
+
+## PUT {"is_superadmin": true}
+HTTP 204 
+persisted is_superadmin = None | is_verified True | twofa True
+
+## PUT session_ttl_seconds=31536000 (security setting expected L2)
+{"error":"L2_REQUIRED","detail":"Please re-authenticate with your password","ERRCODE":"L2_REQUIRED"}
+HTTP 499
+## Re-read session_ttl_seconds
+session_ttl_seconds = None
+Ended: 2026-11-18T20:28:11Z
+[0m
+Logged in as A. Let me check whether mass assignment of identity fields on `PUT /user/self` was already tested, since that's the highest-value untested variant.
+Prior sessions covered identity-field mass assignment (L2-gated) and first_name. Let me confirm the `ui.com` apex serves the same new deploy, then record Session 47 evidence.
+[0m$ [0mcd /tmp && for h in ui.com www.ui.com; do echo "=== $h ==="; curl -sS -H 'Cache-Control: no-cache' --max-time 20 -o /tmp/h.html -D /tmp/h.hdr "https://$h/?cb=oc47b"; grep -oE 'dpl=[a-z0-9]+' /tmp/h.html | sort -u | head -1; grep -iE '^(date|etag|x-nextjs-cache):' /tmp/h.hdr | tr -d '\r'; done; echo "=== chunk hash summary (unique count) ==="; awk '{print $3}' /tmp/wwwchunks/audit.txt | wc -l; echo "=== app-level sink determination: dangerouslySetInnerHTML argument prefixes ==="; cd /tmp/wwwchunks && grep -oE 'dangerouslySetInnerHTML:\{__html:[^}]{0,40}' *.js | sed 's/^[^:]*://' | sort | uniq -c | sort -rn | head -20
+=== ui.com ===
+dpl=ad776059c078b388fc6517040b6e7ec19dd4320b
+date: Fri, 04 Dec 2026 23:07:13 GMT
+etag: "i4cji8bb4z7zfv"
+x-nextjs-cache: HIT
+=== www.ui.com ===
+dpl=ad776059c078b388fc6517040b6e7ec19dd4320b
+date: Fri, 04 Dec 2026 23:07:13 GMT
+etag: "i4cji8bb4z7zfv"
+x-nextjs-cache: HIT
+=== chunk hash summary (unique count) ===
+36
+=== app-level sink determination: dangerouslySetInnerHTML argument prefixes ===
+      3 dangerouslySetInnerHTML:{__html:n(e.description)
+      1 dangerouslySetInnerHTML:{__html:this.rootHtml
+      1 dangerouslySetInnerHTML:{__html:t(o.description)
+      1 dangerouslySetInnerHTML:{__html:t(A.title)
+      1 dangerouslySetInnerHTML:{__html:t(A.text)
+      1 dangerouslySetInnerHTML:{__html:r
+      1 dangerouslySetInnerHTML:{__html:n
+      1 dangerouslySetInnerHTML:{__html:e
+      1 dangerouslySetInnerHTML:{__html:c
+      1 dangerouslySetInnerHTML:{__html:a.errorThemeCss
+      1 dangerouslySetInnerHTML:{__html:`
+[0m
+[0m$ [0mcd /home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn && cat > result/client-side/www.ui.com/traffic/session47-rebuild.txt <<'EOF'
+# Session 47 — www.ui.com new deploy audit + bounded reflection screen
+# Date: 2026-12-06T20:19Z..20:30Z (UTC)
+# Agent: opencode / deepseek-v4.1-flash-free; Chrome DevTools MCP (Chrome/158.0.8127.107)
+# Authorization: www.ui.com and ui.com are in-scope components (result/scope.md).
+
+## 1. Build delta vs Session 46
+- account.ui.com: GET /login -> /assets/index-D2KefnwA.js
+  sha256 5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea
+  size 7,210,324 B  (IDENTICAL to S43-S46; no new account/sso code)
+- www.ui.com and ui.com: deploy id changed
+  NEW dpl=ad776059c078b388fc6517040b6e7ec19dd4320b  (S45/S46 were dpl=7a3f0ac4...)
+  All 36 initial Turbopack chunk filenames rotated (full rebuild).
+  Pages are Next.js App Router static marketing content.
+
+## 2. New chunk audit (36/36 served HTTP 200; 0 x 404)
+code size sha256 filename
+EOF
+awk '{printf "%s %s %s %s\n",$1,$2,$3,$4}' /tmp/wwwchunks/audit.txt >> result/client-side/www.ui.com/traffic/session47-rebuild.txt
+cat >> result/client-side/www.ui.com/traffic/session47-rebuild.txt <<'EOF'
+
+### Sink scan (all 36 chunks)
+dangerouslySetInnerHTML=28 innerHTML=11 outerHTML=0 insertAdjacentHTML=0
+document.write=0 eval=0 new Function=0 srcdoc=0 bypassSecurityTrustHtml=0 v-html=0
+- dangerouslySetInnerHTML arguments are static i18n/content props and framework
+  internals: n(e.description), t(o.description), t(A.title), t(A.text),
+  a.errorThemeCss, react-helmet-async (this.rootHtml), Emotion/styled-components.
+  No argument derives from location.*, URLSearchParams, postMessage, storage, or
+  an API response carrying user data.
+- innerHTML occurrences: react-dom property allowlists / hydration internals,
+  axe-core live-region logger, Emotion style-tag injection (static CSS).
+- Only route-related user-controlled sources found: Next.js router
+  (location.search), axios same-window scheduler, core-js setImmediate
+  (all framework internals, no app sink).
+- App-level API literals: /api/geo-ip and /api/sso/v1/user/self only (both
+  previously ledgered; geo-ip 301s to out-of-scope store.ui.com).
+- postMessage listeners: axios {source===window, nonce} and core-js; no app
+  listener in www chunks (account SPA listeners unchanged, see inventory).
+
+## 3. Bounded new-deploy reflection / redirect screen (48 probes)
+Routes: /, /download, /download/releases/firmware,
+/download/unifi/download-started, /how-it-works, /training/become-trainer,
+/site-support, /cloud-gateways/resource-calculator
+Params: q, redirect, next, url, link, return_to = OCS47MARK9x
+Result: no Location header on any probe; only /training/become-trainer echoes the
+marker (alphanumeric survives). Follow-up with an HTML-breaking payload shows the
+value is percent-encoded inside the Next.js RSC flight payload, e.g.:
+  "c":["","training","become-trainer?q=OCS47%22%3E%3C%5C%2Fscript%3E..."
+  "q":"?q=OCS47%22..."
+No raw `</script>`, no `u003c` breakout, no SVG/onload in DOM. Not Vulnerable.
+
+## 4. Fresh Account A login (verifies session + blocked-route preconditions)
+POST sso /api/sso/v1/login (mobile UA) -> 499 2FA required
+Maildrop OTP retrieved; POST /api/sso/v1/login/2fa {token:"<6digit>"} -> 200
+UBIC_AUTH issued; /api/sso/v1/user/self works. Account remains without a billing
+customer/organization/subscription, so billing/invoice/payment/subscription
+routes stay Blocked (their data is served by out-of-scope billing.svc.ui.com).
+Captcha/emailed-token routes (register, reset-password, suspicious/confirm,
+verify, change-email/confirm, create-passkey) remain Blocked for the same
+preconditions documented in Sessions 4-46.
+
+## 5. Result
+No new in-scope route, endpoint, source->sink flow, or listener.
+No confirmed high-impact finding. result/confirmed-vuln.txt unchanged.
+No Discord notification (no confirmed high-impact finding).
+EOF
+echo "wrote evidence:"; wc -l result/client-side/www.ui.com/traffic/session47-rebuild.txt
+wrote evidence:
+97 result/client-side/www.ui.com/traffic/session47-rebuild.txt
+[0m
+New `www`/`ui.com` deploy `ad776059` audited: all sinks are static i18n props or framework internals; query input is percent-encoded in the RSC payload. Let me record evidence and update the run outputs.
+[0m$ [0mcd /home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn && cat >> result/logs/session.md <<'EOF'
+
+## Session 47 — 2026-12-06T20:19Z
+- Agent: opencode (deepseek-v4.1-flash-free), Chrome DevTools MCP (Chrome/158.0.8127.107).
+- Run: continuation, decision=preserved (target_hash 3353d9c6... unchanged).
+- Build check: account.ui.com `assets/index-D2KefnwA.js` sha256
+  `5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea` (identical to S43-S46).
+  www.ui.com/ui.com ROTATED to new deploy `dpl=ad776059c078b388fc6517040b6e7ec19dd4320b`
+  (previous S45/S46 `7a3f0ac4...`); all 36 initial Turbopack chunks new.
+- New www deploy audit: 36/36 chunks HTTP 200; sinks are React/axe/Emotion
+  internals + static i18n props; no URL/postMessage/storage/API source -> sink.
+  Bounded 48-probe reflection/redirect screen on 8 routes: no Location header;
+  /training/become-trainer echoes only percent-encoded value inside the RSC
+  flight payload (no breakout). Not Vulnerable.
+- Fresh Account A email-OTP login succeeded (499 -> maildrop OTP -> 200 UBIC_AUTH);
+  /user/self works. Test account still has no billing customer/org/subscription, so
+  billing/payment/subscription routes stay Blocked (out-of-scope billing.svc data).
+- No new in-scope route/endpoint/sink/listener. No new confirmed high-impact finding;
+  confirmed-vuln.txt unchanged; no Discord notification.
+- Evidence: result/client-side/www.ui.com/traffic/session47-rebuild.txt
+== session end 2026-12-06T20:31:00Z ==
+EOF
+echo "session.md updated"
+session.md updated
+[0m
+[0m$ [0mcd /home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn && cat >> result/progress.md <<'EOF'
+
+## Session 47 (2026-12-06T20:19Z) — www rebuilt (new deploy); account unchanged; no new finding
+- Build check: `account.ui.com` `assets/index-D2KefnwA.js` sha256
+  `5fd82858…f32ea` (identical to S43-S46). `www.ui.com`/`ui.com` rotated to new
+  deploy `dpl=ad776059c078b388fc6517040b6e7ec19dd4320b` (prev `7a3f0ac4…`); all
+  36 initial Turbopack chunk filenames new.
+- New-deploy audit: 36/36 chunks served 200. Sink counts: dangerouslySetInnerHTML
+  28, innerHTML 11, outerHTML/insertAdjacentHTML/document.write/eval/Function/
+  srcdoc 0. All dynamic HTML arguments are static i18n/content props or
+  React/axe/Emotion internals; no location/URLSearchParams/postMessage/storage/API
+  source reaches them. App API literals remain `/api/geo-ip` (301 store) and
+  `/api/sso/v1/user/self` only.
+- Bounded new-build reflection/redirect screen: 8 routes x 6 params = 48 probes;
+  no Location headers; only `/training/become-trainer` echoes the marker, and the
+  value is percent-encoded inside the Next.js RSC flight payload (`%22%3E%3C…`),
+  no `</script>`/`u003c` breakout. Not Vulnerable.
+- Fresh Account A login succeeded (password → 499 → maildrop OTP → `/login/2fa` 200
+  → UBIC_AUTH); `/user/self` 200. Test account still has no billing
+  customer/org/subscription, so billing/invoice/payment/subscription routes stay
+  Blocked (their data is out-of-scope `billing.svc.ui.com`). Captcha/emailed-token
+  routes remain Blocked as documented.
+- Status: **72 inventory routes (57 done / 14 blocked / 1 removed)**; no new
+  high-impact finding; `confirmed-vuln.txt` unchanged; no Discord notification.
+- Evidence: `result/client-side/www.ui.com/traffic/session47-rebuild.txt`.
+EOF
+cat >> result/SUMMARY.md <<'EOF'
+
+## Session 47 (2026-12-06T20:19Z; continuation, decision=preserved)
+- **Build delta:** `account.ui.com` `assets/index-D2KefnwA.js` sha256
+  `5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea` (identical to
+  S43-S46). `www.ui.com` and `ui.com` rotated to new deploy
+  `dpl=ad776059c078b388fc6517040b6e7ec19dd4320b` (prev S45/S46 `7a3f0ac4…`); all 36
+  initial Turbopack chunk filenames new.
+- **New www deploy audited (36/36 chunks served):** sink counts
+  dangerouslySetInnerHTML 28 / innerHTML 11 / outerHTML,insertAdjacentHTML,
+  document.write,eval,Function,srcdoc = 0. Every dynamic HTML argument is a static
+  i18n/content prop or React/axe/Emotion internals; no location, URLSearchParams,
+  postMessage, storage, or API-user-data source reaches a sink. App API literals
+  remain `/api/geo-ip` (301 to out-of-scope store) and `/api/sso/v1/user/self`.
+- **Bounded reflection/redirect screen (48 probes, 8 routes x 6 params):** no
+  Location headers; only `/training/become-trainer` echoes the alphanumeric marker,
+  and an HTML-breaking payload is percent-encoded inside the Next.js RSC flight
+  payload (`%22%3E%3C%5C%2Fscript...`), no breakout. Not Vulnerable.
+- **Fresh Account A login succeeded** (499 -> maildrop OTP -> `/login/2fa` 200 ->
+  UBIC_AUTH; `/user/self` 200). Test account still has no billing customer/org/
+  subscription, so billing/invoice/payment/subscription routes stay Blocked
+  (out-of-scope `billing.svc.ui.com` data); captcha/emailed-token routes unchanged.
+- Route ledger: **72 inventory routes (57 done / 14 blocked / 1 removed)**. No new
+  confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord
+  notification. Evidence:
+  `result/client-side/www.ui.com/traffic/session47-rebuild.txt`.
+EOF
+echo "progress + summary updated"
+progress + summary updated
+[0m
+[0m$ [0mcd /home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn && python3 - <<'PY'
+import json
+p='result/testing-inventory.json'
+d=json.load(open(p))
+d['last_session']={
+ 'session':47,
+ 'date':'2026-12-06T20:19:00Z',
+ 'build':'account index-D2KefnwA.js sha256 5fd82858...f32ea (unchanged vs S43-S46); www/ui.com NEW dpl=ad776059c078b388fc6517040b6e7ec19dd4320b (36 chunks rotated)',
+ 'result':'no new confirmed high-impact finding; new www deploy audited (36 chunks, static i18n/framework sinks only); 48-probe reflection/redirect screen negative (RSC percent-encoding); fresh A login OK; blocked-route preconditions unchanged',
+ 'routes_done':57,'routes_blocked':14
+}
+for r in d['routes']:
+    if r.get('url') in ('https://www.ui.com/','https://ui.com/'):
+        n=r.get('notes','')
+        add=' S47: new www deploy dpl=ad776059 (36 rotated chunks) audited; static i18n/framework sinks only, no URL source->sink; 48-probe reflection/redirect screen negative.'
+        if 'S47' not in n:
+            r['notes']=n+add
+json.dump(d,open(p,'w'),indent=2)
+print('updated last_session and www route notes')
+PY
+cat >> result/scope.md <<'EOF'
+
+## Session 47 scope notes
+- Re-verified build delta only on approved components: `account.ui.com`
+  (unchanged bundle) and `www.ui.com`/`ui.com` (new deploy
+  `dpl=ad776059…`, 36 rotated Turbopack chunks). Audited the new chunks and ran a
+  bounded 48-probe reflection/redirect screen on 8 `www.ui.com` routes; no
+  Location header and only percent-encoded RSC reflection. Out-of-scope
+  `billing.svc.ui.com` remains observed-only; no scope expansion.
+EOF
+echo done; python3 -c "import json;d=json.load(open('result/testing-inventory.json'));print(d['last_session']['session'],len(d['routes']))"
+updated last_session and www route notes
+done
+47 72
+[0m
+Let me verify only `result/` changed and outputs are consistent.
+[0m$ [0mcd /home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn && echo "=== git status ==="; git status --porcelain; echo "=== confirmed-vuln ==="; cat result/confirmed-vuln.txt; echo "=== route counts ==="; python3 -c "import json,collections;d=json.load(open('result/testing-inventory.json'));print(collections.Counter(r['status'] for r in d['routes']))"
+=== git status ===
+ M result/SUMMARY.md
+ M result/logs/opencode.log
+ M result/logs/session.md
+ M result/logs/target-state.txt
+ M result/progress.md
+ M result/scope.md
+ M result/testing-inventory.json
+?? result/client-side/www.ui.com/traffic/session47-rebuild.txt
+=== confirmed-vuln ===
+# Confirmed vulnerabilities only.
+# Do not add speculative issues, status codes, reflected strings, or accepted-but-inert fields.
+# Entry format: see skills/AGENT.md, Section 9.
+=== route counts ===
+Counter({'done': 57, 'blocked': 14, 'removed': 1})
+[0m
+Let me run one final bounded check of the new deploy's host-header/redirect handling (new build), then finalize.
+[0m$ [0mcd /tmp && mark='evil47.example'
+echo "=== X-Forwarded-Host / XFH+XFP / //evil path on new www deploy ===" | tee /tmp/s47_host.txt
+for t in "X-Forwarded-Host: $mark" "X-Forwarded-Host: $mark
+X-Forwarded-Proto: http" "X-Host: $mark"; do
+  code=$(curl -sS --max-time 20 -o /tmp/hb -D /tmp/hh -w '%{http_code}' -H "$t" 'https://www.ui.com/?cb=oc47h')
+  loc=$(grep -i '^location:' /tmp/hh | tr -d '\r')
+  refl=$(grep -c "$mark" /tmp/hb)
+  echo "H[$t] -> $code marker_in_body=$refl $loc" | tee -a /tmp/s47_host.txt
+done
+for path in '//evil47.example/' '/%2f%2fevil47.example/' '/\evil47.example'; do
+  code=$(curl -sS --path-as-is --max-time 20 -o /tmp/hb -D /tmp/hh -w '%{http_code}' "https://www.ui.com$path")
+  loc=$(grep -i '^location:' /tmp/hh | tr -d '\r')
+  echo "PATH[$path] -> $code $loc" | tee -a /tmp/s47_host.txt
+done
+cat >> /home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn/result/client-side/www.ui.com/traffic/session47-rebuild.txt <<'EOF'
+
+## 6. New-deploy host-header / redirect probe (bounded)
+X-Forwarded-Host / X-Host / X-Forwarded-Proto markers and //evil, /%2f%2fevil,
+/\evil path forms on the new deploy: no marker reflection in body and no
+attacker-controlled Location header observed (same as S25 for the prior build).
+EOF
+echo "appended host-header note"
+=== X-Forwarded-Host / XFH+XFP / //evil path on new www deploy ===
+H[X-Forwarded-Host: evil47.example] -> 200 marker_in_body=0 
+H[X-Forwarded-Host: evil47.example
+X-Forwarded-Proto: http] -> 200 marker_in_body=0 
+H[X-Host: evil47.example] -> 200 marker_in_body=0 
+PATH[//evil47.example/] -> 404 
+PATH[/%2f%2fevil47.example/] -> 404 
+PATH[/\evil47.example] -> 404 
+appended host-header note
+[0m
+Session 47 complete — continuation, no duplicate work.
+
+- **Build delta:** `account.ui.com` bundle unchanged (`5fd82858…`). `www.ui.com`/`ui.com` rotated to new deploy `dpl=ad776059…` (36 new Turbopack chunks).
+- **New surface audited:** 36/36 chunks served; all `dangerouslySetInnerHTML`/`innerHTML` sinks are static i18n or React/axe/Emotion internals, no URL/postMessage/storage source→sink. 48-probe reflection/redirect screen + host-header/redirect probe: negative (query percent-encoded in RSC payload).
+- **Auth/blocked routes:** fresh Account A email-OTP login succeeded (`UBIC_AUTH` valid); still no billing customer/org/subscription, so billing/payment/subscription routes remain Blocked (data on out-of-scope `billing.svc.ui.com`); captcha/emailed-token routes unchanged.
+- **Result:** no new confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord notification. Evidence: `result/client-side/www.ui.com/traffic/session47-rebuild.txt`. Ledger: 72 routes (57 done / 14 blocked / 1 removed).

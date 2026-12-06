@@ -1058,3 +1058,23 @@ target: ui.com; model: deepseek-v4.1-flash-free; cwd: /home/runner/work/aaii-aau
 - No new confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord
   notification. Evidence: `result/server-side/account.ui.com/traffic/session46-recon-probe.txt`.
 == session end 2026-12-06T07:20:00Z ==
+
+## Session 47 — 2026-12-06T20:19Z
+- Agent: opencode (deepseek-v4.1-flash-free), Chrome DevTools MCP (Chrome/158.0.8127.107).
+- Run: continuation, decision=preserved (target_hash 3353d9c6... unchanged).
+- Build check: account.ui.com `assets/index-D2KefnwA.js` sha256
+  `5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea` (identical to S43-S46).
+  www.ui.com/ui.com ROTATED to new deploy `dpl=ad776059c078b388fc6517040b6e7ec19dd4320b`
+  (previous S45/S46 `7a3f0ac4...`); all 36 initial Turbopack chunks new.
+- New www deploy audit: 36/36 chunks HTTP 200; sinks are React/axe/Emotion
+  internals + static i18n props; no URL/postMessage/storage/API source -> sink.
+  Bounded 48-probe reflection/redirect screen on 8 routes: no Location header;
+  /training/become-trainer echoes only percent-encoded value inside the RSC
+  flight payload (no breakout). Not Vulnerable.
+- Fresh Account A email-OTP login succeeded (499 -> maildrop OTP -> 200 UBIC_AUTH);
+  /user/self works. Test account still has no billing customer/org/subscription, so
+  billing/payment/subscription routes stay Blocked (out-of-scope billing.svc data).
+- No new in-scope route/endpoint/sink/listener. No new confirmed high-impact finding;
+  confirmed-vuln.txt unchanged; no Discord notification.
+- Evidence: result/client-side/www.ui.com/traffic/session47-rebuild.txt
+== session end 2026-12-06T20:31:00Z ==

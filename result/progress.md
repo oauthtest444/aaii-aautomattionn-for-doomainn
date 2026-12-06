@@ -1208,3 +1208,27 @@ No new confirmed high-impact vulnerability. `confirmed-vuln.txt` unchanged.
 - Status: **72 inventory routes (57 done / 14 blocked / 1 removed)**; no new
   high-impact finding; `confirmed-vuln.txt` unchanged; no Discord notification.
 - Evidence: `result/server-side/account.ui.com/traffic/session46-recon-probe.txt`.
+
+## Session 47 (2026-12-06T20:19Z) — www rebuilt (new deploy); account unchanged; no new finding
+- Build check: `account.ui.com` `assets/index-D2KefnwA.js` sha256
+  `5fd82858…f32ea` (identical to S43-S46). `www.ui.com`/`ui.com` rotated to new
+  deploy `dpl=ad776059c078b388fc6517040b6e7ec19dd4320b` (prev `7a3f0ac4…`); all
+  36 initial Turbopack chunk filenames new.
+- New-deploy audit: 36/36 chunks served 200. Sink counts: dangerouslySetInnerHTML
+  28, innerHTML 11, outerHTML/insertAdjacentHTML/document.write/eval/Function/
+  srcdoc 0. All dynamic HTML arguments are static i18n/content props or
+  React/axe/Emotion internals; no location/URLSearchParams/postMessage/storage/API
+  source reaches them. App API literals remain `/api/geo-ip` (301 store) and
+  `/api/sso/v1/user/self` only.
+- Bounded new-build reflection/redirect screen: 8 routes x 6 params = 48 probes;
+  no Location headers; only `/training/become-trainer` echoes the marker, and the
+  value is percent-encoded inside the Next.js RSC flight payload (`%22%3E%3C…`),
+  no `</script>`/`u003c` breakout. Not Vulnerable.
+- Fresh Account A login succeeded (password → 499 → maildrop OTP → `/login/2fa` 200
+  → UBIC_AUTH); `/user/self` 200. Test account still has no billing
+  customer/org/subscription, so billing/invoice/payment/subscription routes stay
+  Blocked (their data is out-of-scope `billing.svc.ui.com`). Captcha/emailed-token
+  routes remain Blocked as documented.
+- Status: **72 inventory routes (57 done / 14 blocked / 1 removed)**; no new
+  high-impact finding; `confirmed-vuln.txt` unchanged; no Discord notification.
+- Evidence: `result/client-side/www.ui.com/traffic/session47-rebuild.txt`.
