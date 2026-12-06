@@ -1586,11 +1586,11 @@
     }
   ],
   "last_session": {
-    "session": 44,
-    "date": "2026-12-04T20:55:00Z",
-    "build": "account index-D2KefnwA.js sha256 5fd82858...f32ea (unchanged vs S43); www.ui.com dpl=1307abe3 unchanged (36/36 chunk names identical to S42)",
-    "result": "no new confirmed high-impact finding; tested last untested sso paths (suspicious/confirm, legacy email verify) -> Not Vulnerable",
-    "routes_done": 49,
+    "session": 46,
+    "date": "2026-12-06T07:07:00Z",
+    "build": "account index-D2KefnwA.js sha256 5fd82858...f32ea (unchanged vs S43-S45); www/ui.com dpl=7a3f0ac4 unchanged vs S45",
+    "result": "no new confirmed high-impact finding; surface re-diff (119 API / 39 route literals) all ledgered; registration captcha enforced (403 invalid captcha) -> Not Vulnerable",
+    "routes_done": 57,
     "routes_blocked": 14
   }
 }

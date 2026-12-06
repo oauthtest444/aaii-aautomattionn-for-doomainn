@@ -939,3 +939,21 @@
   `result/server-side/account.ui.com/traffic/session45-checks.txt`,
   `result/server-side/account.ui.com/session45-ledger.md`,
   `result/client-side/www.ui.com/traffic/session45-rebuild.txt`.
+
+## Session 46 (2026-12-06T07:07Z; continuation, decision=preserved)
+- **Build delta: none vs S45.** `account.ui.com` `assets/index-D2KefnwA.js` sha256
+  `5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea`; `www.ui.com`
+  and `ui.com` serve `dpl=7a3f0ac4aff10d9b7ae2fc06643f767b59fdb18c`. No new code.
+- **Surface re-diff:** 119 API literals and 39 `path:` route literals from the
+  current bundle all resolve to existing ledger entries. Only unmapped path
+  `/api/sso/v1/verify/verification-code` is served by out-of-scope `sso.ubnt.com`
+  (404 on sso.ui.com). No new in-scope route/endpoint/sink/listener.
+- **Registration captcha probe:** `POST https://sso.ui.com/api/sso/v2/users` with
+  the current body shape (`captcha`,`site_key`,`email`,`username`,`password`,
+  `curr_*_rev`,`newsletter`) and empty captcha -> `403 {"detail":"invalid captcha",
+  "error":"PERMISSION_DENIED"}`. reCAPTCHA is enforced before account creation; no
+  bypass, no account created. Not Vulnerable (captcha holds, no brute force).
+- Route ledger: **72 inventory routes (57 done / 14 blocked / 1 removed)**. No new
+  confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord
+  notification. Evidence:
+  `result/server-side/account.ui.com/traffic/session46-recon-probe.txt`.

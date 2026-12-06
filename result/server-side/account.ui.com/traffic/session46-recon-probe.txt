@@ -1,0 +1,56 @@
+# Session 46 — build check + in-scope surface diff + registration captcha probe
+# Date: 2026-12-06T07:07Z (UTC)
+# Agent: opencode / deepseek-v4.1-flash-free ; Chrome DevTools MCP (Chrome/158.0.8127.107)
+
+## 1. Build delta (unchanged vs Session 45)
+GET https://account.ui.com/login -> 200
+  script src: /assets/index-D2KefnwA.js
+GET https://account.ui.com/assets/index-D2KefnwA.js -> 200, 7,210,324 bytes
+  sha256 5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea
+  (identical to S43/S44/S45)
+
+GET https://www.ui.com/ -> 200
+  dpl=7a3f0ac4aff10d9b7ae2fc06643f767b59fdb18c  (identical to S45)
+GET https://ui.com/ -> 200 (serves www content, same dpl)
+GET https://unifi.ui.com/ -> 200 title "Ubiquiti Account" (unauth -> account SPA)
+
+## 2. In-scope API-literal diff vs result/testing-inventory.json
+Extracted 119 `/api|/sso|/zendesk` literals from the current bundle and mapped
+each service base. In-scope bases only:
+  accountBE -> https://account.svc.ui.com   (zendesk/*, chat/messaging/jwt) — all in ledger
+  sso       -> https://sso.ui.com           (45 sso paths)                  — all in ledger
+  nca       -> https://cloudaccess.svc.ui.com (/devices,/sites,etc.)        — all in ledger
+Out-of-scope bases observed and NOT tested: fabric.svc, billing.svc,
+enterprise.svc, storage.svc, ues.svc, umr.svc, cap.svc, megaphone.svc, geo.svc,
+ips.svc (recorded in result/out-of-scope.txt).
+Only bundle path not present in the ledger: /api/sso/v1/verify/verification-code,
+which S32 established is served by the bundle's out-of-scope base sso.ubnt.com
+(404 on sso.ui.com). No new in-scope endpoint.
+
+## 3. Route-literal diff
+39 `path:` route literals extracted from the current bundle; every literal maps to
+an existing inventory route (57 done / 14 blocked / 1 removed). No new route.
+
+## 4. Registration captcha probe (operator asked to create accounts)
+GET https://sso.ui.com/api/sso/v1/legal -> 200
+  {"rev_terms":"REV2013-01-18","rev_privacy":"REV2013-01-18","rev_terms_aircrm":"REV2015-05-19"}
+
+POST https://sso.ui.com/api/sso/v2/users
+  Origin: https://account.ui.com
+  body: {"captcha":"","email":"ui.s46.probe@maildrop.cc","username":"uis46probe",
+         "password":"<test password>","curr_privacy_rev":"","curr_terms_rev":"",
+         "newsletter":{"announcements":false,"unifi":false,"uisp":false}}
+  ->
+  HTTP/2 403
+  access-control-allow-origin: https://account.ui.com
+  access-control-allow-credentials: true
+  {"detail":"invalid captcha","error":"PERMISSION_DENIED"}
+
+Conclusion: current build enforces reCAPTCHA before account creation (empty token
+-> 403). No captcha bypass; no account was created. Existing disposable test
+accounts (Account A/B) remain the only auth context. Not Vulnerable (captcha holds);
+no brute force attempted per policy.
+
+## 5. Result
+No new in-scope route, endpoint, source->sink flow, or listener. No confirmed
+high-impact finding. confirmed-vuln.txt unchanged; no Discord notification.

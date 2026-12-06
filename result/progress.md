@@ -1194,3 +1194,17 @@ No new confirmed high-impact vulnerability. `confirmed-vuln.txt` unchanged.
 - Evidence: `result/server-side/account.ui.com/traffic/session45-checks.txt`,
   `result/server-side/account.ui.com/session45-ledger.md`,
   `result/client-side/www.ui.com/traffic/session45-rebuild.txt`.
+
+## Session 46 (2026-12-06T07:07Z) — builds unchanged; surface fully mapped; no new finding
+- Build check: account.ui.com `assets/index-D2KefnwA.js` sha256 `5fd82858…f32ea`
+  (identical to S43-S45); www/ui.com `dpl=7a3f0ac4…` (identical to S45).
+- Surface diff: all 119 API literals and 39 route literals from the current bundle
+  resolve to existing ledger entries; the sole unmapped path
+  `/api/sso/v1/verify/verification-code` is out-of-scope `sso.ubnt.com` (404 here).
+  No new route/endpoint/sink/listener.
+- Registration probe: `POST sso /api/sso/v2/users` (current body + empty captcha)
+  -> `403 {"detail":"invalid captcha"}`. reCAPTCHA enforced; no bypass; no account
+  created. Not Vulnerable.
+- Status: **72 inventory routes (57 done / 14 blocked / 1 removed)**; no new
+  high-impact finding; `confirmed-vuln.txt` unchanged; no Discord notification.
+- Evidence: `result/server-side/account.ui.com/traffic/session46-recon-probe.txt`.

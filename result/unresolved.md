@@ -156,6 +156,14 @@
   Unresolved (captcha-gated, no caller).
 - Registration bot score still blocks `POST /api/sso/v2/users` with the valid
   `score` site key (`CHALLENGE_RECAPTCHA_TOKEN_REQUIRED`); no new account minted.
+- **Session 46 re-probe:** current build's registration body is
+  `{captcha, site_key, email, username, password, curr_privacy_rev,
+  curr_terms_rev, newsletter{...}}` (`GET /api/sso/v1/legal` ->
+  `rev_terms`/`rev_privacy` = `REV2013-01-18`). Posting this shape with an empty
+  captcha returns `403 {"detail":"invalid captcha","error":"PERMISSION_DENIED"}`,
+  so reCAPTCHA is enforced before account creation; no bypass, no account created.
+  Unresolved-by-design (captcha) rather than a bypass. Evidence:
+  `result/server-side/account.ui.com/traffic/session46-recon-probe.txt`.
 
 ## 13. Unauthenticated avatar lookup by UUID (Session 24, excluded)
 - `GET https://sso.ui.com/api/sso/v1/user/{uuid}/picture` is reachable **without

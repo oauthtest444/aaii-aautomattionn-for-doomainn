@@ -1040,3 +1040,21 @@ target: ui.com; model: deepseek-v4.1-flash-free; cwd: /home/runner/work/aaii-aau
 - Build check: account.ui.com bundle `assets/index-D2KefnwA.js` sha256
   `5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea` (identical to S43/S44).
   www.ui.com deploy rotated to `dpl=7a3f0ac4aff10d9b7ae2fc06643f767b59fdb18c`.
+
+## Session 46 — 2026-12-06T07:07Z
+- Agent: opencode (deepseek-v4.1-flash-free), Chrome DevTools MCP (Chrome/158.0.8127.107).
+- Run: continuation, decision=preserved (target_hash 3353d9c6... unchanged).
+- Build check: **unchanged vs S45**. account.ui.com `assets/index-D2KefnwA.js`
+  sha256 `5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea`;
+  www.ui.com/ui.com deploy `dpl=7a3f0ac4aff10d9b7ae2fc06643f767b59fdb18c`.
+- In-scope surface diff: 119 API literals and 39 route literals from the current
+  bundle all map to existing ledger entries. Only uncovered path is
+  `/api/sso/v1/verify/verification-code`, served (per S32) by out-of-scope
+  `sso.ubnt.com`; 404 on sso.ui.com. No new route/endpoint.
+- Registration probe (operator account-creation request): `POST /api/sso/v2/users`
+  with the current body shape and empty captcha -> `403 {"detail":"invalid captcha"}`
+  (`/api/sso/v1/legal` revs fetched). reCAPTCHA is enforced before account creation;
+  no bypass, no account created. Not Vulnerable (captcha holds).
+- No new confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord
+  notification. Evidence: `result/server-side/account.ui.com/traffic/session46-recon-probe.txt`.
+== session end 2026-12-06T07:20:00Z ==
