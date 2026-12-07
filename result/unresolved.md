@@ -367,3 +367,18 @@
 - This is an operational delivery blocker only. It does not change any prior finding,
   and no authenticated write/IDOR test was performed this session.
 - Detail/evidence: `result/server-side/account.ui.com/traffic/session43-build-runtime.txt`.
+
+## 25. Session 48 — item 21 RESOLVED (Zendesk create/update mass assignment negative)
+- Retested `POST account.svc /zendesk/ticket` with the **correct** body shape and the
+  S34 sensitive fields (`status:"solved"`, `priority:"urgent"`, `assignee_id:1`,
+  `organization_id:1`, `group_id:1`, `requester_id:A`). Response `201` ticket `6209724`,
+  but persisted `status:"new"`, `priority:"low"`, `organization_id:null`,
+  `assignee_id:null`, `requester_id:A` — all sensitive fields filtered; only
+  subject/comment/tags applied. **Not Vulnerable.**
+- New: generic `PUT account.svc /zendesk/ticket/{ticketId}` exists (SPA never calls it).
+  On A's own ticket, `status`, `priority`, `assignee_id`, `organization_id`, `group_id`,
+  and `requester_id` are ignored; only `subject` persists. `PATCH`/`POST` are `404`.
+- Cross-account `PUT /zendesk/ticket/{id}` and `GET /zendesk/ticket|comments/{id}` for
+  B's test tickets -> `403`/`404`. Ownership enforced.
+- Created ticket `6209724` closed (200); no cross-account state altered. Evidence:
+  `result/server-side/account.ui.com/traffic/session48-zendesk-massassign.txt`.

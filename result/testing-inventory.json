@@ -1541,6 +1541,29 @@
       "url": "https://sso.ui.com/captcha.js",
       "auth": false,
       "observations": "S44: static 302 to https://www.google.com/recaptcha/api.js; no user input. Not Vulnerable"
+    },
+    {
+      "method": "PUT",
+      "path": "https://account.svc.ui.com/zendesk/ticket/{ticketId}",
+      "auth": "A",
+      "variants": [
+        "status=open",
+        "requester_id=B",
+        "assignee_id/organization_id/group_id/priority",
+        "subject control"
+      ],
+      "status": "not-vulnerable",
+      "notes": "Session 48: generic update route exists (SPA unused). Only subject honored; status/priority/assignee/organization/group/requester_id ignored and non-persistent. Cross-account PUT -> 403. No mass assignment/IDOR."
+    },
+    {
+      "method": "POST",
+      "path": "https://account.svc.ui.com/zendesk/ticket",
+      "auth": "A",
+      "variants": [
+        "correct shape + status/priority/assignee_id/organization_id/group_id/requester_id"
+      ],
+      "status": "not-vulnerable",
+      "notes": "Session 48: 201 ticket 6209724 but persisted status=new, priority=low, organization_id=null, assignee_id=null, requester_id=A. Sensitive fields filtered; only subject/comment/tags honored. Resolves S34 read-limited gap."
     }
   ],
   "listeners": [
@@ -1586,10 +1609,10 @@
     }
   ],
   "last_session": {
-    "session": 47,
-    "date": "2026-12-06T20:19:00Z",
-    "build": "account index-D2KefnwA.js sha256 5fd82858...f32ea (unchanged vs S43-S46); www/ui.com NEW dpl=ad776059c078b388fc6517040b6e7ec19dd4320b (36 chunks rotated)",
-    "result": "no new confirmed high-impact finding; new www deploy audited (36 chunks, static i18n/framework sinks only); 48-probe reflection/redirect screen negative (RSC percent-encoding); fresh A login OK; blocked-route preconditions unchanged",
+    "session": 48,
+    "date": "2026-12-07T07:50:00Z",
+    "build": "account index-D2KefnwA.js sha256 5fd82858...f32ea (unchanged S43-S48); www/ui.com reverted to previously-audited dpl=7a3f0ac4...",
+    "result": "Zendesk create/update mass-assignment gap CLOSED (negative): create filters status/priority/assignee/org/requester; PUT update only honors subject; cross-account PUT 403. No new build/surface. No confirmed high-impact finding.",
     "routes_done": 57,
     "routes_blocked": 14
   }

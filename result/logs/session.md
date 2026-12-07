@@ -1078,3 +1078,15 @@ target: ui.com; model: deepseek-v4.1-flash-free; cwd: /home/runner/work/aaii-aau
   confirmed-vuln.txt unchanged; no Discord notification.
 - Evidence: result/client-side/www.ui.com/traffic/session47-rebuild.txt
 == session end 2026-12-06T20:31:00Z ==
+
+## Session 48 — 2026-12-07T07:44Z (run 47774058471, continuation decision=preserved)
+- Agent/model: opencode / deepseek-v4.1-flash-free. Chrome 158 headless MCP @127.0.0.1:9222.
+- Target: ui.com (approved: www.ui.com, account.ui.com, sso.ui.com, account.svc.ui.com, cloudaccess.svc.ui.com).
+- Preflight: tools present (opencode, curl, git, node, npx, python3, chrome). MCP list_pages OK.
+- Build delta: account.ui.com assets/index-D2KefnwA.js sha256 5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea (identical S43-S47); www.ui.com/ui.com reverted to dpl=7a3f0ac4aff10d9b7ae2fc06643f767b59fdb18c (previously audited S45/S46). No new build/code.
+- Focus: close documented Zendesk create/update mass-assignment gap (S34 rate-limited before correct body shape). Fresh A session; test-owned tickets only.
+- Result: No new confirmed high-impact finding. Closed S34 Zendesk create/update
+  mass-assignment gap as Not Vulnerable (create filters status/priority/assignee/
+  organization/requester; PUT update only honors subject; cross-account PUT 403).
+  Test ticket 6209724 created as A and closed. confirmed-vuln.txt unchanged.
+== Session 48 end 2026-12-07T07:52:00Z ==

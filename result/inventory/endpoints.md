@@ -260,3 +260,11 @@ All requests used test accounts A/B. Cookies: `UBIC_AUTH` (HttpOnly, `.ui.com`, 
 | GET | /captcha.js | sso.ui.com | none | 302 | Static redirect to `https://www.google.com/recaptcha/api.js`; no user input. Not Vulnerable |
 | GET | /robots.txt | sso.ui.com | none | 200 | `User-agent: * Disallow: /`. |
 | GET | /sitemap.xml, /.well-known/security.txt | sso.ui.com | none | 404 | Not found. |
+
+## Session 48 additions (builds unchanged; Zendesk create/update mass-assignment gap CLOSED)
+| Method | Path | Host | Auth | Status | Result / notes |
+|--------|------|------|------|--------|----------------|
+| PUT | /zendesk/ticket/{ticketId} | account.svc | A | 200 | Generic update route exists (not called by SPA). `{status:"open"}` -> 200 but status stayed `Closed`; `{requester_id:B}` -> 200 but `requester_id` stayed A; combined `{subject,status,priority,assignee_id,organization_id,group_id,requester_id,tags}` -> subject changed (control) but status/assignee/org/requester unchanged. **Not Vulnerable.** |
+| PATCH/POST | /zendesk/ticket/{ticketId} | account.svc | A | 404 | Only PUT is routed; PATCH/POST 404. |
+| POST | /zendesk/ticket | account.svc | A | 201 | Correct body shape + `status:"solved"`,`priority:"urgent"`,`assignee_id:1`,`organization_id:1`,`group_id:1`,`requester_id:A` -> 201 ticket `6209724`, but persisted `status:"new"`, `priority:"low"`, `organization_id:null`, `assignee_id:null`, `requester_id:A`. Sensitive fields ignored (only subject/comment/tags honored). **Resolves S34 Unresolved; Not Vulnerable.** |
+| GET/PUT | /zendesk/ticket/{B-ticket}, /zendesk/comments/{B-ticket} | account.svc | A | 404/403 | Cross-account read 404, update 403 (`6186823`, `6133375`), comments 403. Ownership enforced. **Not Vulnerable.** |

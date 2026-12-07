@@ -1232,3 +1232,32 @@ No new confirmed high-impact vulnerability. `confirmed-vuln.txt` unchanged.
 - Status: **72 inventory routes (57 done / 14 blocked / 1 removed)**; no new
   high-impact finding; `confirmed-vuln.txt` unchanged; no Discord notification.
 - Evidence: `result/client-side/www.ui.com/traffic/session47-rebuild.txt`.
+
+## Session 48 (2026-12-07T07:49Z) — builds unchanged; Zendesk create/update mass-assignment gap CLOSED (negative)
+- Build check: account.ui.com `assets/index-D2KefnwA.js` sha256
+  `5fd82858…f32ea` (identical S43-S47). `www.ui.com`/`ui.com` reverted to
+  `dpl=7a3f0ac4aff10d9b7ae2fc06643f767b59fdb18c` (previously audited S45/S46).
+  Re-derived current bundle: 104 `/api/...` literals + 42 `path:` literals (incl.
+  template `/${n}${r}${i}` and `path__fOkMkdes`), all mapping to existing ledger
+  entries / out-of-scope `*.svc` hosts. No new in-scope route/endpoint/sink.
+- Fresh Account A email-OTP login (password -> 499 -> maildrop OTP `315630` ->
+  `/login/2fa` 200 -> `UBIC_AUTH`); `/user/self` 200.
+- **Zendesk create mass-assignment (resolves S34 Unresolved):** `POST account.svc
+  /zendesk/ticket` with correct body shape + `status:"solved"`, `priority:"urgent"`,
+  `assignee_id:1`, `organization_id:1`, `group_id:1`, `requester_id:A` -> `201`
+  ticket `6209724`, but persisted `status:"new"`, `priority:"low"`,
+  `organization_id:null`, `assignee_id:null`, `requester_id:A`. Only subject/comment/
+  tags applied. **Not Vulnerable.**
+- **Zendesk update endpoint (new):** `PUT account.svc /zendesk/ticket/{id}` exists
+  (SPA unused). On A's own ticket, `{status:"open"}` / `{requester_id:B}` /
+  `{priority,assignee_id,organization_id,group_id}` are ignored; only `subject`
+  persists (control). `PATCH`/`POST` -> `404`. Cross-account `PUT` on B's tickets
+  (`6186823`,`6133375`) -> `403`; `GET` -> `404`; `GET comments` -> `403`.
+  **Not Vulnerable** (no mass assignment / IDOR).
+- Cleanup: created ticket `6209724` closed (`PUT .../close` 200); requester A,
+  assignee `null`. No cross-account state altered.
+- Route ledger unchanged: **72 inventory routes (57 done / 14 blocked / 1 removed)**.
+  No new confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord
+  notification. Evidence:
+  `result/server-side/account.ui.com/traffic/session48-zendesk-massassign.txt`,
+  `result/server-side/account.ui.com/session48-ledger.md`.

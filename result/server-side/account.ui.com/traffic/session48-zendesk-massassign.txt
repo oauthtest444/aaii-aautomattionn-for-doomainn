@@ -1,0 +1,198 @@
+# Session 48 — Zendesk create/update mass-assignment retest (fresh Account A)
+# 2026-12-07T07:49Z; A uuid d8946fad-2b8e-4cf0-82c5-5d955b57b829; Zendesk requester_id 44644434942359
+
+## A. PUT /zendesk/ticket/6136591 {status:open} -> 200 but status stayed Closed (normal update route exists)
+### PUT update status=open (own ticket 6136591)
+HTTP/2 200 
+date: Mon, 07 Dec 2026 07:49:52 GMT
+content-type: application/json; charset=utf-8
+content-length: 1018
+content-security-policy: default-src 'none';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'unsafe-inline' 'self' blob:;script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+origin-agent-cluster: ?1
+referrer-policy: no-referrer
+strict-transport-security: max-age=31536000; includeSubDomains
+x-content-type-options: nosniff
+x-dns-prefetch-control: off
+x-download-options: noopen
+x-frame-options: DENY
+x-permitted-cross-domain-policies: none
+x-xss-protection: 0
+x-ratelimit-limit: 10
+x-ratelimit-remaining: 9
+x-ratelimit-reset: 1796629852
+etag: W/"3fa-M7LLHACqHp7j+aE/DjBBYvL9E0s"
+
+{"ticket":{"id":"6136591","description":"Harmless automated security test OCEAN-REQTEST-A-1413. Please ignore.","created_at":"2026-11-11T14:12:50Z","updated_at":"2026-11-11T14:13:02Z","subject":"OCEAN-REQTEST-A-1413","status":"Closed","type":"incident","requester_id":"44644434942359","assignee_id":null,"collaborator_ids":[],"is_pending":false,"comments":[{"id":44946089586455,"type":"Comment","author_id":44644434942359,"body":"Harmless automated security test OCEAN-REQTEST-A-1413. Please ignore.","html_body":"<div class=\"zd-comment\" dir=\"auto\"><p dir=\"auto\">Harmless automated security test OCEAN-REQTEST-A-1413. Please ignore.</p></div>","plain_body":"Harmless automated security test OCEAN-REQTEST-A-1413. Please ignore.","public":true,"attachments":[],"audit_id":44946089586327,"via":{"channel":"api","source":{"from":{},"to":{"address":"tan.tiger5564@maildrop.cc","name":"OpenCodeTest"},"rel":null}},"created_at":"2026-11-11T14:12:50Z","metadata":{},"author_type":"self","author_name":"OpenCodeTest"}]}}
+
+## B. PUT /zendesk/ticket/6136591 requester_id=B(44644404389911) -> 200 but requester_id stayed A
+### PUT requester_id=B (44644404389911)
+HTTP/2 200 
+date: Mon, 07 Dec 2026 07:49:53 GMT
+content-type: application/json; charset=utf-8
+content-length: 1018
+content-security-policy: default-src 'none';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'unsafe-inline' 'self' blob:;script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+origin-agent-cluster: ?1
+referrer-policy: no-referrer
+strict-transport-security: max-age=31536000; includeSubDomains
+x-content-type-options: nosniff
+x-dns-prefetch-control: off
+x-download-options: noopen
+x-frame-options: DENY
+x-permitted-cross-domain-policies: none
+x-xss-protection: 0
+x-ratelimit-limit: 10
+x-ratelimit-remaining: 8
+x-ratelimit-reset: 1796629852
+etag: W/"3fa-M7LLHACqHp7j+aE/DjBBYvL9E0s"
+
+{"ticket":{"id":"6136591","description":"Harmless automated security test OCEAN-REQTEST-A-1413. Please ignore.","created_at":"2026-11-11T14:12:50Z","updated_at":"2026-11-11T14:13:02Z","subject":"OCEAN-REQTEST-A-1413","status":"Closed","type":"incident","requester_id":"44644434942359","assignee_id":null,"collaborator_ids":[],"is_pending":false,"comments":[{"id":44946089586455,"type":"Comment","author_id":44644434942359,"body":"Harmless automated security test OCEAN-REQTEST-A-1413. Please ignore.","html_body":"<div class=\"zd-comment\" dir=\"auto\"><p dir=\"auto\">Harmless automated security test OCEAN-REQTEST-A-1413. Please ignore.</p></div>","plain_body":"Harmless automated security test OCEAN-REQTEST-A-1413. Please ignore.","public":true,"attachments":[],"audit_id":44946089586327,"via":{"channel":"api","source":{"from":{},"to":{"address":"tan.tiger5564@maildrop.cc","name":"OpenCodeTest"},"rel":null}},"created_at":"2026-11-11T14:12:50Z","metadata":{},"author_type":"self","author_name":"OpenCodeTest"}]}}
+
+## C. PUT combined sensitive + subject control {subject:S48UPD control,status:open,priority:urgent,assignee_id:2275242938,organization_id:1,group_id:1,requester_id:B,tags} -> 200; subject changed (control) but status Closed / assignee null / requester A persisted
+### PUT combined sensitive + subject control
+HTTP/2 200 
+date: Mon, 07 Dec 2026 07:50:02 GMT
+content-type: application/json; charset=utf-8
+content-length: 1012
+content-security-policy: default-src 'none';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'unsafe-inline' 'self' blob:;script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+origin-agent-cluster: ?1
+referrer-policy: no-referrer
+strict-transport-security: max-age=31536000; includeSubDomains
+x-content-type-options: nosniff
+x-dns-prefetch-control: off
+x-download-options: noopen
+x-frame-options: DENY
+x-permitted-cross-domain-policies: none
+x-xss-protection: 0
+x-ratelimit-limit: 10
+x-ratelimit-remaining: 7
+x-ratelimit-reset: 1796629852
+etag: W/"3f4-s6Gt9m63C+NK0vVwMdCQS5s4VbY"
+
+{"ticket":{"id":"6136591","description":"Harmless automated security test OCEAN-REQTEST-A-1413. Please ignore.","created_at":"2026-11-11T14:12:50Z","updated_at":"2026-12-07T07:50:02Z","subject":"S48UPD control","status":"Closed","type":"incident","requester_id":"44644434942359","assignee_id":null,"collaborator_ids":[],"is_pending":false,"comments":[{"id":44946089586455,"type":"Comment","author_id":44644434942359,"body":"Harmless automated security test OCEAN-REQTEST-A-1413. Please ignore.","html_body":"<div class=\"zd-comment\" dir=\"auto\"><p dir=\"auto\">Harmless automated security test OCEAN-REQTEST-A-1413. Please ignore.</p></div>","plain_body":"Harmless automated security test OCEAN-REQTEST-A-1413. Please ignore.","public":true,"attachments":[],"audit_id":44946089586327,"via":{"channel":"api","source":{"from":{},"to":{"address":"tan.tiger5564@maildrop.cc","name":"OpenCodeTest"},"rel":null}},"created_at":"2026-11-11T14:12:50Z","metadata":{},"author_type":"self","author_name":"OpenCodeTest"}]}}
+### re-read ticket
+{"tickets":[{"id":"6136591","description":"Harmless automated security test OCEAN-REQTEST-A-1413. Please ignore.","created_at":"2026-11-11T14:12:50Z","updated_at":"2026-12-07T07:50:02Z","subject":"S48UPD control","status":"Closed","type":"incident","requester_id":"44644434942359","assignee_id":null,"collaborator_ids":[],"is_pending":false},{"id":"6138711","description":"Harmless cross-account injection test OCEAN-XACC-AtoB-1413. Marker <b>XACC1413</b> and <img src=x alt=\"XACC1413\">. Please ignore.","created_at":"2026-11-12T00:35:17Z","updated_at":"2026-11-30T07:18:01Z","subject":"OCEAN-XACC-AtoB-1413","status":"Closed","type":"question","requester_id":"44644434942359","assignee_id":"2275242938","collaborator_ids":[],"is_pending":false},{"id":"6186219","description":"Harmless test. Please ignore. Marker S35MA.","created_at":"2026-11-28T19:59:38Z","updated_at":"2026-11-28T19:59:47Z","subject":"S35 requester mass-assignment test","status":"Closed","type":"incident","requester_id":"44644434942359","assignee_id":null,"collaborator_ids":[],"is_pending":false}],"totalTickets":3}
+## D. POST /zendesk/ticket correct shape {ticket_form_id,requester,subject,comment,tags,custom_fields,status:solved,priority:urgent,assignee_id:1,organization_id:1,group_id:1,requester_id:A} -> 201 ticket 6209724; server persisted status=new, priority=low, organization_id=null, assignee_id=null, requester_id=A (all sensitive fields ignored)
+HTTP/2 201 
+date: Mon, 07 Dec 2026 07:50:18 GMT
+content-type: application/json; charset=utf-8
+content-length: 786
+content-security-policy: default-src 'none';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'unsafe-inline' 'self' blob:;script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+origin-agent-cluster: ?1
+referrer-policy: no-referrer
+strict-transport-security: max-age=31536000; includeSubDomains
+x-content-type-options: nosniff
+x-dns-prefetch-control: off
+x-download-options: noopen
+x-frame-options: DENY
+x-permitted-cross-domain-policies: none
+x-xss-protection: 0
+x-ratelimit-limit: 1
+x-ratelimit-remaining: 0
+x-ratelimit-reset: 1796634138
+etag: W/"312-tozrTLI58hg516o5lPHGYamxuzQ"
+
+{"ticket":{"url":"https://ubnt.zendesk.com/api/v2/requests/6209724.json","id":6209724,"status":"new","priority":"low","type":"incident","subject":"S48 mass-assignment test (harmless)","description":"Harmless authorized security test S48. Please ignore and close.","organization_id":null,"via":{"channel":"api","source":{"from":{},"to":{},"rel":null}},"custom_fields":[{"id":7081318973463,"value":null}],"requester_id":44644434942359,"collaborator_ids":[],"email_cc_ids":[],"is_public":true,"due_at":null,"can_be_solved_by_me":false,"created_at":"2026-12-07T07:50:18Z","updated_at":"2026-12-07T07:50:18Z","recipient":null,"can_update_ccs":true,"can_comment":true,"followup_source_id":null,"assignee_id":null,"custom_status_id":1900004179525,"fields":[{"id":7081318973463,"value":null}]}}
+## E. Cross-account PUT/GET on B's test tickets 6186823 / 6133375 -> GET 404, PUT 403, GET comments 403 (ownership enforced)
+### GET ticket 6186823 as A
+HTTP/2 404 
+date: Mon, 07 Dec 2026 07:50:33 GMT
+content-type: application/json; charset=utf-8
+content-length: 23
+content-security-policy: default-src 'none';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'unsafe-inline' 'self' blob:;script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+origin-agent-cluster: ?1
+referrer-policy: no-referrer
+strict-transport-security: max-age=31536000; includeSubDomains
+x-content-type-options: nosniff
+x-dns-prefetch-control: off
+x-download-options: noopen
+x-frame-options: DENY
+x-permitted-cross-domain-policies: none
+x-xss-protection: 0
+x-ratelimit-limit: 1000
+x-ratelimit-remaining: 999
+x-ratelimit-reset: 1796629894
+etag: W/"17-JG2JTE6to/D4sxc2pRx7Kk+opAc"
+
+{"message":"Not found"}
+### PUT ticket 6186823 subject marker as A
+HTTP/2 403 
+date: Mon, 07 Dec 2026 07:50:33 GMT
+content-type: application/json; charset=utf-8
+content-length: 62
+content-security-policy: default-src 'none';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'unsafe-inline' 'self' blob:;script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+origin-agent-cluster: ?1
+referrer-policy: no-referrer
+strict-transport-security: max-age=31536000; includeSubDomains
+x-content-type-options: nosniff
+x-dns-prefetch-control: off
+x-download-options: noopen
+x-frame-options: DENY
+x-permitted-cross-domain-policies: none
+x-xss-protection: 0
+x-ratelimit-limit: 10
+x-ratelimit-remaining: 5
+x-ratelimit-reset: 1796629852
+etag: W/"3e-0JgOCvpnagCIHgYFdf+U1APh6Bs"
+
+{"code":"FORBIDDEN","message":"Not allowed to perform action"}
+### PUT ticket 6133375 subject marker as A
+HTTP/2 403 
+date: Mon, 07 Dec 2026 07:50:33 GMT
+content-type: application/json; charset=utf-8
+content-length: 62
+content-security-policy: default-src 'none';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'unsafe-inline' 'self' blob:;script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+origin-agent-cluster: ?1
+referrer-policy: no-referrer
+strict-transport-security: max-age=31536000; includeSubDomains
+x-content-type-options: nosniff
+x-dns-prefetch-control: off
+x-download-options: noopen
+x-frame-options: DENY
+x-permitted-cross-domain-policies: none
+x-xss-protection: 0
+x-ratelimit-limit: 10
+x-ratelimit-remaining: 4
+x-ratelimit-reset: 1796629852
+etag: W/"3e-0JgOCvpnagCIHgYFdf+U1APh6Bs"
+
+{"code":"FORBIDDEN","message":"Not allowed to perform action"}
+### GET comments 6186823 as A
+HTTP/2 403 
+date: Mon, 07 Dec 2026 07:50:33 GMT
+content-type: application/json; charset=utf-8
+content-length: 62
+content-security-policy: default-src 'none';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'unsafe-inline' 'self' blob:;script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+origin-agent-cluster: ?1
+referrer-policy: no-referrer
+strict-transport-security: max-age=31536000; includeSubDomains
+x-content-type-options: nosniff
+x-dns-prefetch-control: off
+x-download-options: noopen
+x-frame-options: DENY
+x-permitted-cross-domain-policies: none
+x-xss-protection: 0
+x-ratelimit-limit: 1000
+x-ratelimit-remaining: 996
+x-ratelimit-reset: 1796629894
+etag: W/"3e-0JgOCvpnagCIHgYFdf+U1APh6Bs"
+
+{"code":"FORBIDDEN","message":"Not allowed to perform action"}
+
+## F. Cleanup: created test ticket 6209724 closed (200); final list shows requester A, assignee None
+{"tickets":[{"id":"6209724","description":"Harmless authorized security test S48. Please ignore and close.","created_at":"2026-12-07T07:50:18Z","updated_at":"2026-12-07T07:50:39Z","subject":"S48 mass-assignment test (harmless)","status":"Closed","type":"incident","requester_id":"44644434942359","assignee_id":null,"collaborator_ids":[],"is_pending":false},{"id":"6136591","description":"Harmless automated security test OCEAN-REQTEST-A-1413. Please ignore.","created_at":"2026-11-11T14:12:50Z","updated_at":"2026-12-07T07:50:17Z","subject":"OCEAN-REQTEST-A-1413","status":"Closed","type":"incident","requester_id":"44644434942359","assignee_id":null,"collaborator_ids":[],"is_pending":false},{"id":"6138711","description":"Harmless cross-account injection test OCEAN-XACC-AtoB-1413. Marker <b>XACC1413</b> and <img src=x alt=\"XACC1413\">. Please ignore.","created_at":"2026-11-12T00:35:17Z","updated_at":"2026-11-30T07:18:01Z","subject":"OCEAN-XACC-AtoB-1413","status":"Closed","type":"question","requester_id":"44644434942359","assignee_id":"2275242938","collaborator_ids":[],"is_pending":false},{"id":"6186219","description":"Harmless test. Please ignore. Marker S35MA.","created_at":"2026-11-28T19:59:38Z","updated_at":"2026-11-28T19:59:47Z","subject":"S35 requester mass-assignment test","status":"Closed","type":"incident","requester_id":"44644434942359","assignee_id":null,"collaborator_ids":[],"is_pending":false}],"totalTickets":4}

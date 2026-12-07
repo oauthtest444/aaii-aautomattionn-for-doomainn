@@ -982,3 +982,31 @@
   confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord
   notification. Evidence:
   `result/client-side/www.ui.com/traffic/session47-rebuild.txt`.
+
+## Session 48 (2026-12-07T07:50Z; continuation, decision=preserved)
+- **Build delta: none.** `account.ui.com` `assets/index-D2KefnwA.js` sha256
+  `5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea` (identical
+  S43-S47). `www.ui.com`/`ui.com` reverted to `dpl=7a3f0ac4aff10d9b7ae2fc06643f767b59fdb18c`
+  (already audited S45/S46). Re-derived bundle surface: 104 `/api` literals and 42
+  `path:` literals, all mapping to existing ledger entries or out-of-scope `*.svc`
+  hosts. No new in-scope route/endpoint/sink/listener.
+- Fresh Account A email-OTP login (`499` -> maildrop OTP -> `/login/2fa` 200 ->
+  `UBIC_AUTH`); `/user/self` 200.
+- **Zendesk create/update mass-assignment gap CLOSED (Not Vulnerable):**
+  - `POST account.svc /zendesk/ticket` with the correct body shape plus
+    `status:"solved"`, `priority:"urgent"`, `assignee_id:1`, `organization_id:1`,
+    `group_id:1`, `requester_id:A` -> `201` ticket `6209724`, but persisted
+    `status:"new"`, `priority:"low"`, `organization_id:null`, `assignee_id:null`,
+    `requester_id:A`. Only subject/comment/tags applied. Resolves the S34
+    rate-limited Unresolved item.
+  - New generic `PUT account.svc /zendesk/ticket/{id}` (not used by SPA) exists but
+    ignores `status`/`priority`/`assignee_id`/`organization_id`/`group_id`/
+    `requester_id`; only `subject` persists. `PATCH`/`POST` -> `404`.
+  - Cross-account `PUT`/`GET /zendesk/ticket/{B-id}` -> `403`/`404`; `GET comments`
+    -> `403`. Ownership enforced.
+  - Cleanup: created ticket `6209724` closed (200); no cross-account state altered.
+- Route ledger unchanged: **72 inventory routes (57 done / 14 blocked / 1 removed)**.
+  No new confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord
+  notification. Evidence:
+  `result/server-side/account.ui.com/traffic/session48-zendesk-massassign.txt`,
+  `result/server-side/account.ui.com/session48-ledger.md`.
