@@ -1261,3 +1261,30 @@ No new confirmed high-impact vulnerability. `confirmed-vuln.txt` unchanged.
   notification. Evidence:
   `result/server-side/account.ui.com/traffic/session48-zendesk-massassign.txt`,
   `result/server-side/account.ui.com/session48-ledger.md`.
+
+## Session 49 (2026-12-08T01:47Z) — www new deploy audited; no new surface/finding
+- Build check: `account.ui.com` `assets/index-D2KefnwA.js` sha256 `5fd82858…f32ea`
+  (identical S43-S48). `www.ui.com`/`ui.com` moved to a new deploy
+  `dpl=4d3bc894…` (route nav served `dpl=e8a6a58…`; same chunk names). All 36
+  initial chunks fetched (200) + 4 lazy route chunks captured from the live
+  `/download/unifi/download-started` route.
+- New-deploy audit: sink counts on new chunks — dangerouslySetInnerHTML 13,
+  dynamic location.assign/replace 4, location.href= 1, createElement(script) 2,
+  innerHTML 4. All `__html` args are static CSS or static CMS/i18n content; API
+  literals remain `/api/geo-ip` (301) and `/api/sso/v1/user/self`; no server
+  actions. No URL/postMessage/storage source reaches a sink.
+- `?link=` allowlist re-confirmed safe on new build: exact-hostname check
+  (`https:` + `["dl.ubnt.com","dl.ui.com","fw-download.ubnt.com"].includes(hostname)`).
+  `javascript:` and `https://example.com/` stripped; only allowlisted hosts pass.
+- Bounded 64-probe reflection/redirect screen on new build: only
+  `/training/become-trainer` echoes the marker inside the NExt RSC flight payload,
+  percent-encoded (`%22 %3C %5C %2F`), no breakout; `/contact` 301 is same-site;
+  `/support` 301 fixed to help.ubnt.com. Not Vulnerable.
+- Sitemap route screen: 82 URLs x 2 probes = 164 GETs on current deploy; 0 external
+  `Location` headers; marker echo only on legacy Django microsite/static RSC routes
+  with structural payload percent-encoded into og:url (no raw `<svg`). Not Vulnerable.
+- Status: **72 inventory routes (57 done / 14 blocked / 1 removed)**; no new
+  high-impact finding; `confirmed-vuln.txt` unchanged; no Discord notification.
+- Evidence: `result/client-side/www.ui.com/traffic/session49-rebuild.txt`,
+  `result/client-side/www.ui.com/traffic/session49-www-chunk-hashes.txt`,
+  `result/client-side/www.ui.com/traffic/session49-routes-screen.txt`.

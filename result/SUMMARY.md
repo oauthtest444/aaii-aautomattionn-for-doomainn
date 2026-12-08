@@ -1010,3 +1010,42 @@
   notification. Evidence:
   `result/server-side/account.ui.com/traffic/session48-zendesk-massassign.txt`,
   `result/server-side/account.ui.com/session48-ledger.md`.
+
+## Session 49 (2026-12-08T01:47Z; continuation, decision=preserved)
+- **Build delta:** `account.ui.com` `assets/index-D2KefnwA.js` sha256
+  `5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea` (identical
+  S43-S48). `www.ui.com`/`ui.com` moved to **new, not-previously-audited** deploy
+  `dpl=4d3bc89451fb11d0c58f192c16825aaf24bc96d7` (and route navigation served
+  `dpl=e8a6a58…`; same chunks = same content). All 36 initial Turbopack chunks
+  fetched 200 and hashed; 4 additional lazy route chunks
+  (`2mfcc1eg…`, `2qanuf2…`, `3acl1w…`, `0e6ikhb…`) were captured from the live
+  `/download/unifi/download-started` route.
+- **New-deploy audit (no new surface):** exact skill sink regexes on the new
+  chunks → `dangerouslySetInnerHTML` 13, dynamic `location.assign/replace` 4,
+  `location.href=` 1, `createElement(script)` 2, `innerHTML` 4. Every
+  `__html` argument is static CSS (Emotion/styled/Radix/Next rootHtml) or static
+  CMS/i18n content. API literals remain only `/api/geo-ip` (301) and
+  `/api/sso/v1/user/self`; no server actions (`createServerReference`=0).
+- **`?link=` allowlist re-confirmed on new build (safe):** runtime validator is
+  `decodeURIComponent` → `URL.canParse` → `"https:"===protocol &&
+  ["dl.ubnt.com","dl.ui.com","fw-download.ubnt.com"].includes(url.hostname)`
+  (exact hostname). `javascript:` payload stripped (title unchanged),
+  `https://example.com/` stripped (no navigation); only exact allowlisted hosts
+  pass. `https://dl.ui.com/foo.bin` navigated to `dl.ui.com` which itself 302s to
+  `techspecs.ui.com` (dl host default, not www-controlled).
+- **Bounded reflection/redirect screen on new build** (8 routes × 8 params = 64):
+  only `/training/become-trainer` echoes the marker, inside the Next.js RSC
+  flight payload; breakout payload `"><\/script><b>…` is percent-encoded
+  (`%22 %3C %5C %2F`), no `</script>`/`<b>` breakout. `/contact` 301 preserves
+  the query on a same-site trailing-slash redirect; `/support` 301s to fixed
+  `help.ubnt.com`. No open redirect.
+- **Sitemap route screen** (82 URLs × 2 probes = 164 GETs, current deploy): 0 external
+  `Location` headers. Marker echo only on legacy Django microsite / static RSC routes;
+  structural payload `"><svg/onload=…>` is percent-encoded into `og:url`, no raw
+  `<svg`. Not Vulnerable.
+- Route ledger unchanged: **72 inventory routes (57 done / 14 blocked / 1 removed)**.
+  No new confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord
+  notification. Evidence:
+  `result/client-side/www.ui.com/traffic/session49-rebuild.txt`,
+  `result/client-side/www.ui.com/traffic/session49-www-chunk-hashes.txt`,
+  `result/client-side/www.ui.com/traffic/session49-routes-screen.txt`.

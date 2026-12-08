@@ -382,3 +382,25 @@
   B's test tickets -> `403`/`404`. Ownership enforced.
 - Created ticket `6209724` closed (200); no cross-account state altered. Evidence:
   `result/server-side/account.ui.com/traffic/session48-zendesk-massassign.txt`.
+
+## 26. Session 49 — new www deploy audited (negative; no new unresolved risk)
+- `www.ui.com`/`ui.com` served a new deploy (`dpl=4d3bc894…`, route nav
+  `dpl=e8a6a58…`) not audited before. All 36 initial Turbopack chunks (200) and 4
+  lazy route chunks from `/download/unifi/download-started` were captured/hashed.
+- Sink/source scan: every `dangerouslySetInnerHTML.__html` is static CSS
+  (Emotion/styled/Radix/Next rootHtml) or static CMS/i18n content; dynamic
+  location assign/replace/`href=` are marketing account/language handlers that
+  build own-origin URLs or feed the account login redirect validator. API
+  literals remain `/api/geo-ip` (301) and `/api/sso/v1/user/self`; no server
+  actions (`createServerReference`=0). No new route/endpoint/sink/listener.
+- `?link=` allowlist re-confirmed: `decodeURIComponent` → `URL.canParse` →
+  `https:` + exact `["dl.ubnt.com","dl.ui.com","fw-download.ubnt.com"].includes(hostname)`.
+  `javascript:` and external hosts stripped at runtime; no open redirect.
+- Bounded 64-probe reflection/redirect screen: `/training/become-trainer` only
+  echoes inside the RSC flight payload, percent-encoded (`%22 %3C %5C %2F`, no
+  breakout); `/contact` 301 same-site; `/support` 301 fixed to help.ubnt.com.
+  **Not Vulnerable.** Evidence:
+  `result/client-side/www.ui.com/traffic/session49-rebuild.txt`.
+- Unchanged residual unresolved item remains: `cloudaccess.svc.ui.com`
+  `/devices/{deviceId}/application-devices` needs a test-owned device (account A
+  owns none; SigV4/no-auth -> 403 Missing Authentication Token).

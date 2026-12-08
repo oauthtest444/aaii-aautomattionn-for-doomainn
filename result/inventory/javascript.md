@@ -49,3 +49,13 @@
 | https://www.ui.com/_next/static/chunks/1o0hecik4p0yh.js | lazy | download catalog/search; no sink |
 | https://www.ui.com/_next/static/chunks/1sx_dchlb0l43.js | lazy | `?product_line=` enum-validated (`unifi`/`uisp`) |
 | https://account.ui.com/assets/index-D-5vDsy0.js | 0c2076d214acea6288930a28cdf17cb6d2126d8604dd9803158b9518891c68ea | unchanged vs S41; sink recount identical (innerHTML 23, dangerouslySetInnerHTML 18) |
+
+## Session 49 (2026-12-08) — www.ui.com new deploy
+| URL | SHA-256 / id | Notes |
+|-----|--------------|-------|
+| https://account.ui.com/assets/index-D2KefnwA.js | 5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea | unchanged S43-S49 (7,210,324 B) |
+| https://www.ui.com/ (Next.js/Turbopack) | dpl=4d3bc89451fb11d0c58f192c16825aaf24bc96d7 (route nav dpl=e8a6a58…) | NEW deploy; 36 initial chunks fetched (200). Sinks: dangerouslySetInnerHTML 13, dynamic location.assign/replace 4, location.href= 1, createElement(script) 2, innerHTML 4; all `__html` static CSS/CMS/i18n. Full manifest: `result/client-side/www.ui.com/traffic/session49-www-chunk-hashes.txt` |
+| www lazy chunk 2mfcc1egccg1c.js | a1f355ec172e787e8a15ed74a8b8d97060c2ff9fa9b1b2fc382bde4a82efb02a | download-started; `?link=` https+exact-hostname allowlist (dl.ubnt.com/dl.ui.com/fw-download.ubnt.com); static i18n dangerouslySetInnerHTML only |
+| www lazy chunk 3acl1w_-ow7_0.js | 2afb40afb319edfe5b7c8389ce33003999b24082ec42d9447e28335e81693e9f | same download-started link validator; no dynamic sink |
+| www lazy chunk 2qanuf2swpcc2.js | 95c0affd0b8dd528a4139d6335ad6226603fda116cd51c4622b91f7410f3eb28 | download list; no sink |
+| www lazy chunk 0e6ikhb2wn066.js | 6a3fa2f96cf58c1a1a5db4ac90816fd7726ed27d5003c784a12b77f2c1a80d71 | UI internals; no sink |

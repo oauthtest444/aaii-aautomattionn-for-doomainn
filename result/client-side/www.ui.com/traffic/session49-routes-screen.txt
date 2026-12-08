@@ -1,0 +1,102 @@
+# Session 49 — www.ui.com sitemap route screen (new deploy) 2026-12-08T02:10Z
+Source: https://www.ui.com/sitemap.xml (82 URLs). 2 probes/route (q marker; redirect=https://example.com/) = 164 requests.
+
+## Results
+- External Location headers (open redirect): 0
+- Overall external Location: none
+- Marker reflection occurred only on legacy Django microsite routes/static RSC:
+    /compliance/ /contact/ /distributors/ /email/ /eula/ /legal/ /legal/privacypolicy/
+    /support/warranty/ /training/become-trainer
+  (alphanumeric marker survives percent-encoding; structural payloads tested below)
+
+## Structural breakout probe (payload: "><svg/onload=ZxS49Mk9>)
+  /contact/ -> raw <svg/onload present: False; value is percent-encoded in og:url meta:
+  /eula/ -> raw <svg/onload present: False; value is percent-encoded in og:url meta:
+  /support/warranty/ -> raw <svg/onload present: False; value is percent-encoded in og:url meta:
+  /compliance/ -> raw <svg/onload present: False; value is percent-encoded in og:url meta:
+  /distributors/ -> raw <svg/onload present: False; value is percent-encoded in og:url meta:
+  example: content="https://www.ui.com/contact/?q=%22%3E%3Csvg%2Fonload%3DZxS49Mk9%3E"
+
+## All 60 non-inventory sitemap paths screened (static marketing/product pages)
+/
+/cloud-gateways
+/cloud-gateways/compact
+/cloud-gateways/enterprise-scale
+/cloud-gateways/large-scale
+/cloud-gateways/resource-calculator
+/cloud-gateways/wifi-integrated
+/cloud-storage
+/compliance/
+/contact/
+/distributors/
+/door-access
+/door-access/control-hubs
+/door-access/intercoms
+/door-access/readers
+/door-access/starter-kits
+/door-access/touch-pass
+/download
+/download/app/endpoint-desktop
+/download/app/identity-desktop
+/download/app/wifiman-desktop
+/download/releases/firmware
+/download/releases/unifi-os-server
+/download/unifi/download-started
+/endpoint
+/eula/
+/how-it-works
+/how-it-works/large
+/how-it-works/massive-scale
+/how-it-works/multi-site
+/integrations/accessory-tech
+/integrations/accessory-tech/air-wire
+/integrations/accessory-tech/internet-solutions
+/integrations/accessory-tech/sfp-wizard
+/integrations/accessory-tech/travel-router
+/integrations/cloud-keys-gateways/control-plane-options
+/integrations/cloud-keys-gateways/independent-gateways
+/integrations/managed-voip
+/integrations/managed-voip/international-rates
+/integrations/mobile-routing
+/integrations/network-storage
+/integrations/power-tech/power-solutions
+/integrations/power-tech/ups-solutions
+/integrations/premium-iot/digital-signage
+/integrations/premium-iot/ev-charging
+/integrations/premium-iot/premium-audio
+/legal/
+/legal/privacypolicy/
+/partner-hub
+/physical-security
+/physical-security/bullet
+/physical-security/dome-turret
+/physical-security/ptz
+/physical-security/special-devices/ai-enhancements
+/physical-security/special-devices/compact-cameras
+/physical-security/special-devices/doorbells
+/physical-security/special-devices/floodlight
+/physical-security/special-devices/super-link
+/physical-security/video-recorders
+/professional-integrators
+/site-support
+/support/warranty/
+/switching
+/switching/compact
+/switching/enterprise
+/switching/enterprise-av
+/switching/professional
+/switching/value
+/switching/wan
+/training
+/training/become-trainer
+/trust-center
+/ui-care
+/ultra
+/whats-new
+/wifi
+/wifi/bridging
+/wifi/enterprise
+/wifi/flagship
+/wifi/outdoor
+/wifi/wall
+/wifi/whole-home

@@ -1609,11 +1609,12 @@
     }
   ],
   "last_session": {
-    "session": 48,
-    "date": "2026-12-07T07:50:00Z",
-    "build": "account index-D2KefnwA.js sha256 5fd82858...f32ea (unchanged S43-S48); www/ui.com reverted to previously-audited dpl=7a3f0ac4...",
-    "result": "Zendesk create/update mass-assignment gap CLOSED (negative): create filters status/priority/assignee/org/requester; PUT update only honors subject; cross-account PUT 403. No new build/surface. No confirmed high-impact finding.",
+    "session": 49,
+    "date": "2026-12-08T01:47:00Z",
+    "build": "account index-D2KefnwA.js sha256 5fd82858...f32ea (unchanged S43-S49); www/ui.com new deploy dpl=4d3bc894... (route nav e8a6a58...), 36 initial + 4 lazy route chunks audited",
+    "result": "New www deploy audited (sinks static/CSS/i18n; ?link= allowlist exact-hostname+https; RSC reflection percent-encoded). No new in-scope route/endpoint/sink/listener. No confirmed high-impact finding.",
     "routes_done": 57,
-    "routes_blocked": 14
+    "routes_blocked": 14,
+    "notes": "Session 49 evidence: result/client-side/www.ui.com/traffic/session49-rebuild.txt"
   }
 }
