@@ -1100,3 +1100,13 @@ target: ui.com; model: deepseek-v4.1-flash-free; cwd: /home/runner/work/aaii-aau
 - Result: new www deploy not vulnerable. Sinks static/CSS/i18n; API literals unchanged (/api/geo-ip, /api/sso/v1/user/self); no server actions; `?link=` allowlist exact-hostname+https (javascript:/external stripped); RSC reflection percent-encoded (no breakout); /contact same-site 301, /support fixed 301. No new confirmed high-impact finding; confirmed-vuln.txt unchanged.
 - Evidence: result/client-side/www.ui.com/traffic/session49-rebuild.txt, session49-www-chunk-hashes.txt
 == Session 49 end 2026-12-08T02:06:00Z ==
+
+## Session 50 — 2026-12-08T18:03:38Z (continuation, decision=preserved)
+- Agent/model: opencode / deepseek-v4.1-flash-free. Chrome headless MCP @127.0.0.1:9222.
+- Target: ui.com (approved: www.ui.com, account.ui.com, sso.ui.com, account.svc.ui.com, cloudaccess.svc.ui.com).
+- Preflight: repo root; tools present (opencode, curl, git, node, npx, python3, chrome). list_pages OK (about:blank).
+- Build delta: account.ui.com NEW bundle assets/index-CimrGal6.js sha256 061429ed5e6199882b7f6ced4151b7690dac5b2d1ae51caa89f77361224f0916 (7,216,462 B; prev index-D2KefnwA.js 5fd8285... 7,210,324 B). www/ui.com deploy dpl=4d3bc894... unchanged vs S49.
+- Audit: identical sink/listener/API/route counts (dangerouslySetInnerHTML 2/18, innerHTML 16, postMessage 4, listeners 4, loc assign/replace 13, href= 13, /api 104, path: 42); API+route literal diffs empty; string diff = minifier renames + Sentry version bump. Redirect FL(registrable-domain) + origin LVe(https) + Megaphone Zod validators intact. Runtime /login served new bundle; only known endpoints. Rebuild, no new surface.
+- No new confirmed high-impact finding; confirmed-vuln.txt unchanged; no Discord notification.
+- Evidence: result/client-side/account.ui.com/session50/audit.md, result/client-side/account.ui.com/traffic/session50-build.txt
+== Session 50 end 2026-12-08T18:10:00Z ==

@@ -195497,3 +195497,2063 @@ Followed `skills/AGENT.md` as a continuation run (target hash unchanged, decisio
 - Route ledger unchanged: **72 routes (57 done / 14 blocked / 1 removed)**. Remaining blocker is `cloudaccess.svc.ui.com` `application-devices` (no test-owned device).
 
 **Result:** no new confirmed high-impact finding. `result/confirmed-vuln.txt` unchanged (no Discord notification). Evidence written under `result/client-side/www.ui.com/traffic/session49-*`; SUMMARY, progress, inventory, session log, and unresolved updated.
+
+===== OPENCODE RUN 48125361139 2026-12-08T18:02:45Z =====
+
+===== AGENT ATTEMPT 1/3 (recovery 0/1) =====
+[0m
+> build · deepseek-v4.1-flash-free
+[0m
+[0m→ [0mRead skills/AGENT.md
+I'll follow the AGENT.md workflow. Let me start with the session startup sequence.
+[0m
+[0m$ [0mpwd && ls -la && echo "---DATA---" && ls -la data/ 2>/dev/null && echo "---RESULT---" && ls -la result/ 2>/dev/null && echo "---SKILLS---" && ls -la skills/ 2>/dev/null && echo "---CREDS---" && ls -la creds/ 2>/dev/null && echo "---TOOLS---" && ls -la tools/ 2>/dev/null && echo "---VULN---" && ls -la vulnebleti/ 2>/dev/null
+/home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn
+total 48
+drwxr-xr-x 10 runner runner 4096 Dec  8 18:02 .
+drwxr-xr-x  3 runner runner 4096 Dec  8 18:02 ..
+drwxr-xr-x  7 runner runner 4096 Dec  8 18:02 .git
+drwxr-xr-x  3 runner runner 4096 Dec  8 18:02 .github
+-rw-r--r--  1 runner runner  355 Dec  8 18:02 .gitignore
+drwxr-xr-x  2 runner runner 4096 Dec  8 18:02 creds
+drwxr-xr-x  2 runner runner 4096 Dec  8 18:02 data
+-rw-r--r--  1 runner runner  332 Dec  8 18:02 opencode.json
+drwxr-xr-x  7 runner runner 4096 Dec  8 18:02 result
+drwxr-xr-x  2 runner runner 4096 Dec  8 18:02 skills
+drwxr-xr-x  2 runner runner 4096 Dec  8 18:02 tools
+drwxr-xr-x 17 runner runner 4096 Dec  8 18:02 vulnebleti
+---DATA---
+total 12
+drwxr-xr-x  2 runner runner 4096 Dec  8 18:02 .
+drwxr-xr-x 10 runner runner 4096 Dec  8 18:02 ..
+-rw-r--r--  1 runner runner    0 Dec  8 18:02 .gitkeep
+-rw-r--r--  1 runner runner 3238 Dec  8 18:02 targets.txt
+---RESULT---
+total 316
+drwxr-xr-x  7 runner runner  4096 Dec  8 18:02 .
+drwxr-xr-x 10 runner runner  4096 Dec  8 18:02 ..
+-rw-r--r--  1 runner runner     0 Dec  8 18:02 .gitkeep
+-rw-r--r--  1 runner runner 76305 Dec  8 18:02 SUMMARY.md
+drwxr-xr-x  5 runner runner  4096 Dec  8 18:02 client-side
+-rw-r--r--  1 runner runner   178 Dec  8 18:02 confirmed-vuln.txt
+drwxr-xr-x  9 runner runner  4096 Dec  8 18:02 findings
+drwxr-xr-x  2 runner runner  4096 Dec  8 18:02 inventory
+drwxr-xr-x  3 runner runner  4096 Dec  8 18:02 logs
+-rw-r--r--  1 runner runner  6449 Dec  8 18:02 out-of-scope.txt
+-rw-r--r--  1 runner runner 88425 Dec  8 18:02 progress.md
+-rw-r--r--  1 runner runner  4310 Dec  8 18:02 scope.md
+drwxr-xr-x  5 runner runner  4096 Dec  8 18:02 server-side
+-rw-r--r--  1 runner runner 70008 Dec  8 18:02 testing-inventory.json
+-rw-r--r--  1 runner runner 29177 Dec  8 18:02 unresolved.md
+---SKILLS---
+total 76
+drwxr-xr-x  2 runner runner  4096 Dec  8 18:02 .
+drwxr-xr-x 10 runner runner  4096 Dec  8 18:02 ..
+-rw-r--r--  1 runner runner     0 Dec  8 18:02 .gitkeep
+-rw-r--r--  1 runner runner 35029 Dec  8 18:02 AGENT.md
+-rw-r--r--  1 runner runner 11864 Dec  8 18:02 client-side-skill.md
+-rw-r--r--  1 runner runner 16677 Dec  8 18:02 server-side-skill.md
+---CREDS---
+total 16
+drwxr-xr-x  2 runner runner 4096 Dec  8 18:02 .
+drwxr-xr-x 10 runner runner 4096 Dec  8 18:02 ..
+-rw-r--r--  1 runner runner    0 Dec  8 18:02 .gitkeep
+-rw-r--r--  1 runner runner  466 Dec  8 18:02 README.md
+-rw-r--r--  1 runner runner  320 Dec  8 18:02 test-account.txt
+---TOOLS---
+total 16
+drwxr-xr-x  2 runner runner 4096 Dec  8 18:02 .
+drwxr-xr-x 10 runner runner 4096 Dec  8 18:02 ..
+-rwxr-xr-x  1 runner runner 2106 Dec  8 18:02 chrome-mcp-start.sh
+-rw-r--r--  1 runner runner  119 Dec  8 18:02 cmd.txt
+---VULN---
+total 68
+drwxr-xr-x 17 runner runner 4096 Dec  8 18:02 .
+drwxr-xr-x 10 runner runner 4096 Dec  8 18:02 ..
+-rw-r--r--  1 runner runner    0 Dec  8 18:02 .gitkeep
+drwxr-xr-x  2 runner runner 4096 Dec  8 18:02 ATO
+drwxr-xr-x  2 runner runner 4096 Dec  8 18:02 BAC
+drwxr-xr-x  2 runner runner 4096 Dec  8 18:02 File_upload
+drwxr-xr-x  2 runner runner 4096 Dec  8 18:02 Forget_password_endpoint
+drwxr-xr-x  3 runner runner 4096 Dec  8 18:02 Fuzz
+drwxr-xr-x  2 runner runner 4096 Dec  8 18:02 Idor
+drwxr-xr-x  2 runner runner 4096 Dec  8 18:02 LFI
+drwxr-xr-x  3 runner runner 4096 Dec  8 18:02 Secret_keys
+drwxr-xr-x  2 runner runner 4096 Dec  8 18:02 Sqli
+drwxr-xr-x  2 runner runner 4096 Dec  8 18:02 Ssrf
+drwxr-xr-x  2 runner runner 4096 Dec  8 18:02 cache
+drwxr-xr-x  2 runner runner 4096 Dec  8 18:02 cspt
+drwxr-xr-x  2 runner runner 4096 Dec  8 18:02 http_request_smuggling
+drwxr-xr-x  2 runner runner 4096 Dec  8 18:02 op-to-xss
+drwxr-xr-x  2 runner runner 4096 Dec  8 18:02 os-command-injection
+[0m
+[0m$ [0mls -la result/logs/ && echo "---" && cat result/logs/target-state.txt 2>/dev/null && echo "---SHA---" && cat result/logs/targets.sha256 2>/dev/null && echo "---FINDINGS---" && ls -la result/findings/ && echo "---INVENTORY---" && ls -la result/inventory/
+total 17264
+drwxr-xr-x  3 runner runner     4096 Dec  8 18:02 .
+drwxr-xr-x  7 runner runner     4096 Dec  8 18:02 ..
+-rw-r--r--  1 runner runner     3533 Dec  8 18:02 agent-exit-code.txt
+-rw-r--r--  1 runner runner     2286 Dec  8 18:02 agent-watchdog.txt
+-rw-r--r--  1 runner runner       96 Dec  8 18:02 auto-restart-requested.txt
+-rw-r--r--  1 runner runner      208 Dec  8 18:02 checkpoint-validation.txt
+-rw-r--r--  1 runner runner     5160 Dec  8 18:02 client-side.log
+-rw-r--r--  1 runner runner    11389 Dec  8 18:02 diagnostics-index.txt
+drwxr-xr-x 59 runner runner     4096 Dec  8 18:02 opencode
+-rw-r--r--  1 runner runner     1212 Dec  8 18:02 opencode-reinstall-20261110T152046Z.log
+-rw-r--r--  1 runner runner     1532 Dec  8 18:02 opencode-reinstall-20261110T160158Z.log
+-rw-r--r--  1 runner runner     1132 Dec  8 18:02 opencode-reinstall-20261120T071003Z.log
+-rw-r--r--  1 runner runner     1132 Dec  8 18:02 opencode-reinstall-20261120T200804Z.log
+-rw-r--r--  1 runner runner     1132 Dec  8 18:02 opencode-reinstall-20261121T070545Z.log
+-rw-r--r--  1 runner runner     1132 Dec  8 18:02 opencode-reinstall-20261123T074159Z.log
+-rw-r--r--  1 runner runner     1052 Dec  8 18:02 opencode-reinstall-20261125T083604Z.log
+-rw-r--r--  1 runner runner     1132 Dec  8 18:02 opencode-reinstall-20261125T084841Z.log
+-rw-r--r--  1 runner runner     1212 Dec  8 18:02 opencode-reinstall-20261129T071620Z.log
+-rw-r--r--  1 runner runner     1132 Dec  8 18:02 opencode-reinstall-20261129T073319Z.log
+-rw-r--r--  1 runner runner 17470180 Dec  8 18:02 opencode.log
+-rw-r--r--  1 runner runner     6012 Dec  8 18:02 server-side.log
+-rw-r--r--  1 runner runner    79077 Dec  8 18:02 session.md
+-rw-r--r--  1 runner runner        0 Dec  8 18:02 session.md.tmp
+-rw-r--r--  1 runner runner    13253 Dec  8 18:02 target-state.txt
+-rw-r--r--  1 runner runner       65 Dec  8 18:02 targets.sha256
+-rw-r--r--  1 runner runner     3238 Dec  8 18:02 targets.used.txt
+---
+run_id=42837084733
+event=schedule
+timestamp=2026-11-10T14:44:47Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=575c39e0a7294a2ae908629c606dc88d7fb008e1df9a2b9e5c26fcdaeae79c1e
+decision=reset
+---
+run_id=42843791805
+event=workflow_dispatch
+timestamp=2026-11-10T15:24:01Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=42850898064
+event=workflow_dispatch
+timestamp=2026-11-10T16:05:06Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=42920600593
+event=schedule
+timestamp=2026-11-10T23:07:41Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=42968379409
+event=schedule
+timestamp=2026-11-11T05:51:09Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=43034033571
+event=schedule
+timestamp=2026-11-11T14:02:32Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=43127366314
+event=schedule
+timestamp=2026-11-12T00:27:35Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=43492795808
+event=schedule
+timestamp=2026-11-13T19:30:50Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=43564092459
+event=schedule
+timestamp=2026-11-14T05:59:37Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=43599586173
+event=schedule
+timestamp=2026-11-14T13:24:58Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=43647019119
+event=schedule
+timestamp=2026-11-14T22:14:43Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=43683615848
+event=schedule
+timestamp=2026-11-15T06:02:41Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=43814022276
+event=schedule
+timestamp=2026-11-16T06:02:20Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=44040401507
+event=schedule
+timestamp=2026-11-17T07:40:04Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=44172538463
+event=schedule
+timestamp=2026-11-17T20:45:18Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=44389993020
+event=schedule
+timestamp=2026-11-18T20:21:01Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=44476502964
+event=schedule
+timestamp=2026-11-19T07:03:05Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=44608386930
+event=schedule
+timestamp=2026-11-19T20:25:10Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=44691116563
+event=schedule
+timestamp=2026-11-20T06:55:16Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=44693276852
+event=workflow_dispatch
+timestamp=2026-11-20T07:13:16Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=44806658644
+event=schedule
+timestamp=2026-11-20T19:56:27Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=44808958569
+event=workflow_dispatch
+timestamp=2026-11-20T20:11:12Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=44877402800
+event=schedule
+timestamp=2026-11-21T06:50:28Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=44938664076
+event=schedule
+timestamp=2026-11-21T19:01:52Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=44993390446
+event=schedule
+timestamp=2026-11-22T06:22:28Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=45129527345
+event=schedule
+timestamp=2026-11-23T07:14:20Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=45133306377
+event=workflow_dispatch
+timestamp=2026-11-23T07:45:09Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=45291357082
+event=schedule
+timestamp=2026-11-23T23:44:46Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=45366850654
+event=schedule
+timestamp=2026-11-24T09:37:19Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=45573672108
+event=schedule
+timestamp=2026-11-25T08:08:57Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=45578135995
+event=workflow_dispatch
+timestamp=2026-11-25T08:40:02Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=45579991342
+event=workflow_dispatch
+timestamp=2026-11-25T08:52:12Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=45779124357
+event=schedule
+timestamp=2026-11-26T07:57:24Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=45897387792
+event=schedule
+timestamp=2026-11-26T21:20:27Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=45962134367
+event=schedule
+timestamp=2026-11-27T07:58:51Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=46067375410
+event=schedule
+timestamp=2026-11-27T21:00:47Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=46121315468
+event=schedule
+timestamp=2026-11-28T07:28:15Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=46183453273
+event=schedule
+timestamp=2026-11-28T19:53:21Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=46235925453
+event=schedule
+timestamp=2026-11-29T07:00:14Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=46237419180
+event=workflow_dispatch
+timestamp=2026-11-29T07:19:24Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=46238729486
+event=workflow_dispatch
+timestamp=2026-11-29T07:36:25Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=46305977438
+event=schedule
+timestamp=2026-11-29T20:21:15Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=46376498819
+event=schedule
+timestamp=2026-11-30T07:48:27Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=46555693868
+event=schedule
+timestamp=2026-12-01T01:44:46Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=46791459734
+event=schedule
+timestamp=2026-12-02T01:59:06Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=47053654241
+event=schedule
+timestamp=2026-12-03T06:55:16Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=47291525256
+event=schedule
+timestamp=2026-12-04T07:44:21Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=47420814798
+event=schedule
+timestamp=2026-12-04T20:40:38Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=47493487003
+event=schedule
+timestamp=2026-12-05T07:20:36Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=47621161739
+event=schedule
+timestamp=2026-12-06T07:06:33Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=47696767383
+event=schedule
+timestamp=2026-12-06T20:18:35Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=47774058471
+event=schedule
+timestamp=2026-12-07T07:43:43Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=47965297416
+event=schedule
+timestamp=2026-12-08T01:46:30Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+run_id=48125361139
+event=schedule
+timestamp=2026-12-08T18:02:42Z
+target_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+previous_hash=3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+decision=preserved
+---
+---SHA---
+3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+---FINDINGS---
+total 44
+drwxr-xr-x 9 runner runner 4096 Dec  8 18:02 .
+drwxr-xr-x 7 runner runner 4096 Dec  8 18:02 ..
+drwxr-xr-x 3 runner runner 4096 Dec  8 18:02 VULN-20261110-001
+drwxr-xr-x 3 runner runner 4096 Dec  8 18:02 VULN-20261110-002
+drwxr-xr-x 3 runner runner 4096 Dec  8 18:02 VULN-20261110-003
+drwxr-xr-x 3 runner runner 4096 Dec  8 18:02 VULN-20261110-004
+drwxr-xr-x 4 runner runner 4096 Dec  8 18:02 VULN-20261111-001
+drwxr-xr-x 3 runner runner 4096 Dec  8 18:02 VULN-20261114-001
+drwxr-xr-x 3 runner runner 4096 Dec  8 18:02 VULN-20261123-001
+-rw-r--r-- 1 runner runner 4936 Dec  8 18:02 cors-credentialed-reflection.md
+---INVENTORY---
+total 72
+drwxr-xr-x 2 runner runner  4096 Dec  8 18:02 .
+drwxr-xr-x 7 runner runner  4096 Dec  8 18:02 ..
+-rw-r--r-- 1 runner runner 30196 Dec  8 18:02 endpoints.md
+-rw-r--r-- 1 runner runner  8617 Dec  8 18:02 javascript.md
+-rw-r--r-- 1 runner runner   866 Dec  8 18:02 listeners.md
+-rw-r--r-- 1 runner runner 10346 Dec  8 18:02 routes.md
+-rw-r--r-- 1 runner runner   762 Dec  8 18:02 sinks.md
+[0m
+[0m→ [0mRead data/targets.txt
+[0m→ [0mRead result/confirmed-vuln.txt
+[0m→ [0mRead result/scope.md
+[0m
+[0m$ [0mecho "===== SUMMARY HEAD =====" && head -120 result/SUMMARY.md && echo "" && echo "===== PROGRESS HEAD =====" && head -120 result/progress.md
+===== SUMMARY HEAD =====
+# Summary — ui.com bug-bounty run
+
+**Session:** multi-session continuation; latest Session 38 (2026-11-29T20:21Z). Originally Session 3 run 42850898064, started 2026-11-10T16:05:19Z; continued through Session 38.
+**Scope tested:** `account.ui.com` (authenticated as test Account A), `sso.ui.com` APIs, `account.svc.ui.com`
+**Out of scope (observed only):** `*.ubnt.com`, third-party CDNs/analytics/Sentry, other `*.svc.ui.com` services.
+
+## Confirmed findings (all below the high-impact notification bar)
+| ID | Title | Severity | Status |
+|----|-------|----------|--------|
+| VULN-20261110-001 | Unauthenticated email/username existence oracle on `sso.ui.com` | Low | Confirmed — excluded (account-existence oracle per AGENT.md §9) |
+| VULN-20261110-002 | Pre-MFA login response discloses account UUID + MFA metadata | Low | Confirmed — excluded (metadata disclosure) |
+| VULN-20261110-003 | 2FA backup-code re-mint accepts CSRF-shaped request with no re-auth | Informational | Corrected in Session 4 — endpoint returns `499 L2_REQUIRED` at assurance level 1; original test was at L2 |
+| VULN-20261110-004 | Logout CSRF: `GET /api/sso/v1/logout` clears `.ui.com` auth cookies | Low | Confirmed — excluded (logout/DoS only) |
+
+`result/confirmed-vuln.txt`: no entries (no high-impact XSS/CSTI/IDOR/BAC/open-redirect confirmed).
+
+## Unresolved candidates
+- Credentialed CORS reflection on `sso.ui.com` **and `cloudaccess.svc.ui.com`** for any
+  `*.ui.com` Origin (`result/findings/cors-credentialed-reflection.md`). Exploitability
+  requires an attacker-controlled `*.ui.com` origin. Wildcard `*.ui.com` now resolves to
+  CloudFront/S3 serving the fixed "UniFi Site Manager" SPA; no writable bucket,
+  Host-header reflection, or attacker-controlled content was found.
+- `/logout` accepts `GET` and clears `.ui.com` cookies without a CSRF token (VULN-20261110-004).
+- `/reset-password` and `/register` blocked by reCAPTCHA; not bypassed (no brute force attempted per policy).
+
+## Tested surface (highlights)
+- Route inventory (latest): 47 routes = 38 account-ui + 9 www/unifi/activate; 32 done, 15 blocked (`result/progress.md`, `result/testing-inventory.json`).
+- Auth flows: password login, email OTP MFA (rate-limited), pre-MFA session restrictions.
+- Account/security APIs: profile, settings, MFA/backup, sessions, trusted devices, addresses,
+  activity, account chooser, search, email-change, Zendesk tickets.
+- Negative checks: JWT `alg:none` rejected; cross-account deletes 404/no-op; pre-MFA session
+  denied `/user/self/**`; `shopify_login` fixed redirect; `account.svc.ui.com` CORS restricted.
+
+## Notes / limits
+- Watchdog terminates runs after ~2 min without output; checkpoints were written continuously.
+- No mass fuzzing/brute force/DoS per program policy.
+- Test-account credentials and session tokens are not recorded in reports.
+
+## Session 4 additions
+- Logged in as Account A and Account B (isolated browser context); verified cross-account
+  object access returns `404` for addresses, sessions, trusted devices, and MFA authenticators.
+- Verified server-side assurance-level enforcement: level 1 -> `499 L2_REQUIRED` for email
+  change, MFA changes, password/username changes, picture upload, and backup-code minting.
+- Picture upload: SVG rejected (`415`); PNG stored and served as `image/png`; caller-supplied
+  `Content-Type: text/html` is not honored for storage (object `AccessDenied`), so no stored XSS.
+- Password reset is protected by reCAPTCHA + `_ubiquiti_private_key` + `apple_devicecheck_token`;
+  Host-header spoofing is rejected by CloudFront (`403`).
+- Confirmed logout CSRF (VULN-20261110-004) and corrected the backup-code finding.
+- `GET /api/sso/v1/user/{uuid}/roles/beta` is method-gated and rejects mismatched UUIDs (`403`).
+
+## Session 5 additions (2026-11-11T05:51Z, run 42968379409)
+- New in-scope surface tested: `https://www.ui.com/` (marketing microsite). Full
+  source/sink/listener review of its 7 route JS bundles -> no attacker-controlled flow,
+  no in-scope postMessage listener, redirect component consumes static config only.
+  Status Done.
+- Deeper audit of the `account.ui.com` SPA bundle (7.1 MB, hash `29983e5e...855c18a`):
+  - The bundle does contain HTML sinks (prior note was incomplete): 18
+    `dangerouslySetInnerHTML`, of which one is app-level — Zendesk comment `html_body`
+    rendered through `html-react-parser` with no sanitizer lib. Candidate
+    `VULN-20261111-001`, **Unresolved / self-XSS** because comments are own-ticket scoped
+    (cross-account 403). Not added to `confirmed-vuln.txt`.
+  - 4 `message` listeners all validated (Sentry/axios same-window; Megaphone requires
+    same-parent source + https + `AC()` allowlist + Zod schema; MSP IdP requires exact
+    origin). No sink reached.
+  - All external redirect sinks gated by `AC()` (http/https + ui.com/ubnt.com/uisp.com
+    registrable domain). No open redirect.
+- `POST /api/sso/v1/login/email` re-confirmed as an unauthenticated user-existence +
+  login-methods oracle (unknown user -> 400); same excluded class as VULN-20261110-001.
+- CORS suffix-bypass re-test: `https://ui.com.evil.com` / `https://account.ui.com.evil.com`
+  are rejected; only real `*.ui.com` https origins are reflected. Existing CORS
+  observation remains Unresolved (no attacker-controlled `*.ui.com` origin).
+- `result/confirmed-vuln.txt`: still no high-impact entries (no XSS/CSTI/IDOR/BAC/open-redirect
+  confirmed).
+- Route count now 38 (37 account.ui.com + 1 www.ui.com). No high-impact vulnerability found
+  this session; no Discord notification sent (notification bar not met).
+
+## Session 6 additions (2026-11-11T14:02Z, run 43034033571)
+- Exhausted remaining reachable auth edges: login-token API, pre-MFA authorization
+  matrix, cross-account OTP binding, JWT HS256 key confusion, change-email gating,
+  account-deletion L2. All protections held.
+- Zendesk ticket-create rate-limited; comment endpoint still rejects headless
+  reCAPTCHA tokens. No new finding.
+
+## Session 7 additions (2026-11-12T00:28Z, run 43127366314)
+- **VULN-20261111-001 closed as Not Vulnerable**: Zendesk returns user HTML escaped in
+  `html_body` (`&lt;b&gt;`, `&lt;img ...&gt;`), the field the SPA parses; no JS execution.
+- Zendesk: `search_tickets`/`search_ccd` captcha-gated; `requester` mass assignment
+  ignored; ticket-list query-param IDOR ignored.
+- sso re-checks (legal, account-chooser, password-strength, roles, 2FA) negative;
+  `/idp/login-result` requires a server-issued state (`STATE_MISSING`).
+- New in-scope surface: wildcard `*.ui.com` serves the "UniFi Site Manager" SPA.
+  Bundle audit found only a release-notes `dangerouslySetInnerHTML`; no app
+  `innerHTML`/DOM XSS; postMessage bridge validates `.ui.com` origin; no open redirect.
+- **CORS impact demonstrated**: `POST https://cloudaccess.svc.ui.com/create-credentials`
+  mints the session user's AWS STS credentials and credentialed CORS reflects any
+  `*.ui.com` origin (verified in-browser from `https://evil.ui.com`). Still Unresolved
+  because no attacker-controlled `*.ui.com` content was found; not a confirmed-vuln
+  class. See `findings/cors-credentialed-reflection.md`.
+- `confirmed-vuln.txt` unchanged (no XSS/CSTI/IDOR/BAC/open-redirect); no Discord
+  notification sent.
+
+## Session 8 additions (2026-11-13T19:31Z, run 43492795808)
+- Probed the previously untested passwordless API:
+  `POST /api/sso/v1/passwordless/options` (`{user}` required) and
+  `POST /api/sso/v1/passwordless/login` (credential payload required). Both returned
+  `429 RATE_LIMITED` (`retry_after:0`) with valid bodies; no bypass per policy.
+  No SPA call site (config-only). Blocked.
+- `account.svc.ui.com` Zendesk proxy rejects unauthenticated requests (`401`); path
+  traversal/encoding variants gave no auth bypass (`400`/`404`/`401`).
+- `GET /api/sso/v1/legal` is paramless (no reflection).
+- Read-only observations: `account-cdn.svc.ui.com` bucket not listable (`403
+  AccessDenied`); `secure-uploads.ui.com` is a SendSafely instance (third-party).
+  Both recorded as out-of-scope/observed only.
+- CORS observation unchanged; no attacker-controlled `*.ui.com` content found.
+- `confirmed-vuln.txt` unchanged (no XSS/CSTI/IDOR/BAC/open-redirect); no Discord
+  notification sent.
+
+## Session 10 additions (2026-11-14T13:45Z, run 43599586173)
+- No new confirmed high-impact vulnerability; `confirmed-vuln.txt` unchanged.
+- New Unresolved candidate **VULN-20261114-001**: the Site Manager invite deep links
+
+===== PROGRESS HEAD =====
+# Route Testing Progress — account.ui.com
+
+- Total UI routes discovered: 37
+- Fully tested: 22
+- Partially tested: 0
+- Blocked: 15 (missing billing customer/org, emailed token, attestation/passkey,
+  or server-issued state; see `result/inventory/routes.md`)
+- All-scope `testing-inventory.json`: 57 routes = 39 `account.ui.com` + 15
+  `www.ui.com`/`unifi.ui.com`/`activate.ui.com` + 3 legacy www data-request routes; 42 done / 15 blocked (Session 31).
+
+Session 3 run: 42850898064, started 2026-11-10T16:05:19Z.
+Session 4 run: 42920600593, started 2026-11-10T23:09:28Z (scheduled, resume/preserved).
+
+## Fully tested
+- `/login` — email + password works; `POST /api/sso/v1/login` `{user,password}` → `499 required:2fa`; rate limiting (`429`) observed. Pre-MFA response leaks account UUID + MFA metadata (VULN-20261110-002).
+- `/login/mfa` — email OTP accepted by `POST /api/sso/v1/login/2fa` `{token}`; wrong tokens `403 INVALID_CREDENTIAL`; throttled after ~7 attempts (`429`, `retry_after`). No practical brute force.
+- `/reset-password` — send-reset requires reCAPTCHA (`CHALLENGE_RECAPTCHA_TOKEN_REQUIRED`). Blocked.
+- `/reset-password/password-reset-uuid/:uuid` — confirm is `PUT /api/sso/v1/verify/password/{uuid}` `{password}`; user UUID is NOT the path token (404). Needs emailed reset id.
+- `/account` — `GET/PUT /api/sso/v1/user/self`; mass-assignment of `role/roles/is_admin/permissions/accounts` ignored; `email` change rejected.
+- `/security` — MFA list, sessions, trusted devices, addresses; cross-account ids protected (404/405/no-op). Backup-code re-mint endpoint tested (VULN-20261110-003).
+- `/requests` — Zendesk ticket list/create; own tickets only.
+- `/requests/:ticketId` — cross-account comments `403 FORBIDDEN`; comment write requires `x-captcha-token`.
+- `/login/change-email` — legacy change-email is `/user/self` scoped; `/legacy/.../email/send` → `403 AUTHENTICATION_FAILED`; modern `/email/verify/send` validates uniqueness.
+- `/search` (API) — unauthenticated account existence oracle on `/api/sso/v1/search/email|username` (VULN-20261110-001).
+
+## Partially tested / blocked
+- `/register` — `POST /api/sso/v2/users` → `403 CHALLENGE_RECAPTCHA_TOKEN_REQUIRED`.
+- `/billing` (+ `/invoices`, `/payments`, `/subscriptions`) — no billing customer/orgs; `404 Customer not found` / `[]`.
+
+## Pending
+See `result/inventory/routes.md`. Remaining: `/profile` (redirects to `/account`),
+`/security/suspicious/confirm`, `/switch`, `/logout`, `/idp/login-result`,
+`/msp/idp/setup-result`, `/activate`, `/login/trust-device`, `/login/create-passkey`,
+`/verify*`, support forms, backups.
+
+## Candidate / confirmed-low issues
+- `sso.ui.com` reflects any `*.ui.com` Origin with `Access-Control-Allow-Credentials: true`
+  (needs an attacker-controlled `*.ui.com` origin). `result/findings/cors-credentialed-reflection.md`.
+- VULN-20261110-001 — unauthenticated email/username existence oracle (Low, excluded from confirmed-vuln).
+- VULN-20261110-002 — pre-MFA login response leaks account UUID/MFA metadata (Low, excluded).
+- VULN-20261110-003 — 2FA backup-code re-mint, CSRF-shaped simple request, no re-auth (Low, excluded).
+
+## No confirmed high-impact vulnerability this session
+JWT `alg:none` forgery rejected; pre-MFA session cannot reach `/user/self/**`;
+`shopify_login` redirects to a fixed host; CORS only reflects `*.ui.com`.
+
+## Session 4 (2026-11-10T23:09Z) — completed checks
+
+### Newly completed routes
+- `/login/trust-device` — `POST /api/sso/v1/user/self/device {device_id}` -> `204`; UI trust flow after MFA; trusted-session TTL 31536000s.
+- `/verify` and `/verify/verification-code/:uuid` — auth redirects to `/`; `PUT .../verification-code/{uuid}` -> `404` for user UUID, zero UUID, and `1`; token is the emailed request id, not the user UUID.
+- `/security/suspicious/confirm` — inspect/confirm require the emailed `confirm_token` field (a wrong `token` body fails validation); decisions are validated; tokens are unguessable.
+- `/switch` — logout + `login_hint`; `redirect` validated by `AC()` (http/https, registrable domain in `ui.com`/`ubnt.com`/`uisp.com`); no arbitrary external open redirect.
+- `/activate` — client-side `window.location.replace(activate.ui.com)`; no user-controlled sink.
+- `/logout` — `GET` (and `POST`) `/api/sso/v1/logout` clears `.ui.com` auth cookies with no CSRF token. New low finding VULN-20261110-004.
+- `/msp/idp/setup-result` — `postMessage` uses `targetOrigin = window.location.origin`; safe.
+- `/supportform`, `/supportform-umr`, `/mysupport` resolve to `/requests`; `/supportform-uisp` is an external UISP support link.
+- `/backups` — `cloudaccess.svc.ui.com` hosts/backups empty for the test account.
+
+### Additional negative results / protections confirmed
+- Assurance levels: `GET/POST/DELETE /api/sso/v1/user/self/login/level`; L2 lasts 1800s. Level 1 -> `499 L2_REQUIRED` for email change, add email authenticator, password/username change, picture upload, and backup-code minting.
+- Cross-account object access (A objects from B): addresses `PUT/DELETE`, session delete, trusted-device delete, MFA delete/send all `404` (ownership checks hold).
+- `/api/sso/v1/user/{uuid}/roles/beta` -> `403 "mismatching UUID"` when the path UUID is not the session user.
+- `/api/sso/v1/user/self/activity` ignores a `uuid` query parameter (self-scoped).
+- Picture upload: SVG -> `415`; raw PNG -> stored at `account-cdn.svc.ui.com/<uuid>` and served `image/png`; a PNG body with `Content-Type: text/html|text/plain` returns a URL but the object is `AccessDenied` (no content-type control, no stored XSS).
+- `POST /api/sso/v1/mfa/webauthn/options` -> `404 "User or verified keys not found"` (no passkeys); registration not reachable.
+- Password reset: server requires `_ubiquiti_private_key`, `captcha`, and `apple_devicecheck_token`; invalid captcha -> `403`; spoofed `Host` -> CloudFront `403`.
+- CORS: `cloudaccess.svc.ui.com` also reflects any `*.ui.com` Origin with credentials and allows write methods; wildcard `*.ui.com` serves the fixed "UniFi Site Manager" SPA from S3 (no writable path / Host reflection). Impact still unresolved.
+
+### Correction
+- VULN-20261110-003 (backup-code re-mint) is not reproducible at assurance level 1 (`499 L2_REQUIRED`); the original test was at L2. Report updated; severity Informational.
+
+### Additional observations (not findings)
+- `account.ui.com` CSP: `frame-ancestors 'self' *.ui.com uic.uidev.tools *.uic.uidev.tools`
+  (third-party `uidev.tools` namespace is trusted for framing) alongside
+  `X-Frame-Options: SAMEORIGIN`. `uic.uidev.tools` and arbitrary subdomains resolve to
+  CloudFront but return `403` with no served content, so no clickjacking PoC was possible.
+- `script-src` allows `*.ui.com`/`*.ubnt.com` plus `'unsafe-inline'`; wildcard `*.ui.com`
+  serves a fixed SPA, so this is only exploitable with an injection on some `ui.com` host.
+
+## Session 5 (2026-11-11T05:51Z, run 42968379409) — www.ui.com + deeper bundle audit
+
+- Total UI routes discovered across both apps: 38 (37 account + 1 www home).
+- Fully tested this session: `https://www.ui.com/` (client-side) and a full-bundle sink
+  re-audit of the `account.ui.com` SPA. No new high-impact vulnerability.
+- `www.ui.com` (marketing microsite): no URL/query-driven DOM source, no external
+  redirect sink (only static-config `vg`), `dangerouslySetInnerHTML` uses bundled i18n
+  strings, no in-scope postMessage listener. Status: Done.
+- account.ui.com bundle (SHA256 `29983e5e...855c18a`): 7.1 MB single bundle.
+  - 18 `dangerouslySetInnerHTML`: 17 React/Radix/attribute internals + 1 app-level
+    Zendesk `html_body` renderer (`WLt`, ~offset 6404335) via `html-react-parser`.
+  - No DOMPurify/sanitize-html/xss library present -> candidate VULN-20261111-001,
+    Unresolved/self-XSS (comments are own-ticket scoped; cross-account 403).
+  - 4 `message` listeners: Sentry (same-window), axios (same-window), Megaphone
+    (`source===parent` + `https` + `AC()` allowlist + Zod schema), MSP IdP (exact origin).
+  - All `location.href/replace/assign` redirect sinks gated by `AC()` (http/https +
+    registrable domain in ui.com/ubnt.com/uisp.com). No open redirect.
+- Re-confirmed `POST /api/sso/v1/login/email` is an unauthenticated
+  `user_exists` + `login_methods` oracle (unknown user -> 400). Same excluded class as
+  VULN-20261110-001.
+- Re-tested CORS origin matcher for suffix bypass: `https://ui.com.evil.com` and
+  `https://account.ui.com.evil.com` are rejected; only real `*.ui.com` https origins
+  are reflected. No escalation of the existing CORS observation.
+
+### Route completion status (this session)
+- `/` on `www.ui.com` — client-side Done; server-side no new in-scope API — Done.
+- `account.ui.com` — remains as prior sessions (21 done, partial/blocked unchanged);
+  this session added the deep JS audit rather than re-visiting already-tested routes.
+
+## Session 6 (2026-11-11T14:02Z, run 43034033571) — targeted auth/rate-limit checks
+
+No new confirmed high-impact vulnerability. `confirmed-vuln.txt` unchanged.
+
+### Newly tested / resolved
+- Login-token flow: `POST /api/sso/v1/user/self/token/setup|login` require `{token}`;
+  random/known-invalid values -> `404`; unauthenticated -> `401`. No call sites in the
+  SPA bundle beyond config. Not reproducible without a valid external login token.
+- Change-email flow: route/UI gated by pre-MFA `user.email_changeable`, which is absent
+  for A/B (both verified). Pre-MFA `UBIC_2FA` request -> `403 PERMISSION_DENIED`;
+  authenticated request -> `403 AUTHENTICATION_FAILED` even at L2 and with the correct
+[0m
+[0m$ [0mecho "===== FINDINGS TREE =====" && find result/findings -type f | sort && echo "" && echo "===== OUT-OF-SCOPE HEAD =====" && head -60 result/out-of-scope.txt && echo "" && echo "===== UNRESOLVED HEAD =====" && head -60 result/unresolved.md
+===== FINDINGS TREE =====
+result/findings/VULN-20261110-001/evidence/enumeration.txt
+result/findings/VULN-20261110-001/report.md
+result/findings/VULN-20261110-002/evidence/pre-mfa-login-response.txt
+result/findings/VULN-20261110-002/report.md
+result/findings/VULN-20261110-003/evidence/backup-remint.txt
+result/findings/VULN-20261110-003/report.md
+result/findings/VULN-20261110-004/evidence/logout-get.txt
+result/findings/VULN-20261110-004/report.md
+result/findings/VULN-20261111-001/evidence/01-zendesk-html-render.txt
+result/findings/VULN-20261111-001/evidence/02-ac-redirect-allowlist.txt
+result/findings/VULN-20261111-001/evidence/zendesk-html-escaping.json
+result/findings/VULN-20261111-001/payloads/README.md
+result/findings/VULN-20261111-001/report.md
+result/findings/VULN-20261114-001/evidence/confirm-invitation-code.txt
+result/findings/VULN-20261114-001/evidence/confirm-invitation-probe.txt
+result/findings/VULN-20261114-001/evidence/deeplink-role-source.txt
+result/findings/VULN-20261114-001/report.md
+result/findings/VULN-20261123-001/evidence/picture-unauth.txt
+result/findings/VULN-20261123-001/report.md
+result/findings/cors-credentialed-reflection.md
+
+===== OUT-OF-SCOPE HEAD =====
+# Out-of-scope assets observed (not tested)
+
+This file records assets discovered during in-scope testing that were NOT tested, per
+AGENT.md §2/§6. Scope is the ui.com domain and its explicitly approved components
+(ui.com, www.ui.com, account.ui.com, sso.ui.com, account.svc.ui.com,
+cloudaccess.svc.ui.com). Everything below is either a different registrable domain or a
+third-party service.
+
+## Third-party origins loaded by www.ui.com / account.ui.com
+- cdn.cookielaw.org, geolocation.onetrust.com (OneTrust consent)
+- www.googletagmanager.com, www.google-analytics.com (GTM/GA)
+- static.hotjar.com (Hotjar)
+- dev.visualwebsiteoptimizer.com (VWO)
+- www.redditstatic.com, pixel-config.reddit.com, alb.reddit.com (Reddit pixel)
+- js.stripe.com, m.stripe.network (Stripe)
+- static.ada.support (Ada chat)
+- images.svc.ui.com (image CDN; only static images requested)
+
+## Other ui.com infrastructure (not in the approved component list)
+- `*.svc.ui.com` services other than account.svc/cloudaccess.svc, e.g.
+  fabric.svc, billing.svc, enterprise.svc, lte-api.svc, u5g-api.svc, megaphone.svc,
+  geo.svc, images.svc, direct.svc, feedback.svc, account-cdn.svc
+- `*.store.ui.com` / `store.ui.com` (Shopify storefront; separate commerce system)
+- `*.ubnt.com`, `uisp.com`, `amplifi.com`, `unifi.com` and other non-ui.com domains
+- 1,569 `ui.com` subdomains from certificate-transparency enumeration, dominated by
+  `<uuid>.unifi-hosting[.stg|.dev].ui.com`. Passive enumeration only; no DNS brute force
+  or host probing was performed (would be broad/out-of-scope and risk disruptive testing).
+
+### Session 25 — `ui.com` hosts observed via passive recon (NOT in approved list; not tested)
+- `blog.ui.com` and `*.blog.ui.com` (Next.js/Vite blogs; wildcard TLS cert fails for
+  arbitrary labels), `community.ui.com` (Vite SPA), `design.ui.com` (SPA), `mobility.ui.com`,
+  `help.ui.com` / `*.help.ui.com` (Zendesk), `api.ui.com`, `billing-admin.ui.com`,
+  `alpha.ui.com`, and other `<sub>.ui.com` labels returned by hackertarget/rapiddns/bundle refs.
+  These are outside the explicitly approved component list; only read-only HTTP/DNS was used
+  to classify them (no auth, no writes, no fuzzing). No dangling/claimable CNAME was found
+  (JFrog `artifacts`, Zendesk `help`, SendSafely `secure-uploads`, Statuspage `status`,
+  CloudFront `unifi`).
+
+## Notes
+- The existing `sso.ui.com` credentialed-CORS observation would only become exploitable
+  if an attacker could control content on some `*.ui.com` origin. No such origin was
+  found; wildcard `*.ui.com` serves a fixed SPA. See
+  `result/findings/cors-credentialed-reflection.md`.
+
+### Session 28 — `ui.com` hosts observed via passive recon (NOT tested; not in approved list)
+- Newly observed non-approved labels: `alpha.ui.com`, `*.uid.alpha.ui.com`
+  (`api-gw`, `api-gw3`, `cloud`, `core-config-*`, `config-*`, `login`, `portal`),
+  `billing-admin.ui.com`, `accout.ui.com` (typo), `airlink-be.ui.com`,
+  `cell0.ui.com`–`cell3.ui.com`, `chakra.ui.com`, `2funifi.ui.com`, `callhome.ui.com`,
+  `brand-trust.ui.com`. Only DNS/HTTP classification performed; no auth, no writes.
+- `images.svc.ui.com` image proxy (used by www `<img>` via `?u=<https://ui.com/...>`)
+  is a `*.svc` host outside the approved component list; not tested.
+- CNAME survey of 50 hosts: all point to owned AWS ELB / CloudFront / JFrog; no
+  dangling/claimable target found.
+
+### Session 29 — CT recon `*.ui.com` (observed only; NOT tested)
+- `crt.sh?q=%.ui.com` returned 1,569 names (393 non-UUID). Most are per-tenant
+  `<uuid>.unifi-hosting[.dev|.stg].ui.com` wildcard hosts (CloudFront) — not claimable.
+- Non-approved hosts observed and classified read-only: `dev-store.ui.com` ->
+  `ubnt-dev.myshopify.com` (live, password-protected Shopify store), `training.ui.com`
+
+===== UNRESOLVED HEAD =====
+# Unresolved items
+
+## 1. Credentialed CORS on sso.ui.com / cloudaccess.svc.ui.com
+- `sso.ui.com` reflects any `https://*.ui.com` Origin with
+  `Access-Control-Allow-Credentials: true`; preflight allows write methods.
+- Session 5 re-test: `https://ui.com.evil.com`, `https://account.ui.com.evil.com`,
+  `https://notui.com`, `http://evil.ui.com`, and `null` are all rejected. Only real
+  `*.ui.com` https origins are reflected.
+- Exploitability still requires an attacker-controlled `*.ui.com` origin (stored
+  HTML/JS, writable bucket, or subdomain takeover). Wildcard `*.ui.com` currently
+  serves a fixed SPA. No such origin found.
+- Session 16 adds the unauthenticated `POST /api/sso/v1/address/validator` to the
+  same reflection set (OPTIONS/preflight reflects any `https://*.ui.com` Origin
+  with credentials); still needs an attacker-controlled `*.ui.com` origin.
+- Session 22 re-confirmed the reflection (`https://evil.ui.com`, `https://ui.com`,
+  `https://a.b.ui.com` -> `ACAC:true`; `http`, `evilui.com`, `ui.com.evil.com`,
+  trailing-dot, `:8443`, `null`, non-`ui.com` rejected) and surveyed 21 non-`svc`
+  `*.ui.com` CNAMEs (`ir`->investis, `secure-uploads`->SendSafely, `status`->Statuspage,
+  `unifi.dev/stg`->CloudFront 403, `unifi.df` no record). Still no attacker-controlled
+  `*.ui.com` origin.
+- Detail: `result/findings/cors-credentialed-reflection.md`.
+- Session 25: passive recon (94 hosts) again found no dangling/claimable `*.ui.com`
+  CNAME (JFrog `artifacts`, Zendesk `help`, SendSafely `secure-uploads`, Statuspage
+  `status`, CloudFront `unifi` all owned). Non-approved hosts (`blog/community/design/
+  mobility/help.ui.com`) were only read/classified and are recorded in
+  `out-of-scope.txt`. The CORS item therefore remains **blocked**, not exploitable.
+
+## 2. Zendesk comment HTML renderer (VULN-20261111-001)
+- `account.ui.com` renders Zendesk `html_body` via `html-react-parser` with no
+  client-side sanitizer.
+- Cross-account comment access is 403 and tickets are own-scoped, so only self-XSS was
+  reachable. Server-side (Zendesk) sanitization was not bypass-tested.
+- Detail: `result/findings/VULN-20261111-001/report.md`.
+
+## 3. Authenticated-only routes with no test data
+- Billing / invoices / payments / subscriptions were revisited at L2 in Session 12:
+  the UI loads, but `billing.svc.ui.com` returns `404 Customer not found` and that
+  host is outside the approved component list, so only UI-observed calls were made.
+  `/invoices`, `/payments`, `/subscriptions` redirect to `/billing`.
+- MSP IdP and passkey routes remain blocked: no MSP membership, no registered
+  passkeys.
+
+## 4. Account creation
+- `POST /api/sso/v2/users` requires a reCAPTCHA token; the two test accounts in
+  `creds/test-account.txt` were used instead. No brute force attempted (policy).
+
+## 5. Passwordless login API (Session 8)
+- `POST /api/sso/v1/passwordless/options` (`{user}`) and
+  `POST /api/sso/v1/passwordless/login` (credential payload) exist and validate input,
+  but both returned `429 RATE_LIMITED` (`retry_after:0`) with schema-valid bodies.
+- No call site in the SPA bundle (config-only). Not retried repeatedly to respect the
+  documented login rate limits; flow remains untested.
+
+## 6. Invite deep-link `role` forwarded to confirm-invitation (VULN-20261114-001)
+- `/invite/:verificationToken?/:hostId?` and `/invite-network-server/...` read `?role=`
+  (parser allows `admin`|`owner`) and send `{deviceId,verificationToken,role}` to
+  `POST https://cloudaccess.svc.ui.com/confirm-invitation`.
+- If the server uses this client value instead of the role stored on the invitation,
+  an invitee can escalate to `owner`. Unverified: test accounts have no pending
+  invitation and creating a console/invitation is outside policy. Bogus-device probes
+[0m
+[0m$ [0mecho "=== TOOLS ==="; for t in opencode curl git node npx python3 google-chrome-stable google-chrome chromium chromium-browser; do printf "%-22s " "$t"; command -v "$t" || echo "MISSING"; done; echo; echo "=== opencode.json ==="; cat opencode.json; echo; echo "=== cmd.txt ==="; cat tools/cmd.txt; echo; echo "=== SUMMARY TAIL ==="; tail -140 result/SUMMARY.md
+=== TOOLS ===
+opencode               /home/runner/.opencode/bin/opencode
+curl                   /usr/bin/curl
+git                    /usr/bin/git
+node                   /opt/hostedtoolcache/node/22.23.5/x64/bin/node
+npx                    /opt/hostedtoolcache/node/22.23.5/x64/bin/npx
+python3                /usr/bin/python3
+google-chrome-stable   /usr/bin/google-chrome-stable
+google-chrome          /usr/bin/google-chrome
+chromium               /usr/bin/chromium
+chromium-browser       /usr/bin/chromium-browser
+
+=== opencode.json ===
+{
+  "$schema": "https://opencode.ai/config.json",
+  "autoupdate": false,
+  "permission": "allow",
+  "share": "disabled",
+  "mcp": {
+    "chrome-devtools": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "chrome-devtools-mcp@latest",
+        "--browser-url=http://127.0.0.1:9222"
+      ]
+    }
+  }
+}
+
+=== cmd.txt ===
+opencode run --model opencode/deepseek-v4.1-flash-free "Read \`skills/AGENT.md\` and follow all instructions exactly."
+
+=== SUMMARY TAIL ===
+  notification. Evidence:
+  `result/server-side/account.ui.com/traffic/session44-endpoints.txt`.
+
+## Session 45 (2026-12-05T07:21Z; continuation, decision=preserved)
+- **Builds:** `account.ui.com` `assets/index-D2KefnwA.js` sha256
+  `5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea` (identical to
+  S43/S44). `www.ui.com` new Turbopack deploy `dpl=7a3f0ac4aff10d9b7ae2fc06643f767b59fdb18c`;
+  all 36 initial chunk filenames rotated (full rebuild). 18 served chunks audited:
+  `dangerouslySetInnerHTML`/`innerHTML` are React/axios internals only; no app-level
+  source→sink, no server action, only `/api/sso/v1/user/self` (text render). Same model.
+  The other 18 referenced chunks returned CloudFront 404 (partial deploy propagation).
+- **Fresh Account A email-OTP login succeeded** (password → `499` → maildrop OTP →
+  `/login/2fa` 200 → `UBIC_AUTH`); `/user/self` 200.
+- **Zendesk search endpoints** (`/zendesk/search_tickets`, `/zendesk/search_ccd`) are
+  reachable but reCAPTCHA-gated (`400 BAD_REQUEST "reCAPTCHA token was not provided"`);
+  no captcha bypass attempted → **Unresolved** (no practical route).
+- **Zendesk lists requester-scoped:** open `[]`, closed = A's own test ticket,
+  ccd `[]`, `/zendesk/user` = A's own. No cross-tenant data.
+- **Stored-XSS renderer:** only Zendesk-escaped `html_body` is passed to
+  `html-react-parser`; ticket `description` is not parsed. **Not Vulnerable**
+  (consistent with VULN-20261111-001).
+- **Message listeners safe:** `mz` = `event.source===window.parent` + `dF` (https +
+  registrable domain allowlist) + Zod; IdP listener = exact `window.location.origin`.
+  Any exploit still needs an attacker-controlled `https://*.ui.com` origin (none found).
+- Route ledger unchanged: **64 inventory routes (49 done / 14 blocked / 1 removed)**.
+  No new confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord
+  notification. Evidence:
+  `result/server-side/account.ui.com/traffic/session45-checks.txt`,
+  `result/server-side/account.ui.com/session45-ledger.md`,
+  `result/client-side/www.ui.com/traffic/session45-rebuild.txt`.
+
+## Session 46 (2026-12-06T07:07Z; continuation, decision=preserved)
+- **Build delta: none vs S45.** `account.ui.com` `assets/index-D2KefnwA.js` sha256
+  `5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea`; `www.ui.com`
+  and `ui.com` serve `dpl=7a3f0ac4aff10d9b7ae2fc06643f767b59fdb18c`. No new code.
+- **Surface re-diff:** 119 API literals and 39 `path:` route literals from the
+  current bundle all resolve to existing ledger entries. Only unmapped path
+  `/api/sso/v1/verify/verification-code` is served by out-of-scope `sso.ubnt.com`
+  (404 on sso.ui.com). No new in-scope route/endpoint/sink/listener.
+- **Registration captcha probe:** `POST https://sso.ui.com/api/sso/v2/users` with
+  the current body shape (`captcha`,`site_key`,`email`,`username`,`password`,
+  `curr_*_rev`,`newsletter`) and empty captcha -> `403 {"detail":"invalid captcha",
+  "error":"PERMISSION_DENIED"}`. reCAPTCHA is enforced before account creation; no
+  bypass, no account created. Not Vulnerable (captcha holds, no brute force).
+- Route ledger: **72 inventory routes (57 done / 14 blocked / 1 removed)**. No new
+  confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord
+  notification. Evidence:
+  `result/server-side/account.ui.com/traffic/session46-recon-probe.txt`.
+
+## Session 47 (2026-12-06T20:19Z; continuation, decision=preserved)
+- **Build delta:** `account.ui.com` `assets/index-D2KefnwA.js` sha256
+  `5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea` (identical to
+  S43-S46). `www.ui.com` and `ui.com` rotated to new deploy
+  `dpl=ad776059c078b388fc6517040b6e7ec19dd4320b` (prev S45/S46 `7a3f0ac4…`); all 36
+  initial Turbopack chunk filenames new.
+- **New www deploy audited (36/36 chunks served):** sink counts
+  dangerouslySetInnerHTML 28 / innerHTML 11 / outerHTML,insertAdjacentHTML,
+  document.write,eval,Function,srcdoc = 0. Every dynamic HTML argument is a static
+  i18n/content prop or React/axe/Emotion internals; no location, URLSearchParams,
+  postMessage, storage, or API-user-data source reaches a sink. App API literals
+  remain `/api/geo-ip` (301 to out-of-scope store) and `/api/sso/v1/user/self`.
+- **Bounded reflection/redirect screen (48 probes, 8 routes x 6 params):** no
+  Location headers; only `/training/become-trainer` echoes the alphanumeric marker,
+  and an HTML-breaking payload is percent-encoded inside the Next.js RSC flight
+  payload (`%22%3E%3C%5C%2Fscript...`), no breakout. Not Vulnerable.
+- **Fresh Account A login succeeded** (499 -> maildrop OTP -> `/login/2fa` 200 ->
+  UBIC_AUTH; `/user/self` 200). Test account still has no billing customer/org/
+  subscription, so billing/invoice/payment/subscription routes stay Blocked
+  (out-of-scope `billing.svc.ui.com` data); captcha/emailed-token routes unchanged.
+- Route ledger: **72 inventory routes (57 done / 14 blocked / 1 removed)**. No new
+  confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord
+  notification. Evidence:
+  `result/client-side/www.ui.com/traffic/session47-rebuild.txt`.
+
+## Session 48 (2026-12-07T07:50Z; continuation, decision=preserved)
+- **Build delta: none.** `account.ui.com` `assets/index-D2KefnwA.js` sha256
+  `5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea` (identical
+  S43-S47). `www.ui.com`/`ui.com` reverted to `dpl=7a3f0ac4aff10d9b7ae2fc06643f767b59fdb18c`
+  (already audited S45/S46). Re-derived bundle surface: 104 `/api` literals and 42
+  `path:` literals, all mapping to existing ledger entries or out-of-scope `*.svc`
+  hosts. No new in-scope route/endpoint/sink/listener.
+- Fresh Account A email-OTP login (`499` -> maildrop OTP -> `/login/2fa` 200 ->
+  `UBIC_AUTH`); `/user/self` 200.
+- **Zendesk create/update mass-assignment gap CLOSED (Not Vulnerable):**
+  - `POST account.svc /zendesk/ticket` with the correct body shape plus
+    `status:"solved"`, `priority:"urgent"`, `assignee_id:1`, `organization_id:1`,
+    `group_id:1`, `requester_id:A` -> `201` ticket `6209724`, but persisted
+    `status:"new"`, `priority:"low"`, `organization_id:null`, `assignee_id:null`,
+    `requester_id:A`. Only subject/comment/tags applied. Resolves the S34
+    rate-limited Unresolved item.
+  - New generic `PUT account.svc /zendesk/ticket/{id}` (not used by SPA) exists but
+    ignores `status`/`priority`/`assignee_id`/`organization_id`/`group_id`/
+    `requester_id`; only `subject` persists. `PATCH`/`POST` -> `404`.
+  - Cross-account `PUT`/`GET /zendesk/ticket/{B-id}` -> `403`/`404`; `GET comments`
+    -> `403`. Ownership enforced.
+  - Cleanup: created ticket `6209724` closed (200); no cross-account state altered.
+- Route ledger unchanged: **72 inventory routes (57 done / 14 blocked / 1 removed)**.
+  No new confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord
+  notification. Evidence:
+  `result/server-side/account.ui.com/traffic/session48-zendesk-massassign.txt`,
+  `result/server-side/account.ui.com/session48-ledger.md`.
+
+## Session 49 (2026-12-08T01:47Z; continuation, decision=preserved)
+- **Build delta:** `account.ui.com` `assets/index-D2KefnwA.js` sha256
+  `5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea` (identical
+  S43-S48). `www.ui.com`/`ui.com` moved to **new, not-previously-audited** deploy
+  `dpl=4d3bc89451fb11d0c58f192c16825aaf24bc96d7` (and route navigation served
+  `dpl=e8a6a58…`; same chunks = same content). All 36 initial Turbopack chunks
+  fetched 200 and hashed; 4 additional lazy route chunks
+  (`2mfcc1eg…`, `2qanuf2…`, `3acl1w…`, `0e6ikhb…`) were captured from the live
+  `/download/unifi/download-started` route.
+- **New-deploy audit (no new surface):** exact skill sink regexes on the new
+  chunks → `dangerouslySetInnerHTML` 13, dynamic `location.assign/replace` 4,
+  `location.href=` 1, `createElement(script)` 2, `innerHTML` 4. Every
+  `__html` argument is static CSS (Emotion/styled/Radix/Next rootHtml) or static
+  CMS/i18n content. API literals remain only `/api/geo-ip` (301) and
+  `/api/sso/v1/user/self`; no server actions (`createServerReference`=0).
+- **`?link=` allowlist re-confirmed on new build (safe):** runtime validator is
+  `decodeURIComponent` → `URL.canParse` → `"https:"===protocol &&
+  ["dl.ubnt.com","dl.ui.com","fw-download.ubnt.com"].includes(url.hostname)`
+  (exact hostname). `javascript:` payload stripped (title unchanged),
+  `https://example.com/` stripped (no navigation); only exact allowlisted hosts
+  pass. `https://dl.ui.com/foo.bin` navigated to `dl.ui.com` which itself 302s to
+  `techspecs.ui.com` (dl host default, not www-controlled).
+- **Bounded reflection/redirect screen on new build** (8 routes × 8 params = 64):
+  only `/training/become-trainer` echoes the marker, inside the Next.js RSC
+  flight payload; breakout payload `"><\/script><b>…` is percent-encoded
+  (`%22 %3C %5C %2F`), no `</script>`/`<b>` breakout. `/contact` 301 preserves
+  the query on a same-site trailing-slash redirect; `/support` 301s to fixed
+  `help.ubnt.com`. No open redirect.
+- **Sitemap route screen** (82 URLs × 2 probes = 164 GETs, current deploy): 0 external
+  `Location` headers. Marker echo only on legacy Django microsite / static RSC routes;
+  structural payload `"><svg/onload=…>` is percent-encoded into `og:url`, no raw
+  `<svg`. Not Vulnerable.
+- Route ledger unchanged: **72 inventory routes (57 done / 14 blocked / 1 removed)**.
+  No new confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord
+  notification. Evidence:
+  `result/client-side/www.ui.com/traffic/session49-rebuild.txt`,
+  `result/client-side/www.ui.com/traffic/session49-www-chunk-hashes.txt`,
+  `result/client-side/www.ui.com/traffic/session49-routes-screen.txt`.
+[0m
+[0m$ [0mecho "=== SESSION META TAIL ==="; tail -60 result/logs/session.md; echo; echo "=== LATEST OPENCODE LOG FILES ==="; ls -lat result/logs/opencode/ | head -20; echo; echo "=== agent-exit-code ==="; cat result/logs/agent-exit-code.txt; echo; echo "=== watchdog ==="; cat result/logs/agent-watchdog.txt
+=== SESSION META TAIL ===
+
+## Session 46 — 2026-12-06T07:07Z
+- Agent: opencode (deepseek-v4.1-flash-free), Chrome DevTools MCP (Chrome/158.0.8127.107).
+- Run: continuation, decision=preserved (target_hash 3353d9c6... unchanged).
+- Build check: **unchanged vs S45**. account.ui.com `assets/index-D2KefnwA.js`
+  sha256 `5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea`;
+  www.ui.com/ui.com deploy `dpl=7a3f0ac4aff10d9b7ae2fc06643f767b59fdb18c`.
+- In-scope surface diff: 119 API literals and 39 route literals from the current
+  bundle all map to existing ledger entries. Only uncovered path is
+  `/api/sso/v1/verify/verification-code`, served (per S32) by out-of-scope
+  `sso.ubnt.com`; 404 on sso.ui.com. No new route/endpoint.
+- Registration probe (operator account-creation request): `POST /api/sso/v2/users`
+  with the current body shape and empty captcha -> `403 {"detail":"invalid captcha"}`
+  (`/api/sso/v1/legal` revs fetched). reCAPTCHA is enforced before account creation;
+  no bypass, no account created. Not Vulnerable (captcha holds).
+- No new confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord
+  notification. Evidence: `result/server-side/account.ui.com/traffic/session46-recon-probe.txt`.
+== session end 2026-12-06T07:20:00Z ==
+
+## Session 47 — 2026-12-06T20:19Z
+- Agent: opencode (deepseek-v4.1-flash-free), Chrome DevTools MCP (Chrome/158.0.8127.107).
+- Run: continuation, decision=preserved (target_hash 3353d9c6... unchanged).
+- Build check: account.ui.com `assets/index-D2KefnwA.js` sha256
+  `5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea` (identical to S43-S46).
+  www.ui.com/ui.com ROTATED to new deploy `dpl=ad776059c078b388fc6517040b6e7ec19dd4320b`
+  (previous S45/S46 `7a3f0ac4...`); all 36 initial Turbopack chunks new.
+- New www deploy audit: 36/36 chunks HTTP 200; sinks are React/axe/Emotion
+  internals + static i18n props; no URL/postMessage/storage/API source -> sink.
+  Bounded 48-probe reflection/redirect screen on 8 routes: no Location header;
+  /training/become-trainer echoes only percent-encoded value inside the RSC
+  flight payload (no breakout). Not Vulnerable.
+- Fresh Account A email-OTP login succeeded (499 -> maildrop OTP -> 200 UBIC_AUTH);
+  /user/self works. Test account still has no billing customer/org/subscription, so
+  billing/payment/subscription routes stay Blocked (out-of-scope billing.svc data).
+- No new in-scope route/endpoint/sink/listener. No new confirmed high-impact finding;
+  confirmed-vuln.txt unchanged; no Discord notification.
+- Evidence: result/client-side/www.ui.com/traffic/session47-rebuild.txt
+== session end 2026-12-06T20:31:00Z ==
+
+## Session 48 — 2026-12-07T07:44Z (run 47774058471, continuation decision=preserved)
+- Agent/model: opencode / deepseek-v4.1-flash-free. Chrome 158 headless MCP @127.0.0.1:9222.
+- Target: ui.com (approved: www.ui.com, account.ui.com, sso.ui.com, account.svc.ui.com, cloudaccess.svc.ui.com).
+- Preflight: tools present (opencode, curl, git, node, npx, python3, chrome). MCP list_pages OK.
+- Build delta: account.ui.com assets/index-D2KefnwA.js sha256 5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea (identical S43-S47); www.ui.com/ui.com reverted to dpl=7a3f0ac4aff10d9b7ae2fc06643f767b59fdb18c (previously audited S45/S46). No new build/code.
+- Focus: close documented Zendesk create/update mass-assignment gap (S34 rate-limited before correct body shape). Fresh A session; test-owned tickets only.
+- Result: No new confirmed high-impact finding. Closed S34 Zendesk create/update
+  mass-assignment gap as Not Vulnerable (create filters status/priority/assignee/
+  organization/requester; PUT update only honors subject; cross-account PUT 403).
+  Test ticket 6209724 created as A and closed. confirmed-vuln.txt unchanged.
+== Session 48 end 2026-12-07T07:52:00Z ==
+
+## Session 49 — 2026-12-08T01:47Z (continuation, decision=preserved)
+- Agent/model: opencode / deepseek-v4.1-flash-free. Chrome 158 headless MCP @127.0.0.1:9222.
+- Target: ui.com (approved: www.ui.com, account.ui.com, sso.ui.com, account.svc.ui.com, cloudaccess.svc.ui.com).
+- Preflight: repo root; tools present (opencode, curl, git, node, npx, python3, chrome).
+  `list_pages` OK (about:blank). Resume from `result/logs/target-state.txt` (hash unchanged).
+- Build delta: account bundle `index-D2KefnwA.js` sha256 5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea (identical S43-S48). www/ui.com NEW deploy `dpl=4d3bc894...` (route nav `dpl=e8a6a58...`); 36 initial + 4 lazy route chunks audited.
+- Result: new www deploy not vulnerable. Sinks static/CSS/i18n; API literals unchanged (/api/geo-ip, /api/sso/v1/user/self); no server actions; `?link=` allowlist exact-hostname+https (javascript:/external stripped); RSC reflection percent-encoded (no breakout); /contact same-site 301, /support fixed 301. No new confirmed high-impact finding; confirmed-vuln.txt unchanged.
+- Evidence: result/client-side/www.ui.com/traffic/session49-rebuild.txt, session49-www-chunk-hashes.txt
+== Session 49 end 2026-12-08T02:06:00Z ==
+
+=== LATEST OPENCODE LOG FILES ===
+total 236
+drwxr-xr-x  3 runner runner 4096 Dec  8 18:02 ..
+drwxr-xr-x  2 runner runner 4096 Dec  8 18:02 47965297416
+drwxr-xr-x  2 runner runner 4096 Dec  8 18:02 47774058471
+drwxr-xr-x 59 runner runner 4096 Dec  8 18:02 .
+drwxr-xr-x  2 runner runner 4096 Dec  8 18:02 47696767383
+drwxr-xr-x  2 runner runner 4096 Dec  8 18:02 47621161739
+drwxr-xr-x  2 runner runner 4096 Dec  8 18:02 47564484727
+drwxr-xr-x  2 runner runner 4096 Dec  8 18:02 47493487003
+drwxr-xr-x  2 runner runner 4096 Dec  8 18:02 47420814798
+drwxr-xr-x  2 runner runner 4096 Dec  8 18:02 47291525256
+drwxr-xr-x  2 runner runner 4096 Dec  8 18:02 47053654241
+drwxr-xr-x  2 runner runner 4096 Dec  8 18:02 46791459734
+drwxr-xr-x  2 runner runner 4096 Dec  8 18:02 46555693868
+drwxr-xr-x  2 runner runner 4096 Dec  8 18:02 46376498819
+drwxr-xr-x  2 runner runner 4096 Dec  8 18:02 46305977438
+drwxr-xr-x  2 runner runner 4096 Dec  8 18:02 46238729486
+drwxr-xr-x  2 runner runner 4096 Dec  8 18:02 46237419180
+drwxr-xr-x  2 runner runner 4096 Dec  8 18:02 46235925453
+drwxr-xr-x  2 runner runner 4096 Dec  8 18:02 46183453273
+
+=== agent-exit-code ===
+2026-11-10T15:20:46Z attempt=3 status=124 watchdog=true recovery=0
+2026-11-10T15:23:11Z attempt=1 status=124 watchdog=true recovery=1
+2026-11-10T16:01:58Z attempt=3 status=124 watchdog=true recovery=0
+2026-11-10T16:04:24Z attempt=1 status=124 watchdog=true recovery=1
+2026-11-10T16:16:22Z attempt=1 status=0 recovery=0
+2026-11-10T23:52:29Z attempt=1 status=0 recovery=0
+2026-11-11T05:59:24Z attempt=1 status=0 recovery=0
+2026-11-11T14:31:08Z attempt=1 status=0 recovery=0
+2026-11-12T00:49:41Z attempt=1 status=0 recovery=0
+2026-11-13T19:41:05Z attempt=1 status=0 recovery=0
+2026-11-14T06:10:32Z attempt=1 status=0 recovery=0
+2026-11-14T13:47:36Z attempt=1 status=0 recovery=0
+2026-11-14T22:26:18Z attempt=1 status=0 recovery=0
+2026-11-15T06:23:56Z attempt=1 status=0 recovery=0
+2026-11-16T06:21:48Z attempt=1 status=0 recovery=0
+2026-11-17T08:03:10Z attempt=1 status=0 recovery=0
+2026-11-17T20:53:42Z attempt=1 status=0 recovery=0
+2026-11-18T20:29:55Z attempt=1 status=0 recovery=0
+2026-11-19T07:10:52Z attempt=1 status=0 recovery=0
+2026-11-19T20:25:55Z attempt=1 status=0 recovery=0
+2026-11-20T07:10:03Z attempt=3 status=124 watchdog=true recovery=0
+2026-11-20T07:12:28Z attempt=1 status=124 watchdog=true recovery=1
+2026-11-20T07:31:20Z attempt=1 status=0 recovery=0
+2026-11-20T20:08:04Z attempt=3 status=124 watchdog=true recovery=0
+2026-11-20T20:10:28Z attempt=1 status=124 watchdog=true recovery=1
+2026-11-20T20:16:26Z attempt=1 status=0 recovery=0
+2026-11-21T07:05:45Z attempt=3 status=124 watchdog=true recovery=0
+2026-11-21T07:08:10Z attempt=1 status=124 watchdog=true recovery=1
+2026-11-21T19:15:38Z attempt=1 status=0 recovery=0
+2026-11-22T06:34:22Z attempt=1 status=0 recovery=0
+2026-11-23T07:41:59Z attempt=3 status=124 watchdog=true recovery=0
+2026-11-23T07:44:23Z attempt=1 status=124 watchdog=true recovery=1
+2026-11-23T07:58:54Z attempt=1 status=0 recovery=0
+2026-11-23T23:50:11Z attempt=1 status=0 recovery=0
+2026-11-24T09:50:43Z attempt=1 status=0 recovery=0
+2026-11-25T08:36:04Z attempt=3 status=124 watchdog=true recovery=0
+2026-11-25T08:38:49Z attempt=1 status=124 watchdog=true recovery=1
+2026-11-25T08:48:41Z attempt=3 status=124 watchdog=true recovery=0
+2026-11-25T08:51:25Z attempt=1 status=124 watchdog=true recovery=1
+2026-11-25T09:10:27Z attempt=1 status=0 recovery=0
+2026-11-26T08:07:09Z attempt=1 status=0 recovery=0
+2026-11-26T21:26:31Z attempt=1 status=0 recovery=0
+2026-11-27T08:12:27Z attempt=1 status=0 recovery=0
+2026-11-27T21:07:21Z attempt=1 status=0 recovery=0
+2026-11-28T07:38:59Z attempt=1 status=0 recovery=0
+2026-11-28T20:02:27Z attempt=2 status=0 recovery=0
+2026-11-29T07:16:20Z attempt=3 status=124 watchdog=true recovery=0
+2026-11-29T07:18:45Z attempt=1 status=124 watchdog=true recovery=1
+2026-11-29T07:33:19Z attempt=3 status=124 watchdog=true recovery=0
+2026-11-29T07:35:44Z attempt=1 status=124 watchdog=true recovery=1
+2026-11-29T07:41:40Z attempt=1 status=0 recovery=0
+2026-11-29T20:26:10Z attempt=1 status=0 recovery=0
+2026-11-30T07:56:52Z attempt=1 status=0 recovery=0
+2026-12-01T01:51:00Z attempt=1 status=0 recovery=0
+2026-12-02T02:15:51Z attempt=1 status=0 recovery=0
+2026-12-03T07:04:10Z attempt=1 status=0 recovery=0
+2026-12-04T07:54:48Z attempt=1 status=0 recovery=0
+2026-12-04T20:50:16Z attempt=1 status=0 recovery=0
+2026-12-05T07:27:21Z attempt=1 status=0 recovery=0
+2026-12-06T07:13:56Z attempt=1 status=0 recovery=0
+2026-12-06T20:26:02Z attempt=2 status=0 recovery=0
+2026-12-07T07:51:59Z attempt=1 status=0 recovery=0
+2026-12-08T01:56:56Z attempt=1 status=0 recovery=0
+
+=== watchdog ===
+watchdog_terminated=true
+watchdog_terminated_at=2026-11-10T15:20:46Z
+last_log_bytes=273667
+attempts=3
+recovery=0
+watchdog_terminated=true
+watchdog_terminated_at=2026-11-10T15:23:11Z
+last_log_bytes=274014
+attempts=1
+recovery=1
+watchdog_terminated=true
+watchdog_terminated_at=2026-11-10T16:01:58Z
+last_log_bytes=980525
+attempts=3
+recovery=0
+watchdog_terminated=true
+watchdog_terminated_at=2026-11-10T16:04:24Z
+last_log_bytes=980872
+attempts=1
+recovery=1
+watchdog_terminated=true
+watchdog_terminated_at=2026-11-20T07:10:03Z
+last_log_bytes=8250729
+attempts=3
+recovery=0
+watchdog_terminated=true
+watchdog_terminated_at=2026-11-20T07:12:28Z
+last_log_bytes=8251077
+attempts=1
+recovery=1
+watchdog_terminated=true
+watchdog_terminated_at=2026-11-20T20:08:04Z
+last_log_bytes=8897945
+attempts=3
+recovery=0
+watchdog_terminated=true
+watchdog_terminated_at=2026-11-20T20:10:28Z
+last_log_bytes=8898293
+attempts=1
+recovery=1
+watchdog_terminated=true
+watchdog_terminated_at=2026-11-21T07:05:45Z
+last_log_bytes=9439289
+attempts=3
+recovery=0
+watchdog_terminated=true
+watchdog_terminated_at=2026-11-21T07:08:10Z
+last_log_bytes=9439637
+attempts=1
+recovery=1
+watchdog_terminated=true
+watchdog_terminated_at=2026-11-23T07:41:59Z
+last_log_bytes=10354689
+attempts=3
+recovery=0
+watchdog_terminated=true
+watchdog_terminated_at=2026-11-23T07:44:23Z
+last_log_bytes=10355038
+attempts=1
+recovery=1
+watchdog_terminated=true
+watchdog_terminated_at=2026-11-25T08:36:04Z
+last_log_bytes=11364782
+attempts=3
+recovery=0
+watchdog_terminated=true
+watchdog_terminated_at=2026-11-25T08:38:49Z
+last_log_bytes=11383836
+attempts=1
+recovery=1
+watchdog_terminated=true
+watchdog_terminated_at=2026-11-25T08:48:41Z
+last_log_bytes=11500308
+attempts=3
+recovery=0
+watchdog_terminated=true
+watchdog_terminated_at=2026-11-25T08:51:25Z
+last_log_bytes=11511856
+attempts=1
+recovery=1
+watchdog_terminated=true
+watchdog_terminated_at=2026-11-29T07:16:20Z
+last_log_bytes=13824819
+attempts=3
+recovery=0
+watchdog_terminated=true
+watchdog_terminated_at=2026-11-29T07:18:45Z
+last_log_bytes=13825168
+attempts=1
+recovery=1
+watchdog_terminated=true
+watchdog_terminated_at=2026-11-29T07:33:19Z
+last_log_bytes=14136343
+attempts=3
+recovery=0
+watchdog_terminated=true
+watchdog_terminated_at=2026-11-29T07:35:44Z
+last_log_bytes=14136692
+attempts=1
+recovery=1
+[0m
+I have the resume state. Let me verify preflight tooling and the Chrome MCP availability, and read the latest session state.
+[0m⚙ [0mchrome-devtools_list_pages Unknown
+[0m→ [0mRead skills/client-side-skill.md
+MCP is available. Let me read both skill files (required) and check the current live builds.
+[0m→ [0mRead skills/server-side-skill.md
+[0m
+[0m$ [0mmkdir -p result/client-side result/server-side result/findings result/inventory result/logs
+TS=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+cat >> result/logs/session.md <<EOF
+
+## Session 50 — $TS (continuation, decision=preserved)
+- Agent/model: opencode / deepseek-v4.1-flash-free. Chrome headless MCP @127.0.0.1:9222.
+- Target: ui.com (approved: www.ui.com, account.ui.com, sso.ui.com, account.svc.ui.com, cloudaccess.svc.ui.com).
+- Preflight: repo root; tools present (opencode, curl, git, node, npx, python3, chrome). list_pages OK (about:blank).
+EOF
+echo "session metadata appended"; date -u
+session metadata appended
+Tue Dec  8 18:03:38 UTC 2026
+[0m
+[0m$ [0mcd /tmp && echo "=== account.ui.com login page ===" && curl -fsS --max-time 25 -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/158.0 Safari/537.36" https://account.ui.com/login -o /tmp/acc-login.html -D /tmp/acc-login.hdr ; echo "status/headers:"; grep -iE "^(HTTP/|content-type|date|cache-control|x-amz|x-cf|server)" /tmp/acc-login.hdr; echo "--- script refs ---"; grep -oE 'src="[^"]+\.js"|assets/[A-Za-z0-9_./-]+\.js' /tmp/acc-login.html | sort -u | head -30; echo "--- html bytes ---"; wc -c /tmp/acc-login.html
+=== account.ui.com login page ===
+status/headers:
+HTTP/2 200 
+content-type: text/html
+server: AmazonS3
+x-amz-server-side-encryption: AES256
+x-amz-version-id: 7BqyGEKClhfhCC6.E4n0_2_g.9s0Mt0X
+date: Tue, 08 Dec 2026 18:03:41 GMT
+cache-control: max-age=0
+x-amz-cf-pop: IAD61-P7
+x-amz-cf-id: Ba0Ww-yZAhEZo6SUEwiWG4K7uGHdXqHRilxr_IExzOOVmf1GgTJoXw==
+--- script refs ---
+src="/assets/index-CimrGal6.js"
+src="https://static.ada.support/embed2.js"
+--- html bytes ---
+1513 /tmp/acc-login.html
+[0m
+Read both skills. Now let me record session metadata and check the current live builds for deltas.
+[0m$ [0mcd /tmp && echo "=== www.ui.com home ===" && curl -fsS --max-time 25 -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/158.0 Safari/537.36" https://www.ui.com/ -o /tmp/www-home.html -D /tmp/www-home.hdr; grep -iE "^(HTTP/|content-type|date|x-cf|server)" /tmp/www-home.hdr; echo "--- dpl refs ---"; grep -oE 'dpl=[a-f0-9]+' /tmp/www-home.html | sort -u; echo "--- chunk refs ---"; grep -oE '/_next/static/[^" ]+\.js' /tmp/www-home.html | sort -u | head -20; wc -c /tmp/www-home.html
+=== www.ui.com home ===
+HTTP/2 200 
+content-type: text/html; charset=utf-8
+date: Mon, 07 Dec 2026 23:40:14 GMT
+--- dpl refs ---
+dpl=4d3bc89451fb11d0c58f192c16825aaf24bc96d7
+--- chunk refs ---
+/_next/static/chunks/06o36-cp_hy_-.js
+/_next/static/chunks/0_lc_wgogeg20.js
+/_next/static/chunks/0cf17f0ff3_mu.js
+/_next/static/chunks/0cz1d0mv5g_q7.js
+/_next/static/chunks/0l38pm-w7u26f.js
+/_next/static/chunks/0yd1lqfc4d3zg.js
+/_next/static/chunks/0z5afb24h-yiu.js
+/_next/static/chunks/1-p9fkr-w8t_7.js
+/_next/static/chunks/130-7owhsw279.js
+/_next/static/chunks/14h-eftofiw08.js
+/_next/static/chunks/1ieex2s9tazsy.js
+/_next/static/chunks/1k8yrv6ys8cro.js
+/_next/static/chunks/1mw5-yla_ssfx.js
+/_next/static/chunks/1rkq_syf64dfs.js
+/_next/static/chunks/2-xj9gwghlie6.js
+/_next/static/chunks/2fw66rv3ntta2.js
+/_next/static/chunks/2ngkk7f8kkkw8.js
+/_next/static/chunks/2ogumfil-7gp2.js
+/_next/static/chunks/2pdw94420fbgx.js
+/_next/static/chunks/2slnscsknkztx.js
+372542 /tmp/www-home.html
+[0m
+`account.ui.com` has a **new bundle** (`index-CimrGal6.js` vs prior `index-D2KefnwA.js`). Let me fetch and audit the new client code.
+[0m$ [0mcd /tmp && echo "=== fetch prior known bundle for diff (if still served) ==="; curl -fsS --max-time 60 -A "Mozilla/5.0 Chrome/158.0" https://account.ui.com/assets/index-D2KefnwA.js -o /tmp/acc-old.js -w "http=%{http_code} bytes=%{size_download}\n" || echo "prior bundle not served (expected after deploy)"; sha256sum /tmp/acc-old.js 2>/dev/null || true
+=== fetch prior known bundle for diff (if still served) ===
+http=200 bytes=7210324
+5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea  /tmp/acc-old.js
+[0m
+[0m$ [0mcd /tmp && curl -fsS --max-time 60 -A "Mozilla/5.0 (X11; Linux x86_64) Chrome/158.0 Safari/537.36" https://account.ui.com/assets/index-CimrGal6.js -o /tmp/acc-new.js -D /tmp/acc-new.hdr; echo "status:"; grep -iE "^(HTTP/|content-type|content-length|date)" /tmp/acc-new.hdr; echo "bytes/hash:"; wc -c /tmp/acc-new.js; sha256sum /tmp/acc-new.js; echo "--- prior bundle authored? compare ---"; ls -la /tmp/acc-new.js
+status:
+HTTP/2 200 
+content-type: text/javascript
+content-length: 7216462
+date: Tue, 08 Dec 2026 15:49:06 GMT
+bytes/hash:
+7216462 /tmp/acc-new.js
+061429ed5e6199882b7f6ced4151b7690dac5b2d1ae51caa89f77361224f0916  /tmp/acc-new.js
+--- prior bundle authored? compare ---
+-rw-r--r-- 1 runner runner 7216462 Dec  8 18:04 /tmp/acc-new.js
+[0m
+New `account.ui.com` bundle confirmed (`061429ed…`, ~6KB larger). Let me audit it against the skill regexes and diff against the prior bundle.
+[0m$ [0mmkdir -p result/client-side/account.ui.com/session50
+python3 - <<'PY'
+import re, json, hashlib, pathlib
+for name in ("old","new"):
+    p=f"/tmp/acc-{name}.js"
+    s=open(p,'r',encoding='utf-8',errors='replace').read()
+    print(f"===== {name} ({len(s)} bytes) =====")
+    pats={
+      "dangerouslySetInnerHTML": r"dangerouslySetInnerHTML\s*[:=]\s*\{",
+      "innerHTML_assign": r"\.innerHTML\b\s*=\s*(?!=)",
+      "outerHTML_assign": r"\.outerHTML\b\s*=\s*(?!=)",
+      "insertAdjacentHTML": r"insertAdjacentHTML\s*\(",
+      "document.write": r"document\.write\s*\(",
+      "eval": r"\beval\s*\(",
+      "newFunction": r"new\s+Function\s*\(",
+      "srcdoc": r"\.srcdoc\b\s*=",
+      "createElement_script_iframe": r"document\.createElement\((['\"])(iframe|object|embed|script)\1\)",
+      "createElement_all": r"createElement\((['\"])(iframe|object|embed|script|img|link|style)\1\)",
+      "postMessage": r"\.postMessage\s*\(",
+      "addEventListener_message": r"addEventListener\(\s*['\"]message['\"]",
+      "onmessage": r"\.onmessage\s*=",
+      "location_assign_replace": r"location\.(?:assign|replace)\s*\(",
+      "location_href_assign": r"location(?:\.href)?\s*=\s*(?!=)",
+      "window_open": r"window\.open\s*\(",
+      "fetch": r"\bfetch\s*\(",
+      "dangerouslySetInnerHTMLRaw": r"dangerouslySetInnerHTML",
+    }
+    for k,rx in pats.items():
+        n=len(re.findall(rx,s))
+        print(f"  {k:32s} {n}")
+    # API literals
+    apis=sorted(set(re.findall(r"[\"'`](/api/[A-Za-z0-9_./{}$:\-]+)",s)))
+    apis2=sorted(set(re.findall(r"[\"'`](https://[A-Za-z0-9.\-]+/[A-Za-z0-9_./{}$:\-]*)",s)))
+    print(f"  unique /api literals: {len(apis)}")
+    print(f"  unique absolute https literals: {len(apis2)}")
+    open(f"/tmp/{name}-apis.txt","w").write("\n".join(apis)+"\n")
+    open(f"/tmp/{name}-urls.txt","w").write("\n".join(apis2)+"\n")
+    # route path literals
+    routes=sorted(set(re.findall(r"path:\s*[\"'`]([^\"'`]+)[\"'`]",s)))
+    open(f"/tmp/{name}-routes.txt","w").write("\n".join(routes)+"\n")
+    print(f"  unique path: literals: {len(routes)}")
+PY
+echo "=== diff API literals (new vs old) ==="; diff /tmp/old-apis.txt /tmp/new-apis.txt | sed -n '1,80p'
+echo "=== diff route literals ==="; diff /tmp/old-routes.txt /tmp/new-routes.txt | sed -n '1,80p'
+===== old (6944340 bytes) =====
+  dangerouslySetInnerHTML          2
+  innerHTML_assign                 16
+  outerHTML_assign                 0
+  insertAdjacentHTML               0
+  document.write                   0
+  eval                             0
+  newFunction                      0
+  srcdoc                           0
+  createElement_script_iframe      0
+  createElement_all                0
+  postMessage                      4
+  addEventListener_message         0
+  onmessage                        1
+  location_assign_replace          13
+  location_href_assign             13
+  window_open                      7
+  fetch                            16
+  dangerouslySetInnerHTMLRaw       18
+  unique /api literals: 104
+  unique absolute https literals: 42
+  unique path: literals: 42
+===== new (6950552 bytes) =====
+  dangerouslySetInnerHTML          2
+  innerHTML_assign                 16
+  outerHTML_assign                 0
+  insertAdjacentHTML               0
+  document.write                   0
+  eval                             0
+  newFunction                      0
+  srcdoc                           0
+  createElement_script_iframe      0
+  createElement_all                0
+  postMessage                      4
+  addEventListener_message         0
+  onmessage                        1
+  location_assign_replace          13
+  location_href_assign             13
+  window_open                      7
+  fetch                            16
+  dangerouslySetInnerHTMLRaw       18
+  unique /api literals: 104
+  unique absolute https literals: 42
+  unique path: literals: 42
+=== diff API literals (new vs old) ===
+=== diff route literals ===
+[0m
+Surface counts are identical (sinks, APIs, routes, listeners). Let me diff string literals to see what actually changed in the new build.
+[0m$ [0mpython3 - <<'PY'
+import re
+def strings(p):
+    s=open(p,'r',encoding='utf-8',errors='replace').read()
+    # capture quoted strings >=6 chars, single/double/backtick
+    out=set()
+    for m in re.finditer(r"""(?<!\\)(['"`])((?:\\.|(?!\1).){6,200}?)\1""", s):
+        out.add(m.group(2))
+    return out
+o=strings('/tmp/acc-old.js'); n=strings('/tmp/acc-new.js')
+added=sorted(n-o); removed=sorted(o-n)
+print("added strings:",len(added),"removed strings:",len(removed))
+print("\n=== ADDED (new only) ===")
+for x in added[:120]: print(repr(x[:160]))
+print("\n=== REMOVED (old only) ===")
+for x in removed[:60]: print(repr(x[:160]))
+PY
+(no output)
+
+<shell_metadata>
+shell tool terminated command after exceeding timeout 120000 ms. If this command is expected to take longer and is not waiting for interactive input, retry with a larger timeout value in milliseconds.
+</shell_metadata>
+[0m
+[0m$ [0mpython3 - <<'PY'
+a=open('/tmp/acc-old.js','rb').read()
+b=open('/tmp/acc-new.js','rb').read()
+la,lb=len(a),len(b)
+# common prefix
+i=0
+n=min(la,lb)
+while i<n and a[i]==b[i]:
+    i+=1
+# common suffix
+j=0
+while j<(n-i) and a[la-1-j]==b[lb-1-j]:
+    j+=1
+print("len old",la,"len new",lb)
+print("common prefix",i,"common suffix",j)
+print("old middle len",la-i-j,"new middle len",lb-i-j)
+print("--- old middle (first 400) ---")
+print(a[i:i+400].decode('utf-8','replace'))
+print("--- new middle (first 2000) ---")
+print(b[i:i+2000].decode('utf-8','replace'))
+PY
+len old 7210324 len new 7216462
+common prefix 162 common suffix 7
+old middle len 7210155 new middle len 7216293
+--- old middle (first 400) ---
+4.1`};var t=new e.Error().stack;t&&(e._sentryDebugIds=e._sentryDebugIds||{},e._sentryDebugIds[t]=`77aa1c87-1860-43e7-aa47-b6cbc62a5c84`,e._sentryDebugIdIdentifier=`sentry-dbid-77aa1c87-1860-43e7-aa47-b6cbc62a5c84`)}catch{}})();var e=Object.create,t=Object.defineProperty,n=Object.getOwnPropertyDescriptor,r=Object.getOwnPropertyNames,i=Object.getPrototypeOf,a=Object.prototype.hasOwnProperty,o=(e,t,n
+--- new middle (first 2000) ---
+5.0`};var t=new e.Error().stack;t&&(e._sentryDebugIds=e._sentryDebugIds||{},e._sentryDebugIds[t]=`d811f885-c58b-4142-9894-2d374d4a3d03`,e._sentryDebugIdIdentifier=`sentry-dbid-d811f885-c58b-4142-9894-2d374d4a3d03`)}catch{}})();var e=Object.create,t=Object.defineProperty,n=Object.getOwnPropertyDescriptor,r=Object.getOwnPropertyNames,i=Object.getPrototypeOf,a=Object.prototype.hasOwnProperty,o=(e,t,n)=>()=>{if(n)throw n[0];try{return e&&(t=e(e=0)),t}catch(e){throw n=[e],e}},s=(e,t)=>()=>(t||(e((t={exports:{}}).exports,t,t.exports),e=null),t.exports),c=(e,n)=>{let r=Object.setPrototypeOf({},null);for(var i in e)t(r,i,{get:e[i],enumerable:!0});return n&1||t(r,Symbol.toStringTag,{value:`Module`}),n&2?r:Object.preventExtensions(r)},l=(e,i,o,s)=>{if(i&&typeof i==`object`||typeof i==`function`)for(let c of r(i))!a.call(e,c)&&c!==o&&(s=n(i,c),t(e,c,{get:s&&s.get&&!s.configurable?s.get:()=>i[c],enumerable:!s||s.enumerable}));return e},u=(n,r,o)=>(o=n==null?{}:e(i(n)),l(r||!n||!n.__esModule||!a.call(n,`default`)?t(o,`default`,{value:n,enumerable:!0}):o,n)),d=e=>a.call(e,`module.exports`)?e[`module.exports`]:l(t({},`__esModule`,{value:!0}),e);(function(){let e=document.createElement(`link`).relList;if(e&&e.supports&&e.supports(`modulepreload`))return;for(let e of document.querySelectorAll(`link[rel="modulepreload"]`))n(e);new MutationObserver(e=>{for(let t of e)if(t.type===`childList`)for(let e of t.addedNodes)e.tagName===`LINK`&&e.rel===`modulepreload`&&n(e)}).observe(document,{childList:!0,subtree:!0});function t(e){let t={};return e.integrity&&(t.integrity=e.integrity),e.referrerPolicy&&(t.referrerPolicy=e.referrerPolicy),t.credentials=e.crossOrigin===`use-credentials`?`include`:e.crossOrigin===`anonymous`?`omit`:`same-origin`,t}function n(e){if(e.ep)return;e.ep=!0;let n=t(e);fetch(e.href,n)}})();var f=typeof __SENTRY_DEBUG__>`u`||__SENTRY_DEBUG__,p=globalThis,m=`11.23.0`;function h(){return g(p),p}function g(e){let t=e.__SENTRY__=e.__SENTRY__||{};return t.version=t.version||
+[0m
+[0m$ [0mpython3 - <<'PY'
+s=open('/tmp/acc-new.js','r',encoding='utf-8',errors='replace').read()
+def ctx(needle, width=160, maxn=30, label=None):
+    print(f"\n===== {label or needle} =====")
+    idx=0; c=0
+    while True:
+        k=s.find(needle, idx)
+        if k<0 or c>=maxn: break
+        print(f"[@{k}] ...{s[max(0,k-width):k+len(needle)+width]}...")
+        idx=k+len(needle); c+=1
+    print(f"(total shown {c})")
+ctx("dangerouslySetInnerHTML=", 150, 20, "dangerouslySetInnerHTML=")
+ctx("onmessage=", 200, 10, "onmessage=")
+ctx(".postMessage(", 160, 10, "postMessage")
+PY
+===== dangerouslySetInnerHTML= =====
+[@2413526] ...nction cp(e,t){return e===`textarea`||e===`noscript`||typeof t.children==`string`||typeof t.children==`number`||typeof t.children==`bigint`||typeof t.dangerouslySetInnerHTML==`object`&&t.dangerouslySetInnerHTML!==null&&t.dangerouslySetInnerHTML.__html!=null}var lp=null;function up(){var e=window.event;return e&&e.type===`p...
+[@6325168] ....attribs.style,h.attribs),g=h.attribs):h.attribs&&(g=(0,o.default)(h.attribs,h.name));let _;switch(u.type){case`script`:case`style`:u.children[0]&&(g.dangerouslySetInnerHTML={__html:u.children[0].data});break;case`tag`:u.name===`textarea`&&u.children[0]?g.defaultValue=u.children[0].data:u.children?.length&&(_=l(u.children,...
+(total shown 2)
+
+===== onmessage= =====
+[@2246971] ...-t),i=!1}}break e}finally{d=null,f=a,p=!1}i=void 0}}finally{i?O():S=!1}}}var O;if(typeof y==`function`)O=function(){y(D)};else if(typeof MessageChannel<`u`){var k=new MessageChannel,A=k.port2;k.port1.onmessage=D,O=function(){A.postMessage(null)}}else O=function(){_(D,0)};function j(t,n){C=_(function(){t(e.unstable_now())},n)}e.unstable_IdlePriority=5,e.unstable_ImmediatePriority=1,e.unstable_LowPriority=4,e...
+(total shown 1)
+
+===== postMessage =====
+[@2246997] ...S=!1}}}var O;if(typeof y==`function`)O=function(){y(D)};else if(typeof MessageChannel<`u`){var k=new MessageChannel,A=k.port2;k.port1.onmessage=D,O=function(){A.postMessage(null)}}else O=function(){_(D,0)};function j(t,n){C=_(function(){t(e.unstable_now())},n)}e.unstable_IdlePriority=5,e.unstable_ImmediatePriority=1,e.unstable_LowP...
+[@2594468] ...&IF(e.catch),KF=((e,t)=>e?setImmediate:t?((e,t)=>(HF.addEventListener(`message`,({source:n,data:r})=>{n===HF&&r===e&&t.length&&t.shift()()},!1),n=>{t.push(n),HF.postMessage(e,`*`)}))(`axios@${Math.random()}`,[]):e=>setTimeout(e))(typeof setImmediate==`function`,IF(HF.postMessage)),ALe=typeof queueMicrotask<`u`?queueMicrotask.bind(H...
+[@2732679] ...Array(r)?r:[r]:[]},WVe=e=>({reporter:NBe,version:1,...e}),aR=(e,t)=>(e.eventName,void 0),GVe=e=>{let t=`not posted`;return sR(()=>{let n=BVe();n&&(window.parent.postMessage(e,n),t=window.parent===window?`self`:`parent`)}),t},oR=e=>{let t=WVe(e),n=JL(),r=TVe();if(!n&&!r){aR(t,`not sent: no host (web mode)`);return}let i=[],a=!1;if(n...
+[@6470040] ...)=>((0,F.useEffect)(()=>{let e={type:Gst,status:_$(`status`),idpId:_$(`idpId`),message:_$(`message`)};if(window.opener&&!window.opener.closed){try{window.opener.postMessage(e,window.location.origin)}catch{}window.close()}else window.location.replace(`/#profile`)},[]),null),HCt=e=>setTimeout(()=>{window.location.href=e},2e3),UCt=()=...
+(total shown 4)
+[0m
+Rebuild only (Sentry version/debug-id bump); surface counts identical. Let me verify the actual sink/listener/redirect arguments in the new build are unchanged and still safe.
+[0m$ [0mpython3 - <<'PY'
+s=open('/tmp/acc-new.js','r',encoding='utf-8',errors='replace').read()
+def ctx(needle, before=80, after=420, maxn=12, label=None):
+    print(f"\n===== {label or needle} =====")
+    idx=0; c=0
+    while True:
+        k=s.find(needle, idx)
+        if k<0 or c>=maxn: break
+        print(f"[@{k}] ...{s[max(0,k-before):k+len(needle)+after]}...\n")
+        idx=k+len(needle); c+=1
+    print(f"(total shown {c})")
+ctx("addEventListener(`message`", 40, 430, 8, "addEventListener message")
+ctx("window.addEventListener(`message`", 20, 500, 8, "window message listener")
+PY
+===== addEventListener message =====
+[@95057] ...s.removeEventListener(`message`,e)}};Ks.addEventListener(`message`,e),l.addEventListener(`error`,()=>{Ks.removeEventListener(`message`,e)})}n.appendChild(l)}var Sl=s((e=>{var t=Symbol.for(`react.transitional.element`),n=Symbol.for(`react.portal`),r=Symbol.for(`react.fragment`),i=Symbol.for(`react.strict_mode`),a=Symbol.for(`react.profiler`),o=Symbol.for(`react.consumer`),s=Symbol.for(`react.context`),c=Symbol.for(`react.forward_ref`),l=Symbol.for(`react.suspense`),u=Symbol.for(`react.memo`),...
+
+[@2594361] ...KF=((e,t)=>e?setImmediate:t?((e,t)=>(HF.addEventListener(`message`,({source:n,data:r})=>{n===HF&&r===e&&t.length&&t.shift()()},!1),n=>{t.push(n),HF.postMessage(e,`*`)}))(`axios@${Math.random()}`,[]):e=>setTimeout(e))(typeof setImmediate==`function`,IF(HF.postMessage)),ALe=typeof queueMicrotask<`u`?queueMicrotask.bind(HF):typeof process<`u`&&process.nextTick||KF,qF=e=>e!=null&&IF(e[CF]),W={isArray:MF,isArrayBuffer:FF,isBuffer:PF,isFormData:tLe,isArrayBufferView:VIe,isString:HIe,isNumber:UIe,i...
+
+[@4771060] ...()=>{let e=vB.size>0;e!==Dqe&&(e?window.addEventListener(`message`,Tqe):window.removeEventListener(`message`,Tqe),Dqe=e)},yB=(e,t)=>{let n=(0,F.useEffectEvent)(t);(0,F.useEffect)(()=>Eqe(e,e=>n(e)),[e])},bB=e=>{let{organizations:t,isOrganizationsListLoaded:n,isOrganizationsLoadFailed:r,refetchOrganizations:i}=WR(),[a,o]=(0,F.useState)(null),s=e?t.find(t=>t.orgId===e):void 0,c=!!e&&n&&!s,l=e&&a?.orgId===e?a.status:void 0;(0,F.useEffect)(()=>{e&&c&&!l&&(o({orgId:e,status:`loading`}),(async()=>...
+
+[@5477182] ...ETUP_FAILED`,values:a}))};return window.addEventListener(`message`,r),()=>{window.removeEventListener(`message`,r)}},[d,t,e,u,n]),(0,F.useEffect)(()=>()=>l(),[l]),{openConsentPopup:(0,F.useCallback)(e=>{if(r.current&&!r.current.closed){r.current.focus(),r.current.location.href=e;return}let n=qst(),a=window.open(e,`msp-idp-consent`,Jst(n));if(!a)t({messageId:`PROFILE_ORGANIZATION_IDP_POPUP_BLOCKED`});else{try{a.moveTo(n.left,n.top),a.resizeTo(Tq,Eq)}catch{}a.focus(),r.current=a,o(!0),c(`idle`...
+
+(total shown 4)
+
+===== window message listener =====
+[@4771053] ....size>0;e!==Dqe&&(e?window.addEventListener(`message`,Tqe):window.removeEventListener(`message`,Tqe),Dqe=e)},yB=(e,t)=>{let n=(0,F.useEffectEvent)(t);(0,F.useEffect)(()=>Eqe(e,e=>n(e)),[e])},bB=e=>{let{organizations:t,isOrganizationsListLoaded:n,isOrganizationsLoadFailed:r,refetchOrganizations:i}=WR(),[a,o]=(0,F.useState)(null),s=e?t.find(t=>t.orgId===e):void 0,c=!!e&&n&&!s,l=e&&a?.orgId===e?a.status:void 0;(0,F.useEffect)(()=>{e&&c&&!l&&(o({orgId:e,status:`loading`}),(async()=>{let e=await i({cancelRefetch:!1});for(;e.isFetching;)e=await i({cance...
+
+[@5477175] ...values:a}))};return window.addEventListener(`message`,r),()=>{window.removeEventListener(`message`,r)}},[d,t,e,u,n]),(0,F.useEffect)(()=>()=>l(),[l]),{openConsentPopup:(0,F.useCallback)(e=>{if(r.current&&!r.current.closed){r.current.focus(),r.current.location.href=e;return}let n=qst(),a=window.open(e,`msp-idp-consent`,Jst(n));if(!a)t({messageId:`PROFILE_ORGANIZATION_IDP_POPUP_BLOCKED`});else{try{a.moveTo(n.left,n.top),a.resizeTo(Tq,Eq)}catch{}a.focus(),r.current=a,o(!0),c(`idle`),l(),i.current=window.setInterval(()=>{(!r.current||r.current.closed)...
+
+(total shown 2)
+[0m
+[0m$ [0mpython3 - <<'PY'
+s=open('/tmp/acc-new.js','r',encoding='utf-8',errors='replace').read()
+def find(needle, before=0, after=500, maxn=5, label=None):
+    print(f"\n===== {label or needle} =====")
+    idx=0;c=0
+    while True:
+        k=s.find(needle,idx)
+        if k<0 or c>=maxn:break
+        print(f"[@{k}] {s[max(0,k-before):k+len(needle)+after]}\n")
+        idx=k+len(needle);c+=1
+find("Tqe=",0,600,2,"Megaphone Tqe handler")
+find("uisp.com",200,200,6,"registrable-domain allowlist hits")
+PY
+===== Megaphone Tqe handler =====
+[@4770484] Tqe=e=>{let t=wqe(e.data);if(!JL()||e.source!==window.parent){t&&e.data;return}if(!LVe(e.origin)){t&&(`${e.origin}`,e.data);return}let n=qVe(e);if(n===null){t&&e.data;return}let r=vB.get(n.eventName);if(!r?.size){n.eventName;return}let i=Cqe[n.eventName].safeParse(n.data);i.success?(n.eventName,r.forEach(e=>{try{e(i.data)}catch(e){queueMicrotask(()=>{throw e})}})):(n.eventName,{...n},i.error.issues)},Eqe=(e,t)=>{let n=t,r=vB.get(e)??new Set;return vB.set(e,r),r.add(n),Oqe(),()=>{r.delete(n),r.size||vB.delete(e),Oqe()}},Dqe=!1,Oqe=()=>{let e=vB.size>0;e!==Dqe&&(e?window.addEventListener(`message`,T
+
+
+===== registrable-domain allowlist hits =====
+[@2706077] com":`https://ui.com`,UISP:`https://uisp.ui.com`,UniFi:`https://unifi.ui.com`},ML={...jL,...nVe},rVe=[jL.logout],iVe=Object.values({...AL,...jL}).filter(e=>!rVe.includes(e)),aVe=[`ubnt.com`,`ui.com`,`uisp.com`],oVe=new Set([`/login/trust-device`,`/security/suspicious/confirm`,`/login/create-passkey`,AL.switch]),sVe=(e,t)=>()=>t,NL=(e,t)=>{let n;try{n=new URL(decodeURI(encodeURI(e)))}catch(n){console.error
+[0m
+[0m$ [0mpython3 - <<'PY'
+s=open('/tmp/acc-new.js','r',encoding='utf-8',errors='replace').read()
+k=s.find("NL=(e,t)=>{")
+print("NL @",k)
+print(s[k:k+900])
+print("\n===== LVe (origin allowlist) =====")
+k2=s.find("LVe=")
+print(s[k2:k2+400])
+PY
+NL @ 2706207
+NL=(e,t)=>{let n;try{n=new URL(decodeURI(encodeURI(e)))}catch(n){console.error(`Could not decode URL`,{url:e,queryParam:t,e:n})}return n?.searchParams.get(t)},PL=(e,t)=>cVe(e,[t]),cVe=(e,t)=>{let n;try{return n=new URL(decodeURI(encodeURI(e))),t.forEach(e=>{n?.searchParams.delete(e)}),n.toString()}catch(n){console.error(`Could not decode URL`,{url:e,queryParams:t,e:n})}return e},FL=e=>{if(!e)return!1;try{let t=new URL(e),n=t.hostname.split(`.`).slice(-2).join(`.`),r=aVe.includes(n),i=t.protocol===`http:`||t.protocol===`https:`;return r&&i}catch{return!1}},lVe=e=>FL(e.href),uVe=(e,t)=>{if(!t)return null;try{return new URL(t,e).href}catch(n){return console.error(`Could not build external URL`,{base:e,path:t,e:n}),null}},IL=(e,t,n)=>{let r={api:{accountBE:{base:`https://account.svc.ui.com`,paths:{zendeskUser:`zendesk/user`,zendeskCreateTicket:`zendesk/ticket`,zendeskOpenTickets:`zendesk/tic
+
+===== LVe (origin allowlist) =====
+LVe=e=>e.startsWith(`https://`)&&FL(e),RVe=()=>{let e=window.location.ancestorOrigins?.[0];if(e)return e;if(!document.referrer)return null;try{return new URL(document.referrer).origin}catch{return null}},zVe=e=>{if(!JL())return!1;let t=ZL();if(!t)return!1;try{let{origin:n}=new URL({api:{accountBE:{base:`https://account.svc.ui.com`,paths:{zendeskUser:`zendesk/user`,zendeskCreateTicket:`zendesk/tick
+[0m
+Validators (redirect `FL` + origin `LVe` + Megaphone Zod) are intact. Let me do a fast linear string-literal diff to catch any real new content beyond the Sentry bump.
+[0m$ [0mpython3 - <<'PY'
+def strings(path):
+    s=open(path,'r',encoding='utf-8',errors='replace').read()
+    out=set(); i=0; n=len(s)
+    while i<n:
+        c=s[i]
+        if c in "'\"`":
+            q=c; j=i+1; buf=[]
+            while j<n:
+                d=s[j]
+                if d=='\\':
+                    buf.append(s[j:j+2]); j+=2; continue
+                if d==q: break
+                buf.append(d); j+=1
+            v=''.join(buf)
+            if 5<=len(v)<=300: out.add(v)
+            i=j+1
+        else:
+            i+=1
+    return out
+o=strings('/tmp/acc-old.js'); nw=strings('/tmp/acc-new.js')
+added=sorted(nw-o); removed=sorted(o-nw)
+print("string sets old/new:",len(o),len(nw),"added",len(added),"removed",len(removed))
+import re
+def interesting(x):
+    return re.search(r'https?://|/api/|ui\.com|ubnt|uisp|token|captcha|admin|role|origin|postMessage|innerHTML|script|redirect|password|invite|uuid|secret',x,re.I)
+print("\n=== ADDED interesting ===")
+for x in added:
+    if interesting(x): print(repr(x[:200]))
+print("\n=== REMOVED interesting ===")
+for x in removed:
+    if interesting(x): print(repr(x[:200]))
+PY
+string sets old/new: 27538 27587 added 1441 removed 1392
+
+=== ADDED interesting ===
+')).data;checkPassword=async(e,t)=>(await this.sso.post(gB.paths.checkPasswordV1,{password:e,user_inputs:t})).data;checkAddress=async e=>(Object.keys(e).forEach(t=>{e[t]===void 0&&delete e[t]}),(await '
+'),this.handlers=t}}explainFromTokens(e){if(this.isValid){let[t,n]=IZe(e,this.regex,this.handlers),[r,i,a]=n?LZe(n):[null,null,void 0];if(OV(n,'
+');let a=crypto.randomUUID();await t(ekt.groupKey,r,{type:'
+');return t.searchParams.set(EB,crypto.randomUUID()),'
+');return}let{idp:o,enforcedIdpRedirectUrl:s}=wSt(i);if(s){window.location.assign(s);return}let u={};if(i.login_methods.includes(HQ.PASSKEY)){let t=await l(e.user,e.shouldSaveLogin);if(t.success)return'
+')}):null,s=async()=>{if(!a)try{let r=await t();n({captcha:r,site_key:xSt,username:e})}catch{}};return(0,I.jsxs)(Y,{column:!0,gap:4,children:[(0,I.jsx)(jB,{errorMessage:(0,I.jsx)(q,{id:'
+')},[]),null),HCt=e=>setTimeout(()=>{window.location.href=e},2e3),UCt=()=>{let[e,t]=(0,F.useState)(null),{subscriptionId:n,url:r,region:i}=Cpt();return(0,F.useEffect)(()=>{n&&i&&r||e||t('
+')}});return{resetPasswordAsync:r.mutateAsync,resetPasswordError:r.error,resetPasswordResetErrors:r.reset,resetPasswordSuccess:r.isSuccess}},{GOOGLE_RECAPTCHA_SECRET_SCORE:mwt,GOOGLE_RECAPTCHA_SECRET_C'
+',!0)}catch(t){if(JI(t)){if(t.status===499||e.password&&t.response)return;if(t.status===429){d('
+',$hideMessage:!0})]}),t.helperMessage&&(0,I.jsx)(O9,{label:t.helperMessage,isInvalid:t.invalid})]}):(0,I.jsx)(ZSt,{...t,tokenClassName:'
+',S$({style:E,height:i,width:i,ref:y,role:'
+',bwt=(e=zU)=>{let t=fR(),{successToast:n}=cW(),r=Z({bridge:void 0,mutationFn:e.resetPassword,onSuccess:()=>{n('
+',children:[(0,I.jsx)(XSt,{prefix:e}),(0,I.jsx)(ZSt,{...t,tokenClassName:'
+',children:l}),_]}),(0,I.jsx)(e8t,{ip:f,location:p})]})]}),(0,I.jsx)(N5,{description:(0,I.jsx)(q,{id:'
+',e)).data)},yqe=()=>{let{uuid:e}=jj(),t=fR(),{createNotification:n}=(0,F.useContext)(EA);return(0,F.useEffect)(()=>{(async()=>{try{e&&(await _B.verifyRegistration(e),n((0,I.jsx)(gA,{stateIndicator:'
+',e=>{n(e.org_id),t(e.org_id,Yqe(e.subscription_id))})},AB=()=>{let e=Oj();return(0,I.jsx)(hB,{to:{pathname:'
+',e]}function IZe(e,t,n){let r=e.match(t);if(r){let e={},t=1;for(let i in n)if(OV(n,i)){let a=n[i],o=a.groups?a.groups+1:1;!a.literal&&a.token&&(e[a.token.val[0]]=a.deser(r.slice(t,t+o))),t+=o}return[r'
+',gap:8,paddingLeft:4,paddingRight:4,...c,children:[(0,I.jsx)(y$,{icon:y.icon,title:u?(0,I.jsx)(xTt,{description:y.description??'
+',icon:h$};default:return{descriptionId:'
+',isPending:d,isDisabled:d||v||!!y||m||o.isValidating})})})]})]})},CAt=2e3,wAt=60,TAt=e=>{let t=cd({queryKey:[G.SITE_SUPPORT_SUBSCRIPTION,e],queryFn:()=>Bkt.getById(e??'
+',m9t=()=>{let{upcomingInvoices:e,areUpcomingInvoicesLoading:t}=SG(),{fullSubscriptions:n}=sq(),{customerCards:r}=pG(),i=(0,F.useMemo)(()=>Wre(e.filter(e=>e.amount_due>0),['
+',motif:e}),description:a(i),info:o};case PH.email:return{icon:(0,I.jsx)(Y1,{variant:'
+',motif:e}),description:a(i),info:o};case PH.sms:return{icon:(0,I.jsx)(e0,{variant:'
+',motif:e}),description:i.email,info:o};case PH.totp:return{icon:(0,I.jsx)(t0,{variant:'
+',n$=function(e){return e.CHALLENGE_RECAPTCHA_TOKEN_REQUIRED='
+',onClick:()=>o({type:PH.backupCodes}),children:e})}})}),(0,I.jsx)(pTt,{selectedMethod:a,handleResetSelectedMethod:s})]})})},nEt=({header:e,description:t})=>(0,I.jsx)(Vq,{title:e,description:t,padding:'
+',opacity:v.opacity,crossOrigin:v.crossOrigin}));let x=Wwt(y,h);return F.createElement('
+',pSt=IU({defaultValues:{},render:({form:e})=>(0,I.jsx)(e.Subscribe,{selector:e=>[e.values.isPasswordVisible],children:([t])=>t?(0,I.jsx)(e.AppForm,{children:(0,I.jsx)(e.Button,{labelId:'
+',paddingLeft:4},isDisabled:n,children:e}),n)},y$=F.forwardRef(({icon:e,title:t,description:n,style:r,onClick:i},a)=>(0,I.jsxs)(Y,{gap:8,alignItems:'
+',style:{marginTop:22},children:(0,I.jsx)(dce,{})})})})]})}),_St=F.forwardRef(({form:e},t)=>(0,I.jsx)(gSt,{form:e,forwardedRef:t})),{GOOGLE_RECAPTCHA_SECRET_CHALLENGE:vSt}={api:{accountBE:{base:'
+',subscriptionError:t.error}},EAt=36,DAt=12,OAt=118,kAt=()=>(0,I.jsx)(AD,{children:(0,I.jsxs)(Y,{column:!0,gap:10,children:[(0,I.jsxs)(I$,{children:[(0,I.jsxs)(Y,{gap:8,alignItems:'
+',tokens:6,onChange:async e=>{e.length===6&&await u(async()=>{try{await c({id:m,data:{oneTimePassword:e}}),t()}catch{}})},invalid:!xg(s),helperMessage:p,autoComplete:'
+',tokens:6,onChange:async t=>{t.length===6&&await c(async()=>{try{await n({id:d,data:{oneTimePassword:t}}),e()}catch{}})},invalid:!xg(r),helperMessage:u,autoComplete:'
+',validators:{onChange:({value:e})=>aW({value:e,schema:nW(c.state.values.password),label:'
+',validators:{onChange:({value:e})=>{let t=oW({value:e,schema:tW()});return t.length?t:void 0},onChangeAsyncDebounceMs:500,onChangeAsync:async({value:e})=>await VK({password:e})},children:({PasswordInp'
+',void 0,{support:!0}),state:{isUISPForm:!0},replace:!0})}),(0,I.jsx)(Gj,{path:'
+',{value:!0}),e.GOOGLE_MAP_SCRIPT_BASE_URL=void 0,e.GOOGLE_MAP_SCRIPT_BASE_URL=`https://maps.googleapis.com/maps/api/js`})),Q1t=u(s((e=>{Object.defineProperty(e,'
+':O3(t,t?.selectedKey,`tab`)}),{tabIndex:r,role:`tabpanel`,'
+':_.style?.[`--trigger-width`]||S},E=F.createElement(fy.div,{...Fv(zy(i,{global:!0}),l),..._,id:y?i.id:void 0,role:y?`dialog`:void 0,tabIndex:y?-1:void 0,'
+':`EmptyResult.Actions`,...a},i?.map(e=>H3(r,e)))});M9.displayName=`EmptyResultActions`;var N9=F.forwardRef((e,t)=>{let{title:n,description:r,actionGroup:i,...a}=e;return F.createElement(j9,{ref:t,'
+':`Popover.Content`,className:d4e.concat(c)(`content`),placement:n,offset:r,zIndex:p,motif:o,...m},F.createElement(r8,{role:d,'
+':`Popover.Dialog`,...p,...m},({close:e})=>h(typeof a==`function`?a({close:e}):a))});r8.displayName=`PopoverDialog`;var d4e=R(e8),f4e=F.forwardRef((e,t)=>{let{placement:n=`top`,offset:r=4,shadow:i=`low'
+':`true`,focusable:`false`,children:[(0,I.jsx)(`path`,{d:Dvt,fill:o}),(0,I.jsx)(`path`,{d:Ovt,fill:s})]}):(0,I.jsx)(`svg`,{width:e,height:t,viewBox:`0 0 20 20`,fill:`none`,xmlns:`http://www.w3.org/2000'
+':c?m:void 0,tabIndex:l?void 0:h,role:`tab`}),isSelected:c,isDisabled:l,isPressed:f}}function H_e(e,t,n){let r=Zhe(n)?void 0:0,i=O3(t,e.id??t?.selectedKey,`tabpanel`);return{tabPanelProps:Fv(yy({...e,i'
+':f,...p}=e,{scopeProps:m,withScope:h}=J3(i),g=typeof s==`number`?Number(s):s;return F.createElement(d3,{ref:t,role:d,style:{width:typeof g==`number`?g:``,height:c,...l},className:u4e.concat(o,n4e.scro'
+':i,className:a,isDisabled:o,isInvalid:s,style:c,motif:l}=e,{scopeProps:u,withScope:d}=J3(l),f=s?`errorMessage`:`description`;return r?F.createElement(w9,{ref:t,id:n,style:c,className:a,...u},F.createE'
+':m[`aria-labelledby`],clearContexts:__e}],[R4,{...m,ref:S}],[z4,a],[y2,{slots:{description:h,errorMessage:g}}],[A2,v]]},F.createElement(fy.div,{...Fv(x,b,s),ref:t,slot:e.slot||void 0,'
+':n==null?r:void 0,onKeyDownCapture:a?void 0:u,onFocusCapture:a?void 0:p,onBlurCapture:a?void 0:f}}}function c1e(e,t,n){let{isDisabled:r}=e,{toolbarProps:i}=s1e(e,n);return{groupProps:{...i,role:t.sele'
+':n}=e,r=Av();return{itemProps:{role:`presentation`},headingProps:t?{id:r,role:`presentation`,onMouseDown:e=>{e.preventDefault()}}:{},groupProps:{role:`group`,'
+':r,orientation:i=`horizontal`}=e,[a,o]=(0,F.useState)(!1);P0(()=>{o(!!(t.current&&t.current.parentElement?.closest(`[role='
+':return pH(/[^\\S\\n\\r]/);default:return p(m)}})(e)||{invalidReason:TZe};return m.token=e,m}var NZe={year:{"2-digit":'
+':r});return o};search=async({query:e,status:t,token:n})=>{let r=t===RG.CCD?VG.paths.zendeskSearchCcdTickets:VG.paths.zendeskSearchTickets,{data:i}=await oL(new URL(r,VG.base).href,{query:e,status:t},{'
+':r},_(n)),s&&F.createElement(T9,{isDisabled:d},F.createElement(xb,{description:s,disableHover:d,portal:!0,...m},F.createElement(F5,{variant:`outline`,type:`info`,size:`original`,motif:p}))),o&&F.creat'
+':s,disabled:i,id:s,onBlur:C,onChange:f,onFocus:w,ref:a||_,role:`radio`,type:`radio`,...g}),F.createElement(`div`,{className:YT(`indicator`)})),label:n,labelClassName:l,labelProps:u,motif:x,reversed:p,'
+':t.label},F.createElement(`div`,{className:JT(`switcherImage`,e(t)&&`switcherImage-selected`,e(t)&&`switcherImage-selected-${se}`),role:`presentation`},t.element),t.closable&&F.createElement(`button`,'
+':u,role:`presentation`,...d},f)});UC.displayName=`SliderFormatRenderer`;var O5e=(0,F.memo)(UC),WC=F.forwardRef((e,t)=>{let{label:n,labelEnd:r,caption:i,captionEnd:a,isCaptionInline:o=!1,'
+';try{let e=new URL(t,window.location.origin);return e.origin!==window.location.origin||LCt(e.pathname)?'
+'?(0,I.jsx)(MEt,{factors:r.factors,token:t}):r&&n==='
+'?(0,I.jsx)(NEt,{factors:r.factors,token:t}):(0,I.jsx)(EEt,{}),[r,i,t,n]);return(0,I.jsx)(RH,{children:(0,I.jsx)(RB,{hideLogo:!0,padding:24,lightCard:!0,children:(0,I.jsx)(Y,{column:!0,gap:8,children:a'
+'?(i.invalidateQueries({queryKey:[G.BILLING_SUBSCRIPTIONS]}),i.invalidateQueries({queryKey:[G.FULL_SUBSCRIPTIONS]}),oR(tR(wL.SUBSCRIPTION)),oR(iR({product:'
+'?OK[n]:void 0,o=null;if(a)o=(0,I.jsx)(q,{id:a});else if(i)o=i;else{let e=$Ct[n];e&&(o=(0,I.jsx)(q,{id:e}))}o!=null&&t.push({field:n,message:o})}return t},{GOOGLE_RECAPTCHA_SECRET_CHALLENGE:rwt,GOOGLE_'
+'?Object.keys(r):null}}),i.error;return i.data};find=async e=>{let t=null,n=0;do{let{data:r,nextToken:i}=await this.get(t),a=r.map(t=>dkt(t,e)).find(Boolean);if(a)return a;t=i??null,n++}while(t&&n<ckt)'
+'?e.state.dataUpdateCount>=wAt?!1:CAt:!1});return{subscription:t.data,isPolling:t.isLoading||t.data?.status==='
+'?null:t},Tqe=e=>{let t=wqe(e.data);if(!JL()||e.source!==window.parent){t&&e.data;return}if(!LVe(e.origin)){t&&('
+'?t.default_source:void 0);return{invoice:e,subscription:t,card:r.find(e=>e.id===i)}}),[e,n,r]);return t||!i.length?null:(0,I.jsx)(IK,{children:(0,I.jsxs)(Y,{column:!0,gap:4,children:[(0,I.jsx)(Y,{alig'
+'Administrado por el propietario de Fabric'
+'Administreres af Fabric-ejeren'
+'ORG_GRANULAR_ADMIN'
+'Only the Organization Fabric Owner can manage subscriptions.'
+'],$Ct={password:'
+'],VOt=({recovery:e,onRetry:t})=>{let n=Il(),[,r]=eM(),{mutate:i}=Z({bridge:[tR(wL.SUBSCRIPTION),iR({product:'
+'],onChange:({value:e})=>aW({value:e,schema:nW(s.state.values.password),label:'
+']`}function vm(e){return`script[async]`+e}function ym(e,t,n){if(t.count++,t.instance===null)switch(t.type){case`style`:var r=e.querySelector(`style[data-href~='
+'not sent: no trusted parent origin, or the post failed'
+'}),c=Zkt({region:o,model:a?.model}),l=c.pinnedRegion??o,u=!!c.pinnedRegion,{createSubscription:d,isCreating:f,createdSubscription:p,createError:m}=Hkt(),h=p?.status==='
+'})}),(0,I.jsx)(e.AppForm,{children:(0,I.jsx)(e.Subscribe,{selector:e=>({isSubmitting:e.isSubmitting,user:e.values.user,isPasswordVisible:e.values.isPasswordVisible}),children:({isSubmitting:e,user:t,i'
+'})}),a&&(0,I.jsx)(t$,{onVerify:async e=>await n({user:o.state.values.email,site_key:hwt,captcha:e})}),(0,I.jsx)(jB,{errorMessage:s}),(0,I.jsxs)(Y,{gap:8,marginTop:16,children:[(0,I.jsx)(o.AppForm,{chi'
+'})}),view:VQ.backupCodes}}},o$=({authenticator:e,setMfaState:t,description:n})=>{let{sendEmailAsync:r,sendEmailError:i}=i$(),{sendSms:a}=a$(),{title:o,description:s,icon:c,view:l}=zSt(e,n);return(0,I.'
+'})}):null})}),hSt=IU({defaultValues:{},render:({form:e})=>(0,I.jsx)(e.Subscribe,{selector:e=>[e.values.isPasswordVisible],children:([t])=>t?null:(0,I.jsx)(e.AppField,{name:'
+'})}):null})}),mSt=IU({defaultValues:{},props:{},render:({form:e,navigate:t})=>(0,I.jsx)(e.Subscribe,{selector:e=>[e.values.isPasswordVisible],children:([n])=>n?(0,I.jsx)(e.AppField,{name:'
+'})})]})]})})})},f9t=({invoice:e,subscription:t,card:n,isLast:r})=>{let i=gz(),{motif:a}=(0,F.useContext)(zR),o=t?.metadata?.site_name,s=!!o&&!dY(o),c=t?.name===Q.OTHERS?t.product?.name??t.name:t?.name'
+'})})})]})},NEt=({factors:e,token:t})=>{let n=fR(),{submitConfirmation:r,isConfirmLoading:i}=jEt();return(0,F.useEffect)(()=>{r({token:t,decision:'
+'})})},[i,h,t.id,t.status,t.type]),b=s||l||d||p;return(0,I.jsxs)(dC.Root,{onOpenChange:v,children:[(0,I.jsx)(dC.Trigger,{children:iY({description:(0,I.jsx)(q,{id:e?'
+'},GEt=24,P$=({title:e,description:t,action:n})=>{let{navBarHeight:r}=bK();return(0,I.jsxs)(KEt,{$offset:r+GEt,children:[(0,I.jsx)(Vq,{title:e,description:t}),n]})},KEt=J.div'
+'},onSubmit:async({value:e})=>{if(a)return;let r=await t();return await n({user:e.email,site_key:mwt,captcha:r})}});(0,F.useEffect)(()=>()=>{r&&i()},[r,i]);let s=(0,F.useMemo)(()=>r?.response?.data?.de'
+'},onSubmit:async({value:t})=>{if(i)return await e({uuid:i,newPassword:t.password})}}),c=LU(s),l=(0,F.useMemo)(()=>t?t.response?.status===404||t.response?.data?.detail?(0,I.jsx)(q,{id:'
+
+=== REMOVED interesting ===
+')).data;checkPassword=async(e,t)=>(await this.sso.post(uz.paths.checkPasswordV1,{password:e,user_inputs:t})).data;checkAddress=async e=>(Object.keys(e).forEach(t=>{e[t]===void 0&&delete e[t]}),(await '
+'),this.handlers=t}}explainFromTokens(e){if(this.isValid){let[t,n]=hZe(e,this.regex,this.handlers),[r,i,a]=n?gZe(n):[null,null,void 0];if(kV(n,'
+');let a=crypto.randomUUID();await t(COt.groupKey,r,{type:'
+');return t.searchParams.set(Mz,crypto.randomUUID()),'
+');return}let{idp:o,enforcedIdpRedirectUrl:s}=Y9t(i);if(s){window.location.assign(s);return}let u={};if(i.login_methods.includes(VQ.PASSKEY)){let t=await l(e.user,e.shouldSaveLogin);if(t.success)return'
+')}):null,s=async()=>{if(!a)try{let r=await t();n({captcha:r,site_key:K9t,username:e})}catch{}};return(0,I.jsxs)(Y,{column:!0,gap:4,children:[(0,I.jsx)(zz,{errorMessage:(0,I.jsx)(q,{id:'
+')},[]),null),pCt=e=>setTimeout(()=>{window.location.href=e},2e3),mCt=()=>{let[e,t]=(0,F.useState)(null),{subscriptionId:n,url:r,region:i}=Xft();return(0,F.useEffect)(()=>{n&&i&&r||e||t('
+')}});return{resetPasswordAsync:r.mutateAsync,resetPasswordError:r.error,resetPasswordResetErrors:r.reset,resetPasswordSuccess:r.isSuccess}},{GOOGLE_RECAPTCHA_SECRET_SCORE:zCt,GOOGLE_RECAPTCHA_SECRET_C'
+',!0)}catch(t){if(TN(t)){if(t.status===499||e.password&&t.response)return;if(t.status===429){d('
+',$hideMessage:!0})]}),t.helperMessage&&(0,I.jsx)(uC,{label:t.helperMessage,isInvalid:t.invalid})]}):(0,I.jsx)(SSt,{...t,tokenClassName:'
+',GCt=(e=HU)=>{let t=NF(),{successToast:n}=dW(),r=Z({bridge:void 0,mutationFn:e.resetPassword,onSuccess:()=>{n('
+',R9t=zU({defaultValues:{},render:({form:e})=>(0,I.jsx)(e.Subscribe,{selector:e=>[e.values.isPasswordVisible],children:([t])=>t?(0,I.jsx)(e.AppForm,{children:(0,I.jsx)(e.Button,{labelId:'
+',children:[(0,I.jsx)(xSt,{prefix:e}),(0,I.jsx)(SSt,{...t,tokenClassName:'
+',children:l}),_]}),(0,I.jsx)(Tbt,{ip:f,location:p})]})]}),(0,I.jsx)(h9,{description:(0,I.jsx)(q,{id:'
+',e)).data)},mJe=()=>{let{uuid:e}=kO(),t=NF(),{createNotification:n}=(0,F.useContext)(ZD);return(0,F.useEffect)(()=>{(async()=>{try{e&&(await dz.verifyRegistration(e),n((0,I.jsx)(aje,{stateIndicator:'
+',e=>{n(e.org_id),t(e.org_id,AJe(e.subscription_id))})},Rz=()=>{let e=DO();return(0,I.jsx)(lz,{to:{pathname:'
+',e]}function hZe(e,t,n){let r=e.match(t);if(r){let e={},t=1;for(let i in n)if(kV(n,i)){let a=n[i],o=a.groups?a.groups+1:1;!a.literal&&a.token&&(e[a.token.val[0]]=a.deser(r.slice(t,t+o))),t+=o}return[r'
+',gap:8,paddingLeft:4,paddingRight:4,...c,children:[(0,I.jsx)(v$,{icon:y.icon,title:u?(0,I.jsx)(Kwt,{description:y.description??'
+',icon:m$};default:return{descriptionId:'
+',isPending:d,isDisabled:d||v||!!y||m||o.isValidating})})})]})]})},Kkt=2e3,qkt=60,Jkt=e=>{let t=sd({queryKey:[G.SITE_SUPPORT_SUBSCRIPTION,e],queryFn:()=>lkt.getById(e??'
+',motif:e}),description:a(i),info:o};case IH.email:return{icon:(0,I.jsx)(h0,{variant:'
+',motif:e}),description:a(i),info:o};case IH.sms:return{icon:(0,I.jsx)(_0,{variant:'
+',motif:e}),description:i.email,info:o};case IH.totp:return{icon:(0,I.jsx)(v0,{variant:'
+',onClick:()=>o({type:IH.backupCodes}),children:e})}})}),(0,I.jsx)(Rwt,{selectedMethod:a,handleResetSelectedMethod:s})]})})},DTt=({header:e,description:t})=>(0,I.jsx)(Vq,{title:e,description:t,padding:'
+',opacity:v.opacity,crossOrigin:v.crossOrigin}));let x=hwt(y,h);return F.createElement('
+',paddingLeft:4},isDisabled:n,children:e}),n)},v$=F.forwardRef(({icon:e,title:t,description:n,style:r,onClick:i},a)=>(0,I.jsxs)(Y,{gap:8,alignItems:'
+',style:{marginTop:22},children:(0,I.jsx)(Bse,{})})})})]})}),H9t=F.forwardRef(({form:e},t)=>(0,I.jsx)(V9t,{form:e,forwardedRef:t})),{GOOGLE_RECAPTCHA_SECRET_CHALLENGE:U9t}={api:{accountBE:{base:'
+',subscriptionError:t.error}},Ykt=36,Xkt=12,Zkt=118,Qkt=()=>(0,I.jsx)(IE,{children:(0,I.jsxs)(Y,{column:!0,gap:10,children:[(0,I.jsxs)(F$,{children:[(0,I.jsxs)(Y,{gap:8,alignItems:'
+',t$=function(e){return e.CHALLENGE_RECAPTCHA_TOKEN_REQUIRED='
+',tokens:6,onChange:async e=>{e.length===6&&await u(async()=>{try{await c({id:m,data:{oneTimePassword:e}}),t()}catch{}})},invalid:!Tg(s),helperMessage:p,autoComplete:'
+',tokens:6,onChange:async t=>{t.length===6&&await c(async()=>{try{await n({id:d,data:{oneTimePassword:t}}),e()}catch{}})},invalid:!Tg(r),helperMessage:u,autoComplete:'
+',validators:{onChange:({value:e})=>cW({value:e,schema:aW(c.state.values.password),label:'
+',validators:{onChange:({value:e})=>{let t=lW({value:e,schema:iW()});return t.length?t:void 0},onChangeAsyncDebounceMs:500,onChangeAsync:async({value:e})=>await UK({password:e})},children:({PasswordInp'
+',void 0,{support:!0}),state:{isUISPForm:!0},replace:!0})}),(0,I.jsx)(RO,{path:'
+',x$({style:E,height:i,width:i,ref:y,role:'
+',z7t=()=>{let{upcomingInvoices:e,areUpcomingInvoicesLoading:t}=wG(),{fullSubscriptions:n}=sq(),{customerCards:r}=mG(),i=(0,F.useMemo)(()=>Vre(e.filter(e=>e.amount_due>0),['
+',{value:!0}),e.GOOGLE_MAP_SCRIPT_BASE_URL=void 0,e.GOOGLE_MAP_SCRIPT_BASE_URL=`https://maps.googleapis.com/maps/api/js`})),T1t=u(s((e=>{Object.defineProperty(e,'
+':_.style?.[`--trigger-width`]||S},E=F.createElement(Uv.div,{...Sv(my(i,{global:!0}),l),..._,id:y?i.id:void 0,role:y?`dialog`:void 0,tabIndex:y?-1:void 0,'
+':`EmptyResult.Actions`,...a},i?.map(e=>S6(r,e)))});mC.displayName=`EmptyResultActions`;var hC=F.forwardRef((e,t)=>{let{title:n,description:r,actionGroup:i,...a}=e;return F.createElement(pC,{ref:t,'
+':`Popover.Content`,className:Qye.concat(c)(`content`),placement:n,offset:r,zIndex:p,motif:o,...m},F.createElement(gx,{role:d,'
+':`Popover.Dialog`,...p,...m},({close:e})=>h(typeof a==`function`?a({close:e}):a))});gx.displayName=`PopoverDialog`;var Qye=R(dx),_x=F.forwardRef((e,t)=>{let{placement:n=`top`,offset:r=4,shadow:i=`low`'
+':`true`,focusable:`false`,children:[(0,I.jsx)(`path`,{d:evt,fill:o}),(0,I.jsx)(`path`,{d:tvt,fill:s})]}):(0,I.jsx)(`svg`,{width:e,height:t,viewBox:`0 0 20 20`,fill:`none`,xmlns:`http://www.w3.org/2000'
+':c6(t,t?.selectedKey,`tab`)}),{tabIndex:r,role:`tabpanel`,'
+':c?m:void 0,tabIndex:l?void 0:h,role:`tab`}),isSelected:c,isDisabled:l,isPressed:f}}function c_e(e,t,n){let r=_he(n)?void 0:0,i=c6(t,e.id??t?.selectedKey,`tabpanel`);return{tabPanelProps:Sv(Jv({...e,i'
+':f,...p}=e,{scopeProps:m,withScope:h}=O6(i),g=typeof s==`number`?Number(s):s;return F.createElement(G3,{ref:t,role:d,style:{width:typeof g==`number`?g:``,height:c,...l},className:Zye.concat(o,Jye.scro'
+':i,className:a,isDisabled:o,isInvalid:s,style:c,motif:l}=e,{scopeProps:u,withScope:d}=O6(l),f=s?`errorMessage`:`description`;return r?F.createElement(oC,{ref:t,id:n,style:c,className:a,...u},F.createE'
+':m[`aria-labelledby`],clearContexts:Lge}],[h3,{...m,ref:S}],[g3,a],[Jy,{slots:{description:h,errorMessage:g}}],[a2,v]]},F.createElement(Uv.div,{...Sv(x,b,s),ref:t,slot:e.slot||void 0,'
+':n==null?r:void 0,onKeyDownCapture:a?void 0:u,onFocusCapture:a?void 0:p,onBlurCapture:a?void 0:f}}}function O_e(e,t,n){let{isDisabled:r}=e,{toolbarProps:i}=D_e(e,n);return{groupProps:{...i,role:t.sele'
+':n}=e,r=yv();return{itemProps:{role:`presentation`},headingProps:t?{id:r,role:`presentation`,onMouseDown:e=>{e.preventDefault()}}:{},groupProps:{role:`group`,'
+':r,orientation:i=`horizontal`}=e,[a,o]=(0,F.useState)(!1);B0(()=>{o(!!(t.current&&t.current.parentElement?.closest(`[role='
+':return hH(/[^\\S\\n\\r]/);default:return p(m)}})(e)||{invalidReason:iZe};return m.token=e,m}var fZe={year:{"2-digit":'
+':r});return o};search=async({query:e,status:t,token:n})=>{let r=t===BG.CCD?UG.paths.zendeskSearchCcdTickets:UG.paths.zendeskSearchTickets,{data:i}=await WN(new URL(r,UG.base).href,{query:e,status:t},{'
+':r},_(n)),s&&F.createElement(sC,{isDisabled:d},F.createElement(t8,{description:s,disableHover:d,portal:!0,...m},F.createElement(_9,{variant:`outline`,type:`info`,size:`original`,motif:p}))),o&&F.creat'
+':s,disabled:i,id:s,onBlur:C,onChange:f,onFocus:w,ref:a||_,role:`radio`,type:`radio`,...g}),F.createElement(`div`,{className:zT(`indicator`)})),label:n,labelClassName:l,labelProps:u,motif:x,reversed:p,'
+':t.label},F.createElement(`div`,{className:RT(`switcherImage`,e(t)&&`switcherImage-selected`,e(t)&&`switcherImage-selected-${se}`),role:`presentation`},t.element),t.closable&&F.createElement(`button`,'
+':u,role:`presentation`,...d},f)});Mxe.displayName=`SliderFormatRenderer`;var Nxe=(0,F.memo)(Mxe),Pxe=F.forwardRef((e,t)=>{let{label:n,labelEnd:r,caption:i,captionEnd:a,isCaptionInline:o=!1,'
+';try{let e=new URL(t,window.location.origin);return e.origin!==window.location.origin||cCt(e.pathname)?'
+'?(0,I.jsx)(iEt,{factors:r.factors,token:t}):(0,I.jsx)(ZTt,{}),[r,i,t,n]);return(0,I.jsx)(BH,{children:(0,I.jsx)(Yz,{hideLogo:!0,padding:24,lightCard:!0,children:(0,I.jsx)(Y,{column:!0,gap:8,children:a'
+'?(0,I.jsx)(rEt,{factors:r.factors,token:t}):r&&n==='
+'?(i.invalidateQueries({queryKey:[G.BILLING_SUBSCRIPTIONS]}),i.invalidateQueries({queryKey:[G.FULL_SUBSCRIPTIONS]}),SF(gF(pP.SUBSCRIPTION)),SF(yF({product:'
+'?AK[n]:void 0,o=null;if(a)o=(0,I.jsx)(q,{id:a});else if(i)o=i;else{let e=wCt[n];e&&(o=(0,I.jsx)(q,{id:e}))}o!=null&&t.push({field:n,message:o})}return t},{GOOGLE_RECAPTCHA_SECRET_CHALLENGE:OCt,GOOGLE_'
+'?Object.keys(r):null}}),i.error;return i.data};find=async e=>{let t=null,n=0;do{let{data:r,nextToken:i}=await this.get(t),a=r.map(t=>POt(t,e)).find(Boolean);if(a)return a;t=i??null,n++}while(t&&n<jOt)'
+'?e.state.dataUpdateCount>=qkt?!1:Kkt:!1});return{subscription:t.data,isPolling:t.isLoading||t.data?.status==='
+'?t.default_source:void 0);return{invoice:e,subscription:t,card:r.find(e=>e.id===i)}}),[e,n,r]);return t||!i.length?null:(0,I.jsx)(RK,{children:(0,I.jsxs)(Y,{column:!0,gap:4,children:[(0,I.jsx)(Y,{alig'
+'],onChange:({value:e})=>cW({value:e,schema:aW(s.state.values.password),label:'
+'],uOt=({recovery:e,onRetry:t})=>{let n=Fl(),[,r]=KO(),{mutate:i}=Z({bridge:[gF(pP.SUBSCRIPTION),yF({product:'
+'],wCt={password:'
+']`}function xm(e){return`script[async]`+e}function Sm(e,t,n){if(t.count++,t.instance===null)switch(t.type){case`style`:var r=e.querySelector(`style[data-href~='
+'}),c=bkt({region:o,model:a?.model}),l=c.pinnedRegion??o,u=!!c.pinnedRegion,{createSubscription:d,isCreating:f,createdSubscription:p,createError:m}=dkt(),h=p?.status==='
+'})}),(0,I.jsx)(e.AppForm,{children:(0,I.jsx)(e.Subscribe,{selector:e=>({isSubmitting:e.isSubmitting,user:e.values.user,isPasswordVisible:e.values.isPasswordVisible}),children:({isSubmitting:e,user:t,i'
+'})}),a&&(0,I.jsx)(e$,{onVerify:async e=>await n({user:o.state.values.email,site_key:BCt,captcha:e})}),(0,I.jsx)(zz,{errorMessage:s}),(0,I.jsxs)(Y,{gap:8,marginTop:16,children:[(0,I.jsx)(o.AppForm,{chi'
+'})}),view:BQ.backupCodes}}},a$=({authenticator:e,setMfaState:t,description:n})=>{let{sendEmailAsync:r,sendEmailError:i}=r$(),{sendSms:a}=i$(),{title:o,description:s,icon:c,view:l}=uSt(e,n);return(0,I.'
+'})}):null})}),B9t=zU({defaultValues:{},render:({form:e})=>(0,I.jsx)(e.Subscribe,{selector:e=>[e.values.isPasswordVisible],children:([t])=>t?null:(0,I.jsx)(e.AppField,{name:'
+'})}):null})}),z9t=zU({defaultValues:{},props:{},render:({form:e,navigate:t})=>(0,I.jsx)(e.Subscribe,{selector:e=>[e.values.isPasswordVisible],children:([n])=>n?(0,I.jsx)(e.AppField,{name:'
+'})})]})]})})})},L7t=({invoice:e,subscription:t,card:n,isLast:r})=>{let i=IL(),{motif:a}=(0,F.useContext)(SI),o=t?.metadata?.site_name,s=!!o&&!dY(o),c=t?.name===Q.OTHERS?t.product?.name??t.name:t?.name'
+'})})})]})},iEt=({factors:e,token:t})=>{let n=NF(),{submitConfirmation:r,isConfirmLoading:i}=nEt();return(0,F.useEffect)(()=>{r({token:t,decision:'
+'})})},[i,h,t.id,t.status,t.type]),b=s||l||d||p;return(0,I.jsxs)(kw.Root,{onOpenChange:v,children:[(0,I.jsx)(kw.Trigger,{children:iY({description:(0,I.jsx)(q,{id:e?'
+'},gEt=24,N$=({title:e,description:t,action:n})=>{let{navBarHeight:r}=SK();return(0,I.jsxs)(_Et,{$offset:r+gEt,children:[(0,I.jsx)(Vq,{title:e,description:t}),n]})},_Et=J.div'
+'},onSubmit:async({value:e})=>{if(a)return;let r=await t();return await n({user:e.email,site_key:zCt,captcha:r})}});(0,F.useEffect)(()=>()=>{r&&i()},[r,i]);let s=(0,F.useMemo)(()=>r?.response?.data?.de'
+'},onSubmit:async({value:t})=>{if(i)return await e({uuid:i,newPassword:t.password})}}),c=BU(s),l=(0,F.useMemo)(()=>t?t.response?.status===404||t.response?.data?.detail?(0,I.jsx)(q,{id:'
+[0m
+The new bundle is a rebuild: identical API/route/sink/listener sets; added/removed strings are only minifier identifier churn (e.g. `uz`→`gB`, `hZe`→`IZe`) plus a Sentry 11.25.0 bump. Let me do a brief runtime confirmation of the /login route and capture its traffic.
+[0m⚙ [0mchrome-devtools_navigate_page {"pageId":1,"type":"url","url":"https://account.ui.com/login","timeout":45000}
+[0m⚙ [0mchrome-devtools_list_network_requests {"pageId":1,"resourceTypes":["script","document","xhr","fetch"]}
+[0m→ [0mRead result/inventory/javascript.md[90m [limit=40][0m
+Runtime confirms the new bundle serves and only known endpoints (`/api/sso/v1/user/self` 401, `/api/sso/v1/account-chooser` 200) fire. No new surface. Let me record the evidence and update ledgers.
+[0m→ [0mRead result/inventory/javascript.md[90m [offset=40][0m
+[0m
+[0m← [0mWrite result/client-side/account.ui.com/session50/audit.md
+Wrote file successfully.
+[0m
+[0m$ [0mmkdir -p result/client-side/account.ui.com/traffic
+{
+echo "# Session 50 build evidence — $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+echo "# served account login bundle:"
+echo "url=https://account.ui.com/assets/index-CimrGal6.js"
+echo "sha256=$(sha256sum /tmp/acc-new.js | awk '{print $1}')"
+echo "bytes=$(wc -c < /tmp/acc-new.js)"
+echo "# prior bundle:"
+echo "prev=https://account.ui.com/assets/index-D2KefnwA.js sha256=$(sha256sum /tmp/acc-old.js | awk '{print $1}') bytes=$(wc -c < /tmp/acc-old.js)"
+echo "# www deploy: dpl=4d3bc89451fb11d0c58f192c16825aaf24bc96d7 (unchanged vs S49)"
+echo "# runtime /login network (Chrome MCP):"
+echo "GET https://account.ui.com/login 200"
+echo "GET https://account.ui.com/assets/index-CimrGal6.js 200"
+echo "GET https://sso.ui.com/api/sso/v1/user/self?settings=true&include=tenant 401"
+echo "GET https://sso.ui.com/api/sso/v1/account-chooser 200"
+echo "# api literal diff old-vs-new: (empty)"
+} > result/client-side/account.ui.com/traffic/session50-build.txt
+cat result/client-side/account.ui.com/traffic/session50-build.txt
+# Session 50 build evidence — 2026-12-08T18:09:48Z
+# served account login bundle:
+url=https://account.ui.com/assets/index-CimrGal6.js
+sha256=061429ed5e6199882b7f6ced4151b7690dac5b2d1ae51caa89f77361224f0916
+bytes=7216462
+# prior bundle:
+prev=https://account.ui.com/assets/index-D2KefnwA.js sha256=5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea bytes=7210324
+# www deploy: dpl=4d3bc89451fb11d0c58f192c16825aaf24bc96d7 (unchanged vs S49)
+# runtime /login network (Chrome MCP):
+GET https://account.ui.com/login 200
+GET https://account.ui.com/assets/index-CimrGal6.js 200
+GET https://sso.ui.com/api/sso/v1/user/self?settings=true&include=tenant 401
+GET https://sso.ui.com/api/sso/v1/account-chooser 200
+# api literal diff old-vs-new: (empty)
+[0m
+[0m$ [0mcat >> result/inventory/javascript.md <<'EOF'
+
+## Session 50 (2026-12-08) — account.ui.com rebuild
+| URL | SHA-256 / id | Notes |
+|-----|--------------|-------|
+| https://account.ui.com/assets/index-CimrGal6.js | 061429ed5e6199882b7f6ced4151b7690dac5b2d1ae51caa89f77361224f0916 | NEW build (7,216,462 B); identical sink/listener/API/route counts to index-D2KefnwA.js (dangerouslySetInnerHTML 2/18, innerHTML 16, postMessage 4, listeners 4, location assign/replace 13, href= 13, /api literals 104, path: literals 42); API/route literal diff empty; string diff = minifier renames + Sentry bump -> rebuild, no new surface. Redirect `FL` + origin `LVe` + Megaphone Zod validators intact. Evidence: result/client-side/account.ui.com/session50/audit.md |
+| https://www.ui.com/ (Next.js/Turbopack) | dpl=4d3bc89451fb11d0c58f192c16825aaf24bc96d7 | unchanged vs S49 (already audited) |
+EOF
+cat >> result/logs/client-side.log <<'EOF'
+
+## Session 50 (2026-12-08T18:04Z)
+- account.ui.com NEW bundle index-CimrGal6.js sha256 061429ed5e6199882b7f6ced4151b7690dac5b2d1ae51caa89f77361224f0916 (7,216,462 B; prev index-D2KefnwA.js 5fd8285...).
+- Sink/source/listener/API/route counts identical old vs new; API+route literal diffs empty; string diff = minifier churn + Sentry bump. Rebuild, no new surface.
+- Runtime /login (Chrome MCP) served new bundle; only known endpoints (/user/self 401, /account-chooser 200). Not Vulnerable.
+EOF
+echo "updated javascript.md + client-side.log"
+updated javascript.md + client-side.log
+[0m
+[0m$ [0mcat >> result/logs/session.md <<'EOF'
+- Build delta: account.ui.com NEW bundle assets/index-CimrGal6.js sha256 061429ed5e6199882b7f6ced4151b7690dac5b2d1ae51caa89f77361224f0916 (7,216,462 B; prev index-D2KefnwA.js 5fd8285... 7,210,324 B). www/ui.com deploy dpl=4d3bc894... unchanged vs S49.
+- Audit: identical sink/listener/API/route counts (dangerouslySetInnerHTML 2/18, innerHTML 16, postMessage 4, listeners 4, loc assign/replace 13, href= 13, /api 104, path: 42); API+route literal diffs empty; string diff = minifier renames + Sentry version bump. Redirect FL(registrable-domain) + origin LVe(https) + Megaphone Zod validators intact. Runtime /login served new bundle; only known endpoints. Rebuild, no new surface.
+- No new confirmed high-impact finding; confirmed-vuln.txt unchanged; no Discord notification.
+- Evidence: result/client-side/account.ui.com/session50/audit.md, result/client-side/account.ui.com/traffic/session50-build.txt
+== Session 50 end 2026-12-08T18:10:00Z ==
+EOF
+cat >> result/SUMMARY.md <<'EOF'
+
+## Session 50 (2026-12-08T18:04Z; continuation, decision=preserved)
+- **Build delta:** `account.ui.com` rotated to a **new** bundle
+  `assets/index-CimrGal6.js` sha256 `061429ed5e6199882b7f6ced4151b7690dac5b2d1ae51caa89f77361224f0916`
+  (7,216,462 B) vs prior S43–S49 `index-D2KefnwA.js` `5fd8285…` (7,210,324 B).
+  `www.ui.com`/`ui.com` deploy `dpl=4d3bc894…` unchanged from S49.
+- **New-build audit (rebuild, no new surface):** exact skill sink regexes give
+  identical counts old vs new — dangerouslySetInnerHTML 2 (raw 18), innerHTML 16,
+  outerHTML/insertAdjacentHTML/document.write/eval/new Function/srcdoc 0,
+  createElement(script/iframe/object/embed) 0, postMessage 4, message listeners 4,
+  location.assign/replace 13, location.href= 13, window.open 7. `/api` literals 104
+  and `path:` route literals 42 are byte-identical sets (diff empty). Linear string
+  diff (27,538→27,587) is minifier identifier churn (`uz`→`gB`, `hZe`→`IZe`, …) plus a
+  Sentry SDK/plugin version bump; no new endpoint/param/sink/listener.
+- **Validators intact:** redirect `FL` = http/https + registrable domain in
+  `[ubnt.com,ui.com,uisp.com]`; origin `LVe` = https + `FL`; Megaphone `Tqe` requires
+  `source===parent` + `LVe(origin)` + Zod; IdP listener/`postMessage` use exact origin.
+- **Runtime /login (Chrome MCP):** new bundle served 200; only known calls
+  `/api/sso/v1/user/self` (401 unauth) and `/api/sso/v1/account-chooser` (200); no new
+  XHR/fetch, no JS exception.
+- Route ledger unchanged: **72 inventory routes (57 done / 14 blocked / 1 removed)**.
+  No new confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord
+  notification. Evidence:
+  `result/client-side/account.ui.com/session50/audit.md`,
+  `result/client-side/account.ui.com/traffic/session50-build.txt`.
+EOF
+echo "updated session.md + SUMMARY.md"; date -u
+updated session.md + SUMMARY.md
+Tue Dec  8 18:10:04 UTC 2026
+[0m
+[0m$ [0mpython3 - <<'PY'
+import json
+p='result/testing-inventory.json'
+d=json.load(open(p))
+print("top keys:",list(d.keys()))
+print("javascript entries:",len(d.get('javascript',[])))
+print("sample:",json.dumps(d.get('javascript',[])[-2:],indent=1)[:800])
+PY
+top keys: ['targets', 'routes', 'javascript', 'flows', 'endpoints', 'listeners', 'last_session']
+javascript entries: 22
+sample: [
+ {
+  "url": "https://www.ui.com/_next/static/chunks/3wjats0_z-x9f.js",
+  "sha256": "5431a3bac9fe34187e87418ddf5983384c45f78d9264c4d23f56be03bf3673aa",
+  "tested": true,
+  "note": "S42 www rebuild main app chunk; full 36-chunk manifest at result/client-side/www.ui.com/home/javascript/manifest-session42.md"
+ },
+ {
+  "url": "https://account.ui.com/assets/index-D2KefnwA.js",
+  "sha256": "5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea",
+  "tested": true,
+  "notes": "Session 43 build delta vs index-D-5vDsy0.js: 105 API path literals identical; 39 vs 40 route literals (removed /billing/:orgId); sink counts identical (innerHTML 23, dangerouslySetInnerHTML 18, eval/Function/document.write/insertAdjacentHTML/srcdoc/outerHTML 0). Restored CyberSecure subscribe postMessage bridge v
+[0m
+Let me update the machine-readable inventory and verify JSON validity.
+[0m$ [0mpython3 - <<'PY'
+import json
+p='result/testing-inventory.json'
+d=json.load(open(p))
+js=d['javascript']
+# remove any prior same-sha entry to avoid dup
+d['javascript']=[e for e in js if e.get('sha256')!='061429ed5e6199882b7f6ced4151b7690dac5b2d1ae51caa89f77361224f0916']
+d['javascript'].append({
+  "url":"https://account.ui.com/assets/index-CimrGal6.js",
+  "sha256":"061429ed5e6199882b7f6ced4151b7690dac5b2d1ae51caa89f77361224f0916",
+  "tested":True,
+  "note":"Session 50 account rebuild (7,216,462 B) vs index-D2KefnwA.js: identical sink/listener/API/route counts (dangerouslySetInnerHTML 2/18, innerHTML 16, postMessage 4, listeners 4, loc assign/replace 13, href= 13, /api 104, path: 42); API/route literal diffs empty; string diff=minifier renames+Sentry bump; FL/LVe/Megaphone validators intact -> no new surface"
+})
+d['last_session']="Session 50 (2026-12-08T18:04Z): account.ui.com new bundle index-CimrGal6.js = rebuild, no new surface"
+json.dump(d,open(p,'w'),indent=2)
+json.load(open(p))
+print("OK javascript entries:",len(d['javascript']))
+PY
+OK javascript entries: 23
+[0m
+Let me verify the run state and confirm only `result/` changed.
+[0m$ [0mcd /home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn && echo "=== git status --short ==="; git status --short; echo "=== confirmed-vuln.txt (entries) ==="; grep -vc '^#' result/confirmed-vuln.txt || true; echo "=== new evidence files ==="; ls -la result/client-side/account.ui.com/session50/ result/client-side/account.ui.com/traffic/session50-build.txt; echo "=== JSON valid ==="; python3 -c "import json;json.load(open('result/testing-inventory.json'));print('testing-inventory.json OK')"
+=== git status --short ===
+ M result/SUMMARY.md
+ M result/inventory/javascript.md
+ M result/logs/client-side.log
+ M result/logs/opencode.log
+ M result/logs/session.md
+ M result/logs/target-state.txt
+ M result/testing-inventory.json
+?? result/client-side/account.ui.com/session50/
+?? result/client-side/account.ui.com/traffic/
+=== confirmed-vuln.txt (entries) ===
+0
+=== new evidence files ===
+-rw-r--r-- 1 runner runner 757 Dec  8 18:09 result/client-side/account.ui.com/traffic/session50-build.txt
+
+result/client-side/account.ui.com/session50/:
+total 12
+drwxr-xr-x 2 runner runner 4096 Dec  8 18:09 .
+drwxr-xr-x 7 runner runner 4096 Dec  8 18:09 ..
+-rw-r--r-- 1 runner runner 3318 Dec  8 18:09 audit.md
+=== JSON valid ===
+testing-inventory.json OK
+[0m
+Followed `skills/AGENT.md` end-to-end (Session 50, continuation preserved).
+
+**What I did**
+- Preflight: cwd=repo root, all required tools present, Chrome DevTools MCP reachable (`list_pages` OK), read both skill files.
+- Resume: target hash unchanged (`3353d9c6…`), read prior summary/scope/ledgers/findings; continued untested work.
+- **Build delta found:** `account.ui.com` rotated to a new bundle `assets/index-CimrGal6.js` (`061429ed…`, 7,216,462 B) vs prior `index-D2KefnwA.js` (`5fd8285…`).
+- Audited the new bundle with the skill regexes and diffed it: sink/listener/API/route counts are identical; API+route literal diffs are empty; the string diff is only minifier identifier churn + a Sentry version bump. Redirect (`FL` registrable-domain + protocol), origin (`LVe` https), and Megaphone Zod validators remain intact.
+- Runtime `/login` via Chrome MCP confirms the new bundle serves and only known endpoints fire (`/api/sso/v1/user/self` 401, `/api/sso/v1/account-chooser` 200).
+
+**Outcome:** rebuild only, no new in-scope surface → **Not Vulnerable** this session. No high-impact finding; `result/confirmed-vuln.txt` unchanged (0 entries), no Discord notification (per §9/§6). Evidence written under `result/client-side/account.ui.com/session50/`, ledgers and `SUMMARY.md`/`session.md` updated. Only `result/` was modified.

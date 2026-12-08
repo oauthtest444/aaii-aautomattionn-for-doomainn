@@ -1049,3 +1049,28 @@
   `result/client-side/www.ui.com/traffic/session49-rebuild.txt`,
   `result/client-side/www.ui.com/traffic/session49-www-chunk-hashes.txt`,
   `result/client-side/www.ui.com/traffic/session49-routes-screen.txt`.
+
+## Session 50 (2026-12-08T18:04Z; continuation, decision=preserved)
+- **Build delta:** `account.ui.com` rotated to a **new** bundle
+  `assets/index-CimrGal6.js` sha256 `061429ed5e6199882b7f6ced4151b7690dac5b2d1ae51caa89f77361224f0916`
+  (7,216,462 B) vs prior S43–S49 `index-D2KefnwA.js` `5fd8285…` (7,210,324 B).
+  `www.ui.com`/`ui.com` deploy `dpl=4d3bc894…` unchanged from S49.
+- **New-build audit (rebuild, no new surface):** exact skill sink regexes give
+  identical counts old vs new — dangerouslySetInnerHTML 2 (raw 18), innerHTML 16,
+  outerHTML/insertAdjacentHTML/document.write/eval/new Function/srcdoc 0,
+  createElement(script/iframe/object/embed) 0, postMessage 4, message listeners 4,
+  location.assign/replace 13, location.href= 13, window.open 7. `/api` literals 104
+  and `path:` route literals 42 are byte-identical sets (diff empty). Linear string
+  diff (27,538→27,587) is minifier identifier churn (`uz`→`gB`, `hZe`→`IZe`, …) plus a
+  Sentry SDK/plugin version bump; no new endpoint/param/sink/listener.
+- **Validators intact:** redirect `FL` = http/https + registrable domain in
+  `[ubnt.com,ui.com,uisp.com]`; origin `LVe` = https + `FL`; Megaphone `Tqe` requires
+  `source===parent` + `LVe(origin)` + Zod; IdP listener/`postMessage` use exact origin.
+- **Runtime /login (Chrome MCP):** new bundle served 200; only known calls
+  `/api/sso/v1/user/self` (401 unauth) and `/api/sso/v1/account-chooser` (200); no new
+  XHR/fetch, no JS exception.
+- Route ledger unchanged: **72 inventory routes (57 done / 14 blocked / 1 removed)**.
+  No new confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord
+  notification. Evidence:
+  `result/client-side/account.ui.com/session50/audit.md`,
+  `result/client-side/account.ui.com/traffic/session50-build.txt`.

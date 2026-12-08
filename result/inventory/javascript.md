@@ -59,3 +59,9 @@
 | www lazy chunk 3acl1w_-ow7_0.js | 2afb40afb319edfe5b7c8389ce33003999b24082ec42d9447e28335e81693e9f | same download-started link validator; no dynamic sink |
 | www lazy chunk 2qanuf2swpcc2.js | 95c0affd0b8dd528a4139d6335ad6226603fda116cd51c4622b91f7410f3eb28 | download list; no sink |
 | www lazy chunk 0e6ikhb2wn066.js | 6a3fa2f96cf58c1a1a5db4ac90816fd7726ed27d5003c784a12b77f2c1a80d71 | UI internals; no sink |
+
+## Session 50 (2026-12-08) — account.ui.com rebuild
+| URL | SHA-256 / id | Notes |
+|-----|--------------|-------|
+| https://account.ui.com/assets/index-CimrGal6.js | 061429ed5e6199882b7f6ced4151b7690dac5b2d1ae51caa89f77361224f0916 | NEW build (7,216,462 B); identical sink/listener/API/route counts to index-D2KefnwA.js (dangerouslySetInnerHTML 2/18, innerHTML 16, postMessage 4, listeners 4, location assign/replace 13, href= 13, /api literals 104, path: literals 42); API/route literal diff empty; string diff = minifier renames + Sentry bump -> rebuild, no new surface. Redirect `FL` + origin `LVe` + Megaphone Zod validators intact. Evidence: result/client-side/account.ui.com/session50/audit.md |
+| https://www.ui.com/ (Next.js/Turbopack) | dpl=4d3bc89451fb11d0c58f192c16825aaf24bc96d7 | unchanged vs S49 (already audited) |

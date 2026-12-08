@@ -1,0 +1,14 @@
+# Session 50 build evidence — 2026-12-08T18:09:48Z
+# served account login bundle:
+url=https://account.ui.com/assets/index-CimrGal6.js
+sha256=061429ed5e6199882b7f6ced4151b7690dac5b2d1ae51caa89f77361224f0916
+bytes=7216462
+# prior bundle:
+prev=https://account.ui.com/assets/index-D2KefnwA.js sha256=5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea bytes=7210324
+# www deploy: dpl=4d3bc89451fb11d0c58f192c16825aaf24bc96d7 (unchanged vs S49)
+# runtime /login network (Chrome MCP):
+GET https://account.ui.com/login 200
+GET https://account.ui.com/assets/index-CimrGal6.js 200
+GET https://sso.ui.com/api/sso/v1/user/self?settings=true&include=tenant 401
+GET https://sso.ui.com/api/sso/v1/account-chooser 200
+# api literal diff old-vs-new: (empty)

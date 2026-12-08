@@ -581,6 +581,12 @@
       "sha256": "5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea",
       "tested": true,
       "notes": "Session 43 build delta vs index-D-5vDsy0.js: 105 API path literals identical; 39 vs 40 route literals (removed /billing/:orgId); sink counts identical (innerHTML 23, dangerouslySetInnerHTML 18, eval/Function/document.write/insertAdjacentHTML/srcdoc/outerHTML 0). Restored CyberSecure subscribe postMessage bridge validated (source===parent, https + {ubnt,ui,uisp}.com registrable domain, Zod). Manifest: result/client-side/account.ui.com/login/javascript/manifest-session43.md"
+    },
+    {
+      "url": "https://account.ui.com/assets/index-CimrGal6.js",
+      "sha256": "061429ed5e6199882b7f6ced4151b7690dac5b2d1ae51caa89f77361224f0916",
+      "tested": true,
+      "note": "Session 50 account rebuild (7,216,462 B) vs index-D2KefnwA.js: identical sink/listener/API/route counts (dangerouslySetInnerHTML 2/18, innerHTML 16, postMessage 4, listeners 4, loc assign/replace 13, href= 13, /api 104, path: 42); API/route literal diffs empty; string diff=minifier renames+Sentry bump; FL/LVe/Megaphone validators intact -> no new surface"
     }
   ],
   "flows": [
@@ -1608,13 +1614,5 @@
       "notes": "Session 43: Zod-validated payloads (subscribe.cyber-secure.open etc.); builds internal route via URLSearchParams; no HTML sink. Requires attacker-controlled allowed origin (none found)."
     }
   ],
-  "last_session": {
-    "session": 49,
-    "date": "2026-12-08T01:47:00Z",
-    "build": "account index-D2KefnwA.js sha256 5fd82858...f32ea (unchanged S43-S49); www/ui.com new deploy dpl=4d3bc894... (route nav e8a6a58...), 36 initial + 4 lazy route chunks audited",
-    "result": "New www deploy audited (sinks static/CSS/i18n; ?link= allowlist exact-hostname+https; RSC reflection percent-encoded). No new in-scope route/endpoint/sink/listener. No confirmed high-impact finding.",
-    "routes_done": 57,
-    "routes_blocked": 14,
-    "notes": "Session 49 evidence: result/client-side/www.ui.com/traffic/session49-rebuild.txt"
-  }
+  "last_session": "Session 50 (2026-12-08T18:04Z): account.ui.com new bundle index-CimrGal6.js = rebuild, no new surface"
 }
