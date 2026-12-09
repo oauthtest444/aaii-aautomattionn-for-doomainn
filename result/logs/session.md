@@ -1110,3 +1110,10 @@ target: ui.com; model: deepseek-v4.1-flash-free; cwd: /home/runner/work/aaii-aau
 - No new confirmed high-impact finding; confirmed-vuln.txt unchanged; no Discord notification.
 - Evidence: result/client-side/account.ui.com/session50/audit.md, result/client-side/account.ui.com/traffic/session50-build.txt
 == Session 50 end 2026-12-08T18:10:00Z ==
+
+## Session 51 (continuation)
+- Start: 2026-12-09T10:58Z
+- Target: ui.com (apex, www.ui.com, account.ui.com, in-scope API hosts)
+- Agent/model: opencode / deepseek-v4.1-flash-free
+- Tools: curl, git, node, npx, python3, google-chrome/chromium, chrome-devtools MCP
+- Decision: preserved (target hash unchanged)

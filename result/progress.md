@@ -1288,3 +1288,21 @@ No new confirmed high-impact vulnerability. `confirmed-vuln.txt` unchanged.
 - Evidence: `result/client-side/www.ui.com/traffic/session49-rebuild.txt`,
   `result/client-side/www.ui.com/traffic/session49-www-chunk-hashes.txt`,
   `result/client-side/www.ui.com/traffic/session49-routes-screen.txt`.
+
+## Session 51 (2026-12-09T11:05Z) — new builds audited (no new surface); auth re-verified
+- Build: account `assets/index-ByohfFOG.js` sha256 `e346bf4d…f89d` (+10 B vs S50);
+  105 API literals / 39 route literals / sink counts identical → rebuild only.
+  www `dpl=a1b2886a…` new; 36/36 chunks audited → no app source→sink, no Server
+  Action, no new endpoint/route. `/api/geoip` still 404; `/api/geo-ip` 301 store.
+- Bounded 48-probe reflection/redirect screen: no external Location; only
+  `/training/become-trainer` echoes marker percent-encoded (no breakout);
+  `/contact` 301 same-site. Not Vulnerable.
+- Fresh Account A email-OTP login; self endpoints 200/self-scoped; Zendesk
+  requester-scoped.
+- `passwordless_enabled=true`: unauth `/passwordless/options` returns WebAuthn
+  options with empty allowCredentials (passkey-based; no registered passkey).
+  Unresolved-by-design, not a finding.
+- Route ledger unchanged: **72 routes (57 done / 14 blocked / 1 removed)**; no new
+  high-impact finding; confirmed-vuln.txt unchanged; no Discord notification.
+- Evidence: `result/client-side/www.ui.com/traffic/session51-screen.txt`,
+  `result/server-side/account.ui.com/session51-ledger.md`, `result/logs/session51.md`.

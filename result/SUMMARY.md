@@ -1074,3 +1074,35 @@
   notification. Evidence:
   `result/client-side/account.ui.com/session50/audit.md`,
   `result/client-side/account.ui.com/traffic/session50-build.txt`.
+
+## Session 51 (2026-12-09T11:05Z; continuation, decision=preserved)
+- **Build delta:** `account.ui.com` rotated to `assets/index-ByohfFOG.js` sha256
+  `e346bf4d223d7cb6e85042eb5d1177e54f8d7afbc319715780ecdf207130f89d` (7,216,472 B;
+  +10 B vs S50 `index-CimrGal6.js`). Diff vs S50: 105 `/api` literals identical,
+  39 `path:` route literals identical, sink counts identical, redirect allowlist
+  host counts identical → rebuild only, **no new surface**.
+- **www.ui.com** new deploy `dpl=a1b2886af4667393fc44cae55eafe1d9caa07690`. All 36
+  initial Turbopack chunks served 200 and audited: dangerouslySetInnerHTML 28 /
+  innerHTML 7 / eval,Function,document.write,insertAdjacentHTML,srcdoc,outerHTML 0.
+  All `__html` args are static i18n/CMS or framework internals; `createServerReference`
+  is the React runtime definition (no app Server Action call site); sources resolve
+  only to Next.js/axios/core-js internals. App API literals remain `/api/geo-ip`,
+  `/api/geoip` (404) and `/api/sso/v1/user/self`. No new route/endpoint.
+- **Bounded reflection/redirect screen on new deploy** (8 routes × 6 params = 48
+  probes): no external `Location`; only `/training/become-trainer` echoes the marker,
+  percent-encoded inside the RSC flight payload (no `<svg`/`</script>` breakout);
+  `/contact` 301 is same-site. Not Vulnerable.
+- **Fresh Account A email-OTP login succeeded** (password → 499 → maildrop OTP →
+  `/login/2fa` 200 → UBIC_AUTH). Self endpoints (`/user/self`, `/login/level` L2,
+  sessions, trusted_devices [], mfa, settings, addresses, activity) 200 and
+  self-scoped; Zendesk lists requester-scoped.
+- **New observation:** `settings.passwordless_enabled=true`; unauth
+  `POST /api/sso/v1/passwordless/options {user}` → 200 WebAuthn request options with
+  **empty** `allowCredentials`. Flow is passkey-based and A has no registered passkey,
+  so completion is impossible; second call → 429. Unresolved-by-design, not a finding.
+- Route ledger unchanged: **72 inventory routes (57 done / 14 blocked / 1 removed)**.
+  No new confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord
+  notification. Evidence:
+  `result/client-side/www.ui.com/traffic/session51-screen.txt`,
+  `result/server-side/account.ui.com/session51-ledger.md`,
+  `result/logs/session51.md`.

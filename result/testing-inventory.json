@@ -1,1618 +1,1630 @@
 {
-  "targets": [
-    "ui.com"
-  ],
-  "routes": [
-    {
-      "url": "https://account.ui.com/login",
-      "status": "done",
-      "javascript": [],
-      "notes": "email+password login, 2FA, rate limiting; pre-MFA info disclosure VULN-20261110-002"
-    },
-    {
-      "url": "https://account.ui.com/login/mfa",
-      "status": "done",
-      "javascript": [],
-      "notes": "email OTP accepted; wrong token 403; throttled after ~7 (429)"
-    },
-    {
-      "url": "https://account.ui.com/login/change-email",
-      "status": "done",
-      "javascript": [],
-      "notes": "legacy self-scoped change-email flow; legacy send 403 AUTHENTICATION_FAILED; modern verify/send validates uniqueness"
-    },
-    {
-      "url": "https://account.ui.com/login/change-email/confirm",
-      "status": "blocked",
-      "javascript": [],
-      "notes": "Session 12: still blocked; user.email_changeable absent, confirm route not exposed"
-    },
-    {
-      "url": "https://account.ui.com/login/create-passkey",
-      "status": "blocked",
-      "javascript": [],
-      "notes": "Session 7/12: no registered passkeys; /mfa/webauthn/options returns user/keys not found"
-    },
-    {
-      "url": "https://account.ui.com/login/trust-device",
-      "status": "done",
-      "javascript": [],
-      "notes": "Session 4/12: POST /user/self/device {device_id} -> 204; trusted-session TTL 31536000s"
-    },
-    {
-      "url": "https://account.ui.com/register",
-      "status": "blocked",
-      "javascript": [],
-      "notes": "Session 12: POST /api/sso/v2/users requires _ubiquiti_private_key + captcha + apple_devicecheck_token (not in SPA bundle)"
-    },
-    {
-      "url": "https://account.ui.com/verify",
-      "status": "blocked",
-      "javascript": [],
-      "notes": "Session 4/12: auth redirect to /; verification token is emailed request id, not user uuid"
-    },
-    {
-      "url": "https://account.ui.com/verify/verification-code/:uuid",
-      "status": "blocked",
-      "javascript": [],
-      "notes": "Session 12: PUT .../verification-code/{uuid} -> 404 for user/zero/1; needs emailed request id"
-    },
-    {
-      "url": "https://account.ui.com/reset-password",
-      "status": "blocked",
-      "javascript": [],
-      "notes": "reCAPTCHA + anti-bot (_ubiquiti_private_key/captcha/apple_devicecheck_token) required"
-    },
-    {
-      "url": "https://account.ui.com/reset-password/password-reset-uuid/:uuid",
-      "status": "done",
-      "javascript": [],
-      "notes": "PUT /api/sso/v1/verify/password/{uuid}; user uuid -> 404, needs emailed reset id"
-    },
-    {
-      "url": "https://account.ui.com/account",
-      "status": "done",
-      "javascript": [],
-      "notes": "self profile; mass-assignment of role/accounts ignored"
-    },
-    {
-      "url": "https://account.ui.com/profile",
-      "status": "done",
-      "javascript": [],
-      "notes": "redirects to /account (duplicate route)"
-    },
-    {
-      "url": "https://account.ui.com/security",
-      "status": "done",
-      "javascript": [],
-      "notes": "MFA/sessions/devices/addresses; cross-account ids 404/405/no-op; backup re-mint VULN-20261110-003"
-    },
-    {
-      "url": "https://account.ui.com/security/suspicious/confirm",
-      "status": "blocked",
-      "javascript": [],
-      "notes": "Session 12: inspect/confirm require emailed confirm_token; wrong token fails validation"
-    },
-    {
-      "url": "https://account.ui.com/billing",
-      "status": "blocked",
-      "javascript": [],
-      "notes": "Session 12 (L2): UI loads but billing.svc.ui.com returns 404 Customer not found; billing.svc is outside the approved component list, so no active API testing"
-    },
-    {
-      "url": "https://account.ui.com/billing/:orgId",
-      "status": "removed",
-      "javascript": [],
-      "notes": "Session 12: no organization membership/billing org on test account; Session 43: route literal removed from bundle index-D2KefnwA.js (39 routes vs S42 40). No server test."
-    },
-    {
-      "url": "https://account.ui.com/invoices",
-      "status": "done",
-      "javascript": [],
-      "notes": "Session 12 (L2): route redirects to /billing; invoice list empty"
-    },
-    {
-      "url": "https://account.ui.com/invoices/:invoiceId",
-      "status": "blocked",
-      "javascript": [],
-      "notes": "Session 12: no invoice IDs (no billing customer)"
-    },
-    {
-      "url": "https://account.ui.com/payments",
-      "status": "done",
-      "javascript": [],
-      "notes": "Session 12 (L2): route redirects to /billing; no payment methods"
-    },
-    {
-      "url": "https://account.ui.com/payments/3ds",
-      "status": "blocked",
-      "javascript": [],
-      "notes": "Session 12: no payment/3DS flow without a billing customer"
-    },
-    {
-      "url": "https://account.ui.com/subscriptions",
-      "status": "done",
-      "javascript": [],
-      "notes": "Session 12 (L2): route redirects to /billing; subscription list empty"
-    },
-    {
-      "url": "https://account.ui.com/subscriptions/:service",
-      "status": "blocked",
-      "javascript": [],
-      "notes": "Session 12: no subscriptions on test account"
-    },
-    {
-      "url": "https://account.ui.com/subscriptions/cloud-storage/subscribe",
-      "status": "blocked",
-      "javascript": [],
-      "notes": "Session 12: no subscription context; storage availability 200 but no purchase path exercised"
-    },
-    {
-      "url": "https://account.ui.com/subscriptions/site-support/subscribe",
-      "status": "blocked",
-      "javascript": [],
-      "notes": "Session 12: feature flag allowSiteSupportSubscribe=false"
-    },
-    {
-      "url": "https://account.ui.com/requests",
-      "status": "done",
-      "javascript": [],
-      "notes": "Zendesk own tickets only"
-    },
-    {
-      "url": "https://account.ui.com/requests/:ticketId",
-      "status": "done",
-      "javascript": [],
-      "notes": "cross-account comments 403; write needs x-captcha-token"
-    },
-    {
-      "url": "https://account.ui.com/supportform",
-      "status": "done",
-      "javascript": [],
-      "notes": "resolves to /requests (Zendesk tickets)"
-    },
-    {
-      "url": "https://account.ui.com/supportform-uisp",
-      "status": "done",
-      "javascript": [],
-      "notes": "resolves to external UISP support link"
-    },
-    {
-      "url": "https://account.ui.com/supportform-umr",
-      "status": "done",
-      "javascript": [],
-      "notes": "resolves to /requests"
-    },
-    {
-      "url": "https://account.ui.com/mysupport",
-      "status": "done",
-      "javascript": [],
-      "notes": "resolves to /requests"
-    },
-    {
-      "url": "https://account.ui.com/backups",
-      "status": "done",
-      "javascript": [],
-      "notes": "Session 12 (L2): page renders Active/Archived; no backups; cloudaccess /api/v1/hosts and /ucore backups empty"
-    },
-    {
-      "url": "https://account.ui.com/switch",
-      "status": "done",
-      "javascript": [],
-      "notes": "Session 4/12: logout + login_hint; redirect AC()-validated (no external open redirect)"
-    },
-    {
-      "url": "https://account.ui.com/activate",
-      "status": "done",
-      "javascript": [],
-      "notes": "client-side window.location.replace(activate.ui.com) redirect; no user-controlled sink"
-    },
-    {
-      "url": "https://account.ui.com/logout",
-      "status": "done",
-      "javascript": [],
-      "notes": "GET and POST /api/sso/v1/logout; GET clears .ui.com auth cookies with no CSRF token (VULN-20261110-004, Low, excluded)"
-    },
-    {
-      "url": "https://account.ui.com/idp/login-result",
-      "status": "blocked",
-      "javascript": [],
-      "notes": "Session 7/12: POST /api/sso/v1/idp/login-result {code,state} -> 400 STATE_MISSING; needs server-issued state"
-    },
-    {
-      "url": "https://account.ui.com/msp/idp/setup-result",
-      "status": "done",
-      "javascript": [],
-      "notes": "Session 4/12: postMessage targetOrigin = window.location.origin; safe"
-    },
-    {
-      "url": "https://account.ui.com/subscribe",
-      "status": "done",
-      "javascript": [],
-      "notes": "Session 18: reads ?product=; redirects only to fixed internal subscription paths (/subscriptions, cloud-storage/site-support builders). No external URL, javascript:, or attacker-controlled navigation. Report result/client-side/account.ui.com/subscribe/report.md"
-    },
-    {
-      "url": "https://www.ui.com/",
-      "status": "done",
-      "javascript": [
-        "https://www.ui.com/microsite/static/index-D-lz99wc.js",
-        "https://www.ui.com/microsite/static/Landing-BaDyOaz_.js",
-        "https://www.ui.com/microsite/static/layout-CgCwx8Gc.js"
-      ],
-      "notes": "Session 5: no URL-driven DOM source/sink; static-config redirect only; no in-scope message listener. Session 21: rebuilt as Next.js/Turbopack App Router on Vercel; middleware rewrites to /us/en; no server actions, /_next/image and source maps 404; CVE-2025-29927 middleware-subrequest payloads ineffective S47: new www deploy dpl=ad776059 (36 rotated chunks) audited; static i18n/framework sinks only, no URL source->sink; 48-probe reflection/redirect screen negative."
-    },
-    {
-      "url": "https://unifi.ui.com/ (wildcard *.ui.com)",
-      "status": "done",
-      "javascript": [
-        "/tmp/unifi/main-*.js"
-      ],
-      "notes": "Session 7: wildcard *.ui.com serves UniFi Site Manager SPA. Bundle audit: one app-level dangerouslySetInnerHTML (release-notes blocks from API); no app innerHTML/document.write; postMessage bridge validates .ui.com origin; navigation.requested requires host===\"unifi\" + safe path. No DOM XSS/open redirect. APIs: cloudaccess/enterprise/fabric/ues/storage/config.svc.ui.com."
-    },
-    {
-      "url": "https://unifi.ui.com/invite/:verificationToken?/:hostId?",
-      "status": "done",
-      "javascript": [],
-      "notes": "Session 10: invite accept deep link; ?role= read from query and forwarded to POST cloudaccess/confirm-invitation body -> candidate VULN-20261114-001 (Unresolved, no invitation to test)"
-    },
-    {
-      "url": "https://unifi.ui.com/invite-network-server/:verificationToken?/:hostId?",
-      "status": "done",
-      "javascript": [],
-      "notes": "Session 10: same deep-link role flow for network servers -> VULN-20261114-001"
-    },
-    {
-      "url": "https://www.ui.com/download/releases/:slug",
-      "status": "done",
-      "javascript": [],
-      "notes": "Session 11: slug only reaches React Head (escaped title/meta); no HTML injection. Session 21: re-verified on Next.js rebuild; param percent-encoded in RSC flight payload and canonical/og:url, no breakout"
-    },
-    {
-      "url": "https://www.ui.com/download/software/:slug",
-      "status": "done",
-      "javascript": [],
-      "notes": "Session 11: same as releases slug; no injection. Session 21: same encoding on Next.js rebuild; raw quotes/angle brackets percent-encoded"
-    },
-    {
-      "url": "https://www.ui.com/download/:productFamily",
-      "status": "done",
-      "javascript": [],
-      "notes": "Session 21: Next.js App Router dynamic route; unknown family -> 404 with param percent-encoded in RSC payload/canonical/og:url; no XSS/JSON-LD breakout; /download/unifi 200"
-    },
-    {
-      "url": "https://www.ui.com/download/unifi/download-started",
-      "status": "done",
-      "javascript": [],
-      "notes": "Session 11: ?link= requires https + host in dl.ubnt.com/dl.ui.com/fw-download.ubnt.com; external/javascript stripped. Session 21: allowlist re-confirmed in new chunk 3h4qiliw__8ql.js; 6 bypass variants rejected"
-    },
-    {
-      "url": "https://activate.ui.com/",
-      "status": "done",
-      "javascript": [],
-      "notes": "Session 11: S3 SPA index-1CNh1WqS.js; all paths 200; serial/code/token/redirect/next not reflected"
-    },
-    {
-      "url": "https://www.ui.com/identity/qrcode/desktop/bt_pairing",
-      "status": "done",
-      "javascript": [],
-      "notes": "Session 28 new www route (dpl cf2ef489...): static marketing 'UniFi Endpoint' page; ?code/?token and path markers not reflected; /identity and unknown subpaths 302 -> /endpoint; no source-to-sink flow"
-    },
-    {
-      "url": "https://account.ui.com/subscriptions/cyber-secure/subscribe",
-      "status": "done",
-      "javascript": [
-        "https://account.ui.com/assets/index-CGj0vhTX.js"
-      ],
-      "notes": "Session 30: new CyberSecure subscribe route (feature flag allowCyberSecureSubscribe). Reads gateway_hardware_id/host_id/org/open/payment_intent; no DOM reflection/sink; device ownership checked client-side; sensitive calls go to ips.svc/enterprise.svc (out of scope). Not Vulnerable client-side; server-side Out of Scope."
-    },
-    {
-      "url": "https://unifi.ui.com/iam/roles",
-      "status": "done",
-      "javascript": [
-        "https://unifi.ui.com/main-0.b06362b80fbfc61f.js"
-      ],
-      "notes": "Session 30: route allowlist adds /iam/roles, /iam/roles/:roleId, /iam/roles/new, /iam/all-sites; A has no org/MSP -> 'Get started with UniFi' empty state; MSP API 403. Not Vulnerable (no data)."
-    },
-    {
-      "url": "https://unifi.ui.com/orgsettings",
-      "status": "done",
-      "javascript": [
-        "https://unifi.ui.com/main-0.b06362b80fbfc61f.js"
-      ],
-      "notes": "Session 30: renders empty Site Manager state for A (no org). Not Vulnerable."
-    },
-    {
-      "url": "https://unifi.ui.com/msp/customers",
-      "status": "done",
-      "javascript": [
-        "https://unifi.ui.com/main-7.8d401a13358c5b3e.js"
-      ],
-      "notes": "Session 30: route allowlist /msp, /msp/customers, /msp/team; no MSP membership (fabric.svc 403 no_msp_membership); empty state. Not Vulnerable."
-    },
-    {
-      "url": "https://unifi.ui.com/account/info",
-      "status": "done",
-      "javascript": [
-        "https://unifi.ui.com/main-7.8d401a13358c5b3e.js"
-      ],
-      "notes": "Session 30: route allowlist /account/info; self account info only. Not Vulnerable."
-    },
-    {
-      "url": "https://www.ui.com/ccpa-request/",
-      "status": "done",
-      "javascript": [],
-      "notes": "Session 31: legacy microsite page; embeds third-party OneTrust privacy portal iframe (privacyportal.onetrust.com). No app-level source/sink; query/cookie markers inert. Not Vulnerable."
-    },
-    {
-      "url": "https://www.ui.com/gdpr-request/",
-      "status": "done",
-      "javascript": [],
-      "notes": "Session 31: same OneTrust iframe wrapper; no app-level source/sink. Not Vulnerable."
-    },
-    {
-      "url": "https://www.ui.com/global-request/",
-      "status": "done",
-      "javascript": [],
-      "notes": "Session 31: same OneTrust iframe wrapper; no app-level source/sink. Not Vulnerable."
-    },
-    {
-      "url": "https://account.ui.com/",
-      "status": "done",
-      "javascript": [
-        "https://account.ui.com/assets/index-CGj0vhTX.js"
-      ],
-      "notes": "Session 31: root index route (component BRt) renders authenticated dashboard widgets; no user-controlled source/sink. Not Vulnerable."
-    },
-    {
-      "url": "https://www.ui.com/support/warranty/",
-      "status": "done",
-      "javascript": [],
-      "notes": "Session 38: legacy Django microsite; request URI reflected percent-encoded into og:url + inline globals script; runtime no JS execution; Host spoof 403. Not Vulnerable. Evidence result/client-side/www.ui.com/support-warranty/."
-    },
-    {
-      "url": "https://www.ui.com/compliance/",
-      "status": "done",
-      "javascript": [],
-      "notes": "Session 38: same legacy template; encoded reflection only. Not Vulnerable."
-    },
-    {
-      "url": "https://www.ui.com/distributors/",
-      "status": "done",
-      "javascript": [],
-      "notes": "Session 38: legacy template; newsletter form only; no source->sink. Not Vulnerable."
-    },
-    {
-      "url": "https://www.ui.com/contact/",
-      "status": "done",
-      "javascript": [],
-      "notes": "Session 38: legacy template; no user-controlled source->sink. Not Vulnerable."
-    },
-    {
-      "url": "https://www.ui.com/newsletters/",
-      "status": "done",
-      "javascript": [],
-      "notes": "Session 38: legacy Django; GET 200 sets csrftoken; POST without CSRF -> 403. Not Vulnerable."
-    },
-    {
-      "url": "https://www.ui.com/wafflejs",
-      "status": "done",
-      "javascript": [],
-      "notes": "Session 38: static feature-flag JS constants only. Not Vulnerable."
-    },
-    {
-      "url": "https://www.ui.com/search/",
-      "status": "done",
-      "javascript": [],
-      "notes": "Session 38: empty response; no results page/reflection. Not Vulnerable."
-    },
-    {
-      "url": "https://ui.com/cloud-gateways/resource-calculator",
-      "status": "done",
-      "javascript": [],
-      "notes": "S39: sitemap reflected-param screen (0 raw) + redirect probe (none); static calculator, no URL source->sink. Not Vulnerable."
-    },
-    {
-      "url": "https://ui.com/partner-hub",
-      "status": "done",
-      "javascript": [],
-      "notes": "S39: reflected-param + redirect screen; no sink. Not Vulnerable."
-    },
-    {
-      "url": "https://ui.com/site-support",
-      "status": "done",
-      "javascript": [],
-      "notes": "S39: reflected-param + redirect screen; no sink. Not Vulnerable."
-    },
-    {
-      "url": "https://ui.com/trust-center",
-      "status": "done",
-      "javascript": [],
-      "notes": "S39: reflected-param + redirect screen; no sink. Not Vulnerable."
-    },
-    {
-      "url": "https://ui.com/whats-new",
-      "status": "done",
-      "javascript": [],
-      "notes": "S39: reflected-param + redirect screen; no sink. Not Vulnerable."
-    },
-    {
-      "url": "https://www.ui.com/training/become-trainer",
-      "status": "done",
-      "javascript": [],
-      "notes": "S39: query marker percent-encoded (no raw reflection); no open redirect. Not Vulnerable."
-    },
-    {
-      "url": "https://www.ui.com/eula/",
-      "status": "done",
-      "javascript": [],
-      "notes": "S39: query marker percent-encoded in legacy template (like S38 www); no breakout. Not Vulnerable."
-    },
-    {
-      "url": "https://www.ui.com/legal/",
-      "status": "done",
-      "javascript": [],
-      "notes": "S39: query marker percent-encoded; no breakout. Not Vulnerable."
-    }
-  ],
-  "javascript": [
-    {
-      "url": "https://account.ui.com/assets/index-BAUIMHQa.js",
-      "sha256": "29983e5e6456bd59b9c4ecbf8283cecf80afca76bbed01b48be19b092855c18a",
-      "tested": true,
-      "notes": "Session 5 full-bundle pass: 18 dangerouslySetInnerHTML (17 library, 1 app Zendesk html_body via html-react-parser), 4 message listeners, redirect sinks AC-gated"
-    },
-    {
-      "url": "https://www.ui.com/microsite/static/index-D-lz99wc.js",
-      "sha256": "851df604e5c21167cf0149398de31407dcef62953a4882c26ab5958e348f9ec2",
-      "tested": true,
-      "notes": "www home: sources/sinks reviewed; no URL-driven flow"
-    },
-    {
-      "url": "https://www.ui.com/microsite/static/Landing-BaDyOaz_.js",
-      "sha256": "be75267c9ec1564ff7bc6314b897dfce964aa0a554003976d6ea374d317be719",
-      "tested": true,
-      "notes": "www home: no sinks"
-    },
-    {
-      "url": "https://www.ui.com/microsite/static/layout-CgCwx8Gc.js",
-      "sha256": "2e611cc883b237f44314bd83bc5b361ef35498a8df146f8fca4c0c8ea6709f7a",
-      "tested": true,
-      "notes": "www home: no sinks"
-    },
-    {
-      "url": "https://unifi.ui.com/main-2.99fff016d6b090e8.js",
-      "sha256": "ad70542058907ba06cf236c160e62c0e49c833bfcdb9b0b39b832948e01d22c1",
-      "tested": true,
-      "notes": "Session 10: Site Manager SPA chunk (invite deep-link component reads ?role= and passes to acceptFromDeepLink); no new app-level XSS sinks"
-    },
-    {
-      "url": "https://unifi.ui.com/main-7.89817c7552da11f1.js",
-      "sha256": "c9b7ad08ce1ef1ce9a6d5a1aa67c53475cd1cddcef225d4cde0dc9c7cab61083",
-      "tested": true,
-      "notes": "Session 16 Site Manager build; validated bridge/navigation; no new sink"
-    },
-    {
-      "url": "https://account.ui.com/assets/index-CYDY7PBp.js",
-      "sha256": "14c9788ebdf32e9a2d9763821836589c4703e5910a2aade9f5e55ffce2d14a1b",
-      "tested": true,
-      "notes": "Session 14 current build (7,150,439 B): same 99 API paths/42 routes; new MFA/chat paths; no new app sink"
-    },
-    {
-      "url": "https://unifi.ui.com/main-0.4943c3d68170aaef.js",
-      "sha256": "43393b8a50cbef169c920d7fca36bc920cbb3774426fb06e85076205d35b9209",
-      "tested": true,
-      "notes": "Session 14 Site Manager build; account-bridge origin .endsWith(\".ui.com\"), navigation.requested host/path validated"
-    },
-    {
-      "url": "https://unifi.ui.com/main-0.2678141fb293ea0d.js",
-      "sha256": "5bccf419e7c7f1c80db476fb3c96cd1e329c38b0036a78fd562c9d2293993a1b",
-      "tested": true,
-      "notes": "Session 16 Site Manager build; bridge origin .endsWith(.ui.com), uid portal host constrained, ?link= stored only; no new sink"
-    },
-    {
-      "url": "https://www.ui.com/microsite/static/index-BfxHSOgp.js",
-      "sha256": "0722ab3b72947505fffdf3b406b68d957e204215c00a26489eba112c8eae58f9",
-      "tested": true,
-      "notes": "Session 15/16 www build; static/i18n HTML sinks; download link https+allowlist"
-    },
-    {
-      "url": "https://account.ui.com/assets/index-DUlTrD1u.js",
-      "sha256": "a26e5447814525949b83fe3e5b39dde4d2145fddfad86f6fd96596782b680f5c",
-      "tested": true,
-      "notes": "Session 18/19 current build (6,941,256 B): 98 API paths / 42 routes identical to index-CYDY7PBp.js; sinks unchanged (dangerouslySetInnerHTML 18, .innerHTML= 16, eval 0, new Function 0, document.write 0); build/dependency refresh only"
-    },
-    {
-      "url": "https://account.ui.com/assets/index-YVfMK5j0.js",
-      "sha256": "5cb23f647dd2ec363085f9c31da9c8d6d7fc64c0d15811f9fb129a97316c7bfa",
-      "tested": true,
-      "notes": "Session 28 current build (6,961,507 B): 99 API paths + sink counts identical to index-DUlTrD1u.js; redirect validator identical (ubnt.com/ui.com/uisp.com + http/https); additions are Sentry 11.x messages + inline passkey SVG assets (dependency bump)"
-    },
-    {
-      "url": "https://account.ui.com/assets/index-CGj0vhTX.js",
-      "sha256": "970b5e85d8ffc487ace4411370a024fb8f7fa696ecea35157d26f417dd9c7375",
-      "tested": true
-    },
-    {
-      "url": "https://unifi.ui.com/main-0.b06362b80fbfc61f.js",
-      "sha256": "d2ea5d543f196b3834a8ab78d33ff8418a9b6aa761ee3518e985e41defc5d048",
-      "tested": true
-    },
-    {
-      "url": "https://unifi.ui.com/main-7.8d401a13358c5b3e.js",
-      "sha256": "43cafdad00fb552b476909e0f65faecece40dc65aa3c88cbeb450be7c5c0658a",
-      "tested": true
-    },
-    {
-      "url": "https://unifi.ui.com/runtime.393f084b414f2652.js",
-      "sha256": "275eb2e0bcaa4907e42e50bff399efdbdd8d6d272d343962172fe767be2ebcae",
-      "tested": true
-    },
-    {
-      "url": "https://unifi.ui.com/chunk-resolve-legacy-pseudonym-sweep.e88f3e91.js",
-      "sha256": "aa64d07ba8582fd1effc96b470667a4cf345cb2ee693a5f064f41c16d763ba87",
-      "tested": true
-    },
-    {
-      "url": "https://unifi.ui.com/main-0.b06362b80fbfc61f.js (S31 sink re-audit)",
-      "sha256": "d2ea5d543f196b3834a8ab78d33ff8418a9b6aa761ee3518e985e41defc5d048",
-      "tested": true,
-      "notes": "Session 31: fresh sink audit of current Site Manager build (main-0/2..7, runtime). 0 innerHTML/eval/Function/document.write/srcdoc/insertAdjacentHTML; 1 dangerouslySetInnerHTML = Zod-validated release notes (server-authored). Redirect/open helpers use fixed accountPortal root or validated internal paths. No URL-reachable DOM XSS -> CORS chain stays blocked."
-    },
-    {
-      "url": "https://account.ui.com/assets/index-D7cQ-F1j.js",
-      "sha256": "f75b4c9c740a61e5794cd7a707e81d17dad65972fe8349a39c3da8fa82fd303a",
-      "tested": true,
-      "notes": "Session 33 current build (7,279,731 B): 116 API path literals + sink counts identical to index-CGj0vhTX.js; string diff is minifier variable renames only -> dependency rebuild, no new surface."
-    },
-    {
-      "url": "https://account.ui.com/assets/index-D-5vDsy0.js",
-      "sha256": "0c2076d214acea6288930a28cdf17cb6d2126d8604dd9803158b9518891c68ea",
-      "tested": true,
-      "notes": "Session 41 build delta: 104 API path literals + 43 route path literals identical to index-D7cQ-F1j.js; sink counts identical (innerHTML 23, dangerouslySetInnerHTML 18, eval/Function/document.write/insertAdjacentHTML/srcdoc/outerHTML 0); diff = minifier renames/static assets. Regex pass: no new source/sink/message listener; k0e redirect validator unchanged."
-    },
-    {
-      "url": "https://www.ui.com/_next/static/chunks/3wjats0_z-x9f.js",
-      "sha256": "5431a3bac9fe34187e87418ddf5983384c45f78d9264c4d23f56be03bf3673aa",
-      "tested": true,
-      "note": "S42 www rebuild main app chunk; full 36-chunk manifest at result/client-side/www.ui.com/home/javascript/manifest-session42.md"
-    },
-    {
-      "url": "https://account.ui.com/assets/index-D2KefnwA.js",
-      "sha256": "5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea",
-      "tested": true,
-      "notes": "Session 43 build delta vs index-D-5vDsy0.js: 105 API path literals identical; 39 vs 40 route literals (removed /billing/:orgId); sink counts identical (innerHTML 23, dangerouslySetInnerHTML 18, eval/Function/document.write/insertAdjacentHTML/srcdoc/outerHTML 0). Restored CyberSecure subscribe postMessage bridge validated (source===parent, https + {ubnt,ui,uisp}.com registrable domain, Zod). Manifest: result/client-side/account.ui.com/login/javascript/manifest-session43.md"
-    },
-    {
-      "url": "https://account.ui.com/assets/index-CimrGal6.js",
-      "sha256": "061429ed5e6199882b7f6ced4151b7690dac5b2d1ae51caa89f77361224f0916",
-      "tested": true,
-      "note": "Session 50 account rebuild (7,216,462 B) vs index-D2KefnwA.js: identical sink/listener/API/route counts (dangerouslySetInnerHTML 2/18, innerHTML 16, postMessage 4, listeners 4, loc assign/replace 13, href= 13, /api 104, path: 42); API/route literal diffs empty; string diff=minifier renames+Sentry bump; FL/LVe/Megaphone validators intact -> no new surface"
-    }
-  ],
-  "flows": [
-    {
-      "source": "GET /zendesk/comments/{id} html_body",
-      "sink": "html-react-parser -> React DOM",
-      "file": "account index-BAUIMHQa.js ~6404335 (WLt)",
-      "status": "not-vulnerable",
-      "evidence": "result/findings/VULN-20261111-001/",
-      "notes": "Zendesk escapes user HTML in html_body (&lt;b&gt;, &lt;img&gt;); no JS execution."
-    },
-    {
-      "source": "static route config to",
-      "sink": "window.location.href (vg)",
-      "file": "www index-D-lz99wc.js",
-      "status": "not-vulnerable",
-      "evidence": "result/client-side/www.ui.com/home/flows.md"
-    },
-    {
-      "source": "window.location.pathname",
-      "sink": "language-switch same-origin URL (ad)",
-      "file": "www index-D-lz99wc.js",
-      "status": "not-vulnerable",
-      "evidence": "result/client-side/www.ui.com/home/flows.md"
-    },
-    {
-      "source": "?role= query param on /invite|/invite-network-server deep link",
-      "sink": "POST https://cloudaccess.svc.ui.com/confirm-invitation body.role",
-      "file": "unifi.ui.com main-2 (acceptFromDeepLink) + main-7 (module 567899 confirmInvitation)",
-      "status": "candidate",
-      "evidence": "result/findings/VULN-20261114-001/",
-      "notes": "Client-supplied role (admin|owner) sent to confirm-invitation; server trust unverified (test account has no invitation; bogus device -> DEVICE_OFFLINE regardless of role)."
-    },
-    {
-      "source": "window.name / ancestorOrigins / document.referrer (account-frame bridge)",
-      "sink": "window.parent.postMessage (sso.account.changed / navigation.requested / billing.*)",
-      "file": "account index-DUlTrD1u.js ~782410,2595202,2606404,2607157 (FS/VS/Wge/Gge/Rw)",
-      "status": "not-vulnerable",
-      "evidence": "result/server-side/account.ui.com/traffic/session26-newcover.txt",
-      "notes": "targetOrigin Gge()='*' only in non-prd builds; prod requires https + NS() host allowlist (ui.com/ubnt.com/uisp.com). Inbound Megaphone $$ requires source===parent + kw(origin)+Zod. Popup lIt uses targetOrigin=self. No PII leak/authorization bypass. Session 26."
-    },
-    {
-      "source": "www identity bt_pairing path/query markers",
-      "sink": "none (no reflection/sink)",
-      "file": "www _next chunks 02aqcd17vx73t.js / 0w9snb1cuo60k.js",
-      "status": "not-vulnerable",
-      "evidence": "result/client-side/www.ui.com/identity-qrcode-desktop-bt_pairing/route-report.md",
-      "notes": "Session 28: only appview query param consumed on www (inert); markers not reflected; postMessage handlers are axios internals"
-    },
-    {
-      "source": "location.search (?q / ?s / ?serial / ?email / any param)",
-      "sink": "<meta property=og:url> + inline $.fn.globals.set(\"url\",{absolute:...}) string",
-      "file": "www.ui.com legacy Django microsite template (support/warranty, compliance, newsletters)",
-      "status": "not-vulnerable",
-      "evidence": "result/client-side/www.ui.com/support-warranty/",
-      "notes": "Session 38: full query percent-encoded on reflection; runtime window.__xss=null, 0 svg[onload]."
-    }
-  ],
-  "endpoints": [
-    {
-      "method": "GET",
-      "url": "https://sso.ui.com/api/sso/v1/search/email/{email}",
-      "auth": false,
-      "observations": "204 exists, 404 absent, 429 rate limited; VULN-20261110-001"
-    },
-    {
-      "method": "GET",
-      "url": "https://sso.ui.com/api/sso/v1/search/username/{username}",
-      "auth": false,
-      "observations": "204 exists, 404 absent, 429 rate limited; VULN-20261110-001"
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/login",
-      "auth": false,
-      "observations": "body {user,password}; correct -> 499 required 2fa + UUID/MFA metadata; VULN-20261110-002"
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/login/2fa",
-      "auth": false,
-      "observations": "body {token}; wrong -> 403 INVALID_CREDENTIAL; 429 after ~7 attempts"
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/user/self/2fa/backup",
-      "auth": true,
-      "observations": "requires L2: level 1 -> 499 L2_REQUIRED; at L2 mints 10 backup codes; earlier \"no re-auth\" claim not reproducible at L1 (VULN-20261110-003 severity note)"
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/user/self/2fa",
-      "auth": true,
-      "observations": "409 MFA_ALREADY_ENABLED on test account"
-    },
-    {
-      "method": "GET",
-      "url": "https://sso.ui.com/api/sso/v1/shopify_login",
-      "auth": false,
-      "observations": "302 to fixed https://account.ui.com/login?shopify=true&region=us; params ignored"
-    },
-    {
-      "method": "PATCH",
-      "url": "https://sso.ui.com/api/sso/v1/user/self/settings",
-      "auth": true,
-      "observations": "empty body 200; returns theme/newsletter/fabric/timezone/passwordless fields"
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/user/self/email/verify/send",
-      "auth": true,
-      "observations": "body {email}; existing email -> 400 'This field must be unique'; Session 26: benign 204; CRLF -> 400 PARSE_ERROR; %0d%0a -> 400 invalid email; case-insensitive uniqueness -> no header injection/ATO"
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/legacy/user/self/email/send",
-      "auth": true,
-      "observations": "403 AUTHENTICATION_FAILED even with full session"
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/user/self/zendesk_user",
-      "auth": true,
-      "observations": "empty JSON -> 200 empty; GET -> 405"
-    },
-    {
-      "method": "DELETE",
-      "url": "https://sso.ui.com/api/sso/v1/account-chooser/{opaque_id}",
-      "auth": true,
-      "observations": "Session 19: random id -> 204; clean cross-account test: B deleting A's opaque_id -> 204 but A's saved entry remains (A GET still returns it). Cookie-scoped/idempotent, not an IDOR."
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/user/self/login/level",
-      "auth": true,
-      "observations": "body {password}; re-auth to level 2 for 1800s (password only, MFA not required by design); refresh attempt with password -> 499. Session 10"
-    },
-    {
-      "method": "DELETE",
-      "url": "https://sso.ui.com/api/sso/v1/user/self/login/level",
-      "auth": true,
-      "observations": "Session 10 corrected: returns {level:1} but is a NO-OP on the active token (GET /login/level still reports 2 and sensitive ops still succeed); not an actual downgrade."
-    },
-    {
-      "method": "GET",
-      "url": "https://sso.ui.com/api/sso/v1/user/self/login/level",
-      "auth": true,
-      "observations": "returns {level,time_left_seconds}; L2 -> L1 on expiry; at genuine L1 sensitive ops return 499 L2_REQUIRED. Session 10"
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/user/self/picture",
-      "auth": true,
-      "observations": "raw body with Content-Type image/*; svg+xml -> 415 unsupported; png -> 200 {picture:https://account-cdn.svc.ui.com/<uuid>}; stored object served image/png; text/html+png bytes returns URL but object AccessDenied (no content-type control)"
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/user/self/device",
-      "auth": true,
-      "observations": "body {device_id}; 204; marks device trusted after MFA"
-    },
-    {
-      "method": "GET",
-      "url": "https://sso.ui.com/api/sso/v1/user/self/addresses",
-      "auth": true,
-      "observations": "self only; list of addresses"
-    },
-    {
-      "method": "GET",
-      "url": "https://sso.ui.com/api/sso/v1/user/self/sessions",
-      "auth": true,
-      "observations": "self only; session metadata incl. IP/geo"
-    },
-    {
-      "method": "GET",
-      "url": "https://sso.ui.com/api/sso/v1/user/self/trusted_devices",
-      "auth": true,
-      "observations": "self only; device metadata"
-    },
-    {
-      "method": "GET",
-      "url": "https://sso.ui.com/api/sso/v1/user/self/mfa",
-      "auth": true,
-      "observations": "self only; authenticators (email/backup_code)"
-    },
-    {
-      "method": "GET",
-      "url": "https://sso.ui.com/api/sso/v1/user/self/activity",
-      "auth": true,
-      "observations": "self only; uuid query ignored"
-    },
-    {
-      "method": "PUT",
-      "url": "https://sso.ui.com/api/sso/v1/user/self",
-      "auth": true,
-      "observations": "Session 16 mass assignment: scopes/account_type/is_staff/groups/mfa_required/is_superadmin -> 204 but not persisted; session_ttl_seconds -> 499 L2_REQUIRED. Evidence result/server-side/account.ui.com/traffic/session16-mass-assignment.txt."
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/user/self/mfa/email",
-      "auth": true,
-      "observations": "add email authenticator -> 499 L2_REQUIRED at level 1"
-    },
-    {
-      "method": "GET",
-      "url": "https://sso.ui.com/api/sso/v1/account-chooser",
-      "auth": true,
-      "observations": "Session 19: driven by the HttpOnly ACCOUNT_CHOOSER cookie (Domain sso.ui.com, SameSite=Strict); returns only the caller's own saved entry (opaque_id, username, email, picture_url, remembered_at). A pre-MFA UBIC_2FA session with the cookie also returns the own entry. Session 41: fresh A cookie is opaque base64 `~20250930|blob|sig1|sig2|sig3`; one-character tamper -> 400 {\"error\":\"Invalid cookie\"}; GET returns only A's own entry. Server-verified, not forgeable."
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/user/{uuid}/roles/beta",
-      "auth": true,
-      "observations": "403 \"mismatching UUID\" when path uuid != session user; no IDOR"
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/suspicious/confirm/inspect",
-      "auth": true,
-      "observations": "requires field confirm_token; invalid -> validation error; token emailed"
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/suspicious/confirm",
-      "auth": true,
-      "observations": "requires confirm_token + valid decision; token emailed"
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/mfa/webauthn/options",
-      "auth": true,
-      "observations": "404 \"User or verified keys not found\" when no passkeys registered"
-    },
-    {
-      "method": "GET",
-      "url": "https://sso.ui.com/api/sso/v1/logout",
-      "auth": false,
-      "observations": "302 to account.ui.com/login and clears UBIC_AUTH/UBIC_2FA/CloudFront cookies for .ui.com (logout CSRF, VULN-20261110-004)"
-    },
-    {
-      "method": "POST",
-      "url": "https://cloudaccess.svc.ui.com/create-credentials",
-      "auth": true,
-      "observations": "Mints AWS STS creds (accessKeyId/secretKey/sessionToken, us-west-2) for session user; CORS reflects any https *.ui.com Origin with credentials (verified in-browser from https://evil.ui.com). identityId/role/orgId body or X-Identity-Id header cannot override. Unresolved: needs attacker-controlled *.ui.com content."
-    },
-    {
-      "method": "GET",
-      "url": "https://enterprise.svc.ui.com/api/v2/organizations",
-      "auth": true,
-      "observations": "Out of scope (observed only): returns [] for test user; CORS reflects any https *.ui.com Origin with credentials."
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/idp/login-result",
-      "auth": false,
-      "observations": "Body {code,state}; arbitrary/empty state -> 400 STATE_MISSING (server-issued state required). Blocked."
-    },
-    {
-      "method": "POST",
-      "url": "https://account.svc.ui.com/zendesk/search_tickets",
-      "auth": true,
-      "observations": "Requires header x-captcha-token; missing -> 400 \"reCAPTCHA token was not provided\". Blocked (headless captcha)."
-    },
-    {
-      "method": "POST",
-      "url": "https://account.svc.ui.com/zendesk/ticket",
-      "auth": true,
-      "observations": "Body requester.email ignored; requester_id forced to session user. No cross-account injection."
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/passwordless/options",
-      "auth": false,
-      "observations": "Session 8: requires body {user}; schema-valid request -> 429 RATE_LIMITED (retry_after:0); no SPA call site"
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/passwordless/login",
-      "auth": false,
-      "observations": "Session 8: credential payload required (400 VALIDATION_ERROR otherwise); -> 429 RATE_LIMITED; flow blocked"
-    },
-    {
-      "method": "GET",
-      "url": "https://account.svc.ui.com/zendesk/user",
-      "auth": false,
-      "observations": "Session 8: unauthenticated -> 401 UNAUTHORIZED; traversal/encoding variants no bypass Session 41: identity headers (X-User-Id/X-Account-Id/X-Email/X-Forwarded-User/X-Remote-User/X-Zendesk-User-Id/X-Requester-Id = B) all ignored; still only A. Session-bound."
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/user/self/login/level/refresh",
-      "auth": true,
-      "observations": "auth:true; L2 -> 200 extends time_left to 1800; L1 -> 499 L2_REQUIRED; pre-MFA -> 401. Session 10"
-    },
-    {
-      "method": "GET",
-      "url": "https://cloudaccess.svc.ui.com/api/v1/hosts",
-      "auth": "SigV4",
-      "observations": "auth:SigV4; {\"data\":[],\"nextToken\":null} for test account; requires execute-api SigV4 (us-west-2). Session 10"
-    },
-    {
-      "method": "GET",
-      "url": "https://cloudaccess.svc.ui.com/devices",
-      "auth": "SigV4",
-      "observations": "auth:SigV4; [] for test account. Session 10"
-    },
-    {
-      "method": "GET",
-      "url": "https://cloudaccess.svc.ui.com/sites",
-      "auth": "SigV4",
-      "observations": "auth:SigV4; {\"sites\":[],\"nextToken\":null} for test account. Session 10"
-    },
-    {
-      "method": "GET",
-      "url": "https://cloudaccess.svc.ui.com/invitations?type=all",
-      "auth": "SigV4",
-      "observations": "auth:SigV4; [] (no pending invitations); path is /invitations NOT /api/v1/invitations (404). Session 10"
-    },
-    {
-      "method": "POST",
-      "url": "https://cloudaccess.svc.ui.com/confirm-invitation",
-      "auth": "SigV4",
-      "observations": "auth:SigV4; body {deviceId,verificationToken,role}; role client-controlled via ?role= deep link; bogus device -> 400 DEVICE_OFFLINE regardless of role. Candidate VULN-20261114-001 (Unresolved). Session 10"
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/user/self/token/setup",
-      "auth": "session",
-      "observations": "Session 11: body {token}; returns device_name for valid code; 401 unauth; CORS reflects any *.ui.com Origin with credentials"
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/user/self/token/login",
-      "auth": "session",
-      "observations": "Session 11: body {token}; approves device login; 401 unauth; CORS reflects any *.ui.com Origin with credentials"
-    },
-    {
-      "method": "GET",
-      "url": "https://download.svc.ui.com/v1/downloads?page=999999999999999999999",
-      "auth": "none",
-      "observations": "Session 11 (out-of-scope *.svc, observed): HTTP 500 empty body; error handling only, not reportable"
-    },
-    {
-      "method": "POST",
-      "url": "https://download.svc.ui.com/v1/downloads/search",
-      "auth": "none",
-      "observations": "Session 11 (out-of-scope *.svc, observed): {\"search\":\"unifi\"} -> HTTP 204 empty"
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/user/self/mfa/email/{id}/verify",
-      "auth": "session/L1",
-      "observations": "Session 14: pre-MFA 401; L1 needs oneTimePassword field; cross-account id 404"
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/user/self/mfa/email/{id}/send",
-      "auth": "session/L1",
-      "observations": "Session 14: own 204; cross-account id 404"
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/user/self/mfa/totp",
-      "auth": "session/L1",
-      "observations": "Session 14: L1 -> 499 L2_REQUIRED"
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/user/self/mfa/totp/{id}/verify",
-      "auth": "session/L2",
-      "observations": "Session 14: cross-account B totp 404"
-    },
-    {
-      "method": "DELETE",
-      "url": "https://sso.ui.com/api/sso/v1/user/self/mfa/{totp,email}/{id}",
-      "auth": "session/L2",
-      "observations": "Session 14: cross-account B ids 404"
-    },
-    {
-      "method": "GET",
-      "url": "https://sso.ui.com/api/sso/v1/user/self/mfa/push/poll-login",
-      "auth": "session/L1",
-      "observations": "Session 14: 400 Invalid session without login push"
-    },
-    {
-      "method": "GET",
-      "url": "https://sso.ui.com/api/sso/v1/user/self/mfa/push/{id}/poll-setup",
-      "auth": "session/L1",
-      "observations": "Session 14: unknown id 404"
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/user/self/2fa/reset",
-      "auth": "session/L1",
-      "observations": "Session 14: 404 no route"
-    },
-    {
-      "method": "POST",
-      "url": "https://account.svc.ui.com/chat/messaging/jwt",
-      "auth": "session/L1",
-      "observations": "Session 14: session-bound JWT; body email/external_id/user_id ignored; unauth 401 Session 17: after cross-user queue POST, JWT external_id remains the caller's uuid; queue/JWT session-bound."
-    },
-    {
-      "method": "GET",
-      "url": "https://sso.ui.com/api/sso/v1/user/self/roles",
-      "auth": true,
-      "observations": "Session 16: 200 fixed beta role list for A and B; not privilege-bearing. POST -> 405 METHOD_NOT_ALLOWED."
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/address/validator",
-      "auth": false,
-      "observations": "Session 16: unauthenticated; valid US address -> 204; missing country -> 400 country required; invalid country / >10-char postal -> 400. OPTIONS reflects any https://*.ui.com Origin with credentials (known CORS class). No object access/injection."
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v2/user/self/mfa/email/{id}/send",
-      "auth": true,
-      "observations": "Session 16: own id -> 200 + otp_prefix; cross-account B id -> 404 No EmailAuthenticator matches; unauthenticated -> 401."
-    },
-    {
-      "method": "GET",
-      "url": "https://account.svc.ui.com/zendesk/tickets/ccd",
-      "auth": "session/L1",
-      "observations": "Session 17: {\"tickets\":[],\"totalTickets\":0} for A and B; no data."
-    },
-    {
-      "method": "GET",
-      "url": "https://account.svc.ui.com/chat/queue",
-      "auth": "session/L1",
-      "observations": "Session 17: session-bound queue position; 404 when not queued."
-    },
-    {
-      "method": "POST",
-      "url": "https://account.svc.ui.com/chat/queue",
-      "auth": "session/L1",
-      "observations": "Session 17: body {userId,department}; userId optional/ignored (missing -> 201); cross-user body userId does not queue the other account and messaging JWT stays session user; arbitrary department echoed. Not Vulnerable (session-bound)."
-    },
-    {
-      "method": "DELETE",
-      "url": "https://account.svc.ui.com/chat/queue",
-      "auth": "session/L1",
-      "observations": "Session 17: 204 removes own queue entry."
-    },
-    {
-      "method": "GET",
-      "url": "https://sso.ui.com/api/sso/v1/user/self/2fa",
-      "auth": "session/L1",
-      "observations": "Session 19: OPTIONS allow GET, POST, HEAD, OPTIONS (no DELETE); GET and POST -> 409 {\"detail\":\"2fa is yet enabled\",\"error\":\"MFA_ALREADY_ENABLED\"}; not a standalone disable/reset primitive."
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/password/{user}",
-      "auth": "unauthenticated",
-      "observations": "Session 19 (mobile UA): {} -> 400 VALIDATION_ERROR (missing _ubiquiti_private_key, captcha, apple_devicecheck_token); dummy values -> 403 PERMISSION_DENIED; no email sent, so reset-link host-header injection remains Blocked."
-    },
-    {
-      "method": "GET",
-      "url": "https://sso.ui.com/api/sso/v1/user/{uuid}/picture",
-      "auth": false,
-      "observations": "Session 24: unauthenticated 200 with avatar URL for valid uuid; 404 'No SSOUser matches' for unknown; siblings/ writes 401/403. Low (public avatar + UUID oracle), VULN-20261123-001 excluded"
-    },
-    {
-      "method": "POST",
-      "url": "https://account.svc.ui.com/zendesk/comment/{ticketId}",
-      "auth": true,
-      "observations": "Session 24: body {comment}; x-captcha-token required (400 absent / 403 invalid) before ownership; cross-account comment write not reachable"
-    },
-    {
-      "method": "GET",
-      "url": "https://account.svc.ui.com/zendesk/comments/{ticketId}",
-      "auth": true,
-      "observations": "Session 24: ownership enforced; own 200, other user 403 FORBIDDEN, unauth 401"
-    },
-    {
-      "method": "GET",
-      "url": "https://account.svc.ui.com/zendesk/ticket/{ticketId}/close",
-      "auth": true,
-      "observations": "Session 24: POST close -> other user 404 Not found (no cross-account close)"
-    },
-    {
-      "method": "GET",
-      "url": "https://sso.ui.com/api/sso/v1/zendesk_login",
-      "auth": false,
-      "observations": "Session 25: NEW endpoint (not in SPA config). unauth -> 302 account.ui.com/login; auth -> 302 ubnt.zendesk.com/access/jwt?jwt=<HS256 name/email/external_id>; return_to forwarded verbatim by sso but Zendesk normalizes to help.ui.com/hc; no open redirect. CORS reflects *.ui.com + ACAC:true on the 302 but JWT only in Location (fetch manual=opaque, follow lacks CORS) => not readable. Not Vulnerable."
-    },
-    {
-      "method": "GET",
-      "url": "https://sso.ui.com/api/sso/v1/shopify_login",
-      "auth": false,
-      "observations": "Session 25: redirect/return_to/shop//javascript: all ignored; fixed 302 account.ui.com/login?shopify=true&region=us. Not Vulnerable."
-    },
-    {
-      "method": "GET",
-      "url": "https://sso.ui.com/api/sso/v1/user/self (callback/jsonp/format)",
-      "auth": true,
-      "observations": "Session 25: callback=/jsonp=/format=jsonp|javascript and Accept: application/javascript -> 406 NOT_ACCEPTABLE / 404. No JSONP."
-    },
-    {
-      "method": "PUT/DELETE",
-      "url": "https://sso.ui.com/api/sso/v1/user/{uuid}/address/{id}",
-      "auth": true,
-      "observations": "Session 25: path-form route returns 404 HTML (unsupported) for own/cross uuid => no BOLA via this path."
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/user/{uuid}/address",
-      "auth": true,
-      "observations": "Session 25: A -> /user/{B}/address = 403 'mismatching UUID' (uuid enforced)."
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/user/self/addresses (body user=B)",
-      "auth": true,
-      "observations": "Session 25: 201 created for caller A; body 'user' field ignored (no mass-assignment of owner)."
-    },
-    {
-      "method": "PUT/DELETE",
-      "url": "https://sso.ui.com/api/sso/v1/user/self/addresses/{id}",
-      "auth": true,
-      "observations": "Session 25: B modifying A's disposable address -> 404 'No SSOAddress matches'. Not Vulnerable."
-    },
-    {
-      "method": "GET",
-      "url": "https://www.ui.com/ (hostile cookies/XFH/XFP/// paths)",
-      "auth": false,
-      "observations": "Session 25: microsite-language/country-code-session/X-Forwarded-Host/X-Forwarded-Proto probes -> 200 x-middleware-rewrite:/us/en, cookies reset EN/US; //evil.com & %2f%2fevil.com -> 404 legacy (sets csrftoken). No redirect/poisoning."
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/password-strength",
-      "auth": false,
-      "observations": "zxcvbn score/warning only; input not reflected. Session 26 Not Vulnerable"
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v2/password-strength",
-      "auth": false,
-      "observations": "400 policy `required` fields; input not reflected. Session 26 Not Vulnerable"
-    },
-    {
-      "method": "GET",
-      "url": "https://sso.ui.com/api/sso/v1/health",
-      "auth": false,
-      "observations": "bounded discovery: 404 (no hidden endpoints). Session 26"
-    },
-    {
-      "method": "GET",
-      "url": "https://www.ui.com/_next/image",
-      "auth": false,
-      "observations": "404; Next image optimizer disabled. Session 26"
-    },
-    {
-      "method": "GET",
-      "url": "https://www.ui.com/api/{path}",
-      "auth": false,
-      "observations": "301 -> store.ui.com (out-of-scope commerce host). Session 26"
-    },
-    {
-      "method": "GET",
-      "url": "https://sso.ui.com/.well-known/openid-configuration",
-      "auth": false,
-      "observations": "Session 29: 200 minimal OIDC metadata (issuer,jwks_uri,RS256 id_token,claims sub/iss/exp); no authorize/token/userinfo endpoints. Informational."
-    },
-    {
-      "method": "GET",
-      "url": "https://sso.ui.com/.well-known/jwks.json",
-      "auth": false,
-      "observations": "Session 29: 200 single RSA-2048 RS256 signing key; no weak keys. Not Vulnerable."
-    },
-    {
-      "method": "GET",
-      "url": "https://sso.ui.com/oauth/{authorize,token,userinfo}; /api/sso/v1/oauth/*; /saml/metadata",
-      "auth": false,
-      "observations": "Session 29: 404; no OAuth/SAML flow. Not Vulnerable."
-    },
-    {
-      "method": "GET",
-      "url": "https://fabric.svc.ui.com/api/fabrics/base/msp/v1/{msp,idp,idp/configuration,idp/credentials,idp/scim-token,idp/sync-targets,idp/sync-jobs/1}",
-      "auth": "user",
-      "observations": "Session 29: 403 no_msp_membership for A/B; unauth 401 on credentials/scim-token; no BAC secret leak. Not Vulnerable."
-    },
-    {
-      "method": "POST",
-      "url": "https://account.svc.ui.com/zendesk/search_tickets",
-      "auth": "user",
-      "observations": "Session 29: reCAPTCHA enforced before query (400 no token / 403 invalid); cross-account search IDOR remains captcha-blocked. Not Vulnerable."
-    },
-    {
-      "method": "POST",
-      "url": "https://account.svc.ui.com/zendesk/search_ccd",
-      "auth": "user",
-      "observations": "Session 29: reCAPTCHA enforced (400). Not Vulnerable."
-    },
-    {
-      "method": "GET",
-      "url": "https://account.svc.ui.com/zendesk/tickets?requester_id={uuid}",
-      "auth": "user",
-      "observations": "Session 29: 404; query filter not accepted, no cross-account listing. Not Vulnerable."
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/login/2fa",
-      "auth": "partial",
-      "observations": "Session 29: non-string token (bool/num/array/object/$ne/$gt) -> 400 Not a valid string; strict typing, no NoSQL/type bypass. Not Vulnerable."
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/login",
-      "auth": false,
-      "observations": "Session 29: non-string user/password -> 400; no injection. Not Vulnerable."
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/user/self/login/level",
-      "auth": "user",
-      "observations": "Session 29: wrong/empty/missing password -> 403/400; level stays 1. Not Vulnerable."
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/user/self/login/level/refresh",
-      "auth": "user",
-      "observations": "Session 29: L1 -> 499 L2_REQUIRED. Not Vulnerable."
-    },
-    {
-      "method": "GET",
-      "url": "https://sso.ui.com/api/sso/v1/user/self?include=roles,permissions,scopes",
-      "auth": "user",
-      "observations": "Session 29: include=roles adds fixed beta role names only; permissions/scopes/expand null/unchanged; settings=true adds normal settings. No secret/PII expansion. Not Vulnerable."
-    },
-    {
-      "method": "GET/PUT/DELETE/PATCH/POST",
-      "url": "https://sso.ui.com/api/sso/v1/user/{uuid}/picture",
-      "auth": false,
-      "observations": "Session 29: unauth GET 200 public avatar URL (known excluded low); PUT/PATCH 405; DELETE/POST 401; no unauth write. Not Vulnerable."
-    },
-    {
-      "method": "GET",
-      "path": "https://cloudaccess.svc.ui.com/api/v1/sites",
-      "auth": "SigV4 (account A)",
-      "variants": [
-        "includeStatistics=true",
-        "no-sigv4:403"
-      ],
-      "status": "not-vulnerable",
-      "notes": "Session 30: new bundle path sitesV1; 200 empty list for A; unauth/no-SigV4 -> 403 Missing Authentication Token. No object ids."
-    },
-    {
-      "method": "GET",
-      "path": "https://account.svc.ui.com/zendesk/tickets/closed",
-      "auth": "session/L1",
-      "variants": [
-        "requester_id ignored",
-        "page=2",
-        "user ignored"
-      ],
-      "status": "not-vulnerable",
-      "notes": "Session 32: new bundle path zendeskClosedTickets. A sees only own closed ticket (requester_id 44644434942359); B sees only own (44644404389911). requester_id/user overrides ignored; unauth 401. No BOLA."
-    },
-    {
-      "method": "DELETE",
-      "path": "https://sso.ui.com/api/sso/v1/user/self/sessions/{id}",
-      "auth": "A L2",
-      "variants": [
-        "cross-account session id",
-        "body session_ids/user override"
-      ],
-      "status": "not-vulnerable",
-      "notes": "Session 32: A L2 DELETE B session id -> 404 No SessionMetadata; B sessions unchanged. DELETE collection with body B id -> 204 but B session still valid. No IDOR."
-    },
-    {
-      "method": "DELETE",
-      "path": "https://sso.ui.com/api/sso/v1/user/self/trusted_devices/{id}",
-      "auth": "A L2",
-      "variants": [
-        "cross-account device id"
-      ],
-      "status": "not-vulnerable",
-      "notes": "Session 32: A L2 DELETE B trusted device -> 404 Not found. Scoped."
-    },
-    {
-      "method": "DELETE",
-      "path": "https://sso.ui.com/api/sso/v1/user/self/mfa/{totp,email}/{id}",
-      "auth": "A L2",
-      "variants": [
-        "cross-account authenticator id"
-      ],
-      "status": "not-vulnerable",
-      "notes": "Session 32: A L2 DELETE B totp/email authenticator -> 404 No TOTPAuthenticator/No EmailAuthenticator; B MFA list unchanged. No MFA-removal IDOR."
-    },
-    {
-      "method": "GET/POST/DELETE",
-      "path": "https://sso.ui.com/api/sso/v1/user/{uuid}/picture",
-      "auth": "A L1",
-      "variants": [
-        "cross-account uuid"
-      ],
-      "status": "not-vulnerable",
-      "notes": "Session 32: A POST/DELETE B picture -> 403 mismatching UUID; PUT 405. Self POST needs L2 (499). Only unauth GET of public avatar (known excluded low)."
-    },
-    {
-      "method": "POST",
-      "path": "https://sso.ui.com/api/sso/v1/{verify,verify/verification-code,search/email,search/username,password}",
-      "auth": "none",
-      "variants": [
-        "json body"
-      ],
-      "status": "not-vulnerable",
-      "notes": "Session 32: these POST bodies -> 404 on sso.ui.com (bundle base is sso.ubnt.com, out of scope); GET /search/email/{email} already documented as existence oracle. No bypass."
-    },
-    {
-      "method": "POST",
-      "path": "https://sso.ui.com/api/sso/v2/users",
-      "auth": "none",
-      "variants": [
-        "register without captcha"
-      ],
-      "status": "not-vulnerable",
-      "notes": "Session 32: 400 VALIDATION_ERROR requiring _ubiquiti_private_key + captcha + apple_devicecheck_token. Account creation still blocked; no bypass."
-    },
-    {
-      "method": "POST",
-      "path": "https://sso.ui.com/api/sso/v1/user/self/mfa/webauthn",
-      "auth": "A L2",
-      "variants": [
-        "empty body",
-        "L1 attempt"
-      ],
-      "status": "not-vulnerable",
-      "notes": "Session 32: L1 -> 499 L2_REQUIRED (passkey registration cannot be started pre-MFA/L1). L2 empty body creates a 'pending' webauthn authenticator + publicKeyCredentialCreationOptions; pending key not usable for login (options 404 'User or verified keys not found'). Created pending key deleted (204) after test."
-    },
-    {
-      "method": "POST",
-      "path": "https://sso.ui.com/api/sso/v1/user/self/mfa/webauthn/options",
-      "auth": "A L1/L2",
-      "variants": [
-        "no verified keys"
-      ],
-      "status": "not-vulnerable",
-      "notes": "Session 32: 404 'User or verified keys not found' when no verified passkey; pending registration cannot be used to log in. No MFA bypass."
-    },
-    {
-      "method": "POST",
-      "path": "https://account.svc.ui.com/chat/messaging/jwt",
-      "auth": "A L1",
-      "variants": [
-        "baseline",
-        "external_id=B",
-        "externalId=B",
-        "user=B",
-        "uuid=B",
-        "email=B",
-        "scope=admin",
-        "name=marker",
-        "metadata/custom",
-        "query/header overrides",
-        "form-encoded",
-        "pre-MFA/none",
-        "GET"
-      ],
-      "status": "not-vulnerable",
-      "notes": "Session 33: mints session-derived HS256 chat JWT (external_id/email/scope:user from session). All body/query/header identity overrides ignored; pre-MFA/none 401; GET 404. No mass assignment/identity spoofing/MFA bypass."
-    },
-    {
-      "method": "GET",
-      "path": "https://account.svc.ui.com/zendesk/user",
-      "auth": "A L1",
-      "variants": [
-        "self"
-      ],
-      "status": "not-vulnerable",
-      "notes": "Session 33: returns only A's linked Zendesk user (44644434942359, end-user, external_id A uuid). No cross-account data.",
-      "observations": " Session 41: identity headers (X-User-Id/X-Account-Id/X-Email/X-Forwarded-User/X-Remote-User/X-Zendesk-User-Id/X-Requester-Id = B) all ignored; still only A. Session-bound."
-    },
-    {
-      "method": "POST",
-      "path": "https://account.svc.ui.com/zendesk/user",
-      "auth": "A L1",
-      "variants": [
-        "empty",
-        "name=marker",
-        "email=B",
-        "external_id=B",
-        "role=admin"
-      ],
-      "status": "not-vulnerable",
-      "notes": "Session 33: create-or-fetch for session-linked Zendesk user; all body fields ignored; no cross-account link or role change.",
-      "observations": " Session 41: GET identity-header matrix also ignored."
-    },
-    {
-      "method": "GET",
-      "path": "https://account.svc.ui.com/zendesk/tickets/ccd",
-      "auth": "A L1",
-      "variants": [
-        "self"
-      ],
-      "status": "not-vulnerable",
-      "notes": "Session 33: empty CCD ticket list for A; self-scoped."
-    },
-    {
-      "method": "GET",
-      "path": "https://sso.ui.com/api/sso/v1/account-chooser",
-      "auth": "A L1/none",
-      "variants": [
-        "auth",
-        "unauth"
-      ],
-      "status": "not-vulnerable",
-      "notes": "Session 33: {\"accounts\":[]} for both authenticated and unauthenticated; no data leak."
-    },
-    {
-      "method": "GET",
-      "path": "https://sso.ui.com/geo",
-      "auth": "A L1",
-      "variants": [
-        "default"
-      ],
-      "status": "not-vulnerable",
-      "notes": "Session 33: 404 on sso.ui.com; real geo base is geo.svc.ui.com (out of scope)."
-    },
-    {
-      "method": "GET",
-      "path": "https://cloudaccess.svc.ui.com/devices/{deviceId}/application-devices",
-      "auth": "A L1/none",
-      "variants": [
-        "random uuid"
-      ],
-      "status": "unresolved",
-      "notes": "Session 33: 403 Missing Authentication Token (SigV4/STS required); A owns no devices, so cross-tenant test not possible."
-    },
-    {
-      "method": "GET",
-      "path": "https://unifi.ui.com/api/* (v2/organizations, v2/user, self/sites, fabrics/.../msp-invitations, v1/site-managers/devices, v1/health, unifi/fetch-sites-list, api/users/self, v1/cloud-storage/backup-summaries, v1/devices/signed, v2/customers/self/subscriptions, v2/products/plans, v1/noonlight/pricing-plans)",
-      "auth": "A L1",
-      "variants": [
-        "same-origin GET"
-      ],
-      "status": "not-vulnerable",
-      "notes": "Session 33: all return the 1,496-byte SPA index.html fallback; real API bases are out-of-scope *.svc.ui.com hosts / console /proxy/ routes."
-    },
-    {
-      "method": "GET",
-      "url": "https://sso.ui.com/api/sso/v1/legal",
-      "auth": false,
-      "observations": "Session 38: 200 static JSON {rev_terms,rev_privacy,rev_terms_aircrm}; no input/sink. Not Vulnerable"
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/legal",
-      "auth": false,
-      "observations": "Session 38: 405 METHOD_NOT_ALLOWED. Not Vulnerable"
-    },
-    {
-      "method": "GET",
-      "url": "https://www.ui.com/newsletters/",
-      "auth": false,
-      "observations": "Session 38: legacy Django page; sets csrftoken/AWSALB; no reflection sink."
-    },
-    {
-      "method": "POST",
-      "url": "https://www.ui.com/newsletters/",
-      "auth": false,
-      "observations": "Session 38: 403 CSRF token required; no unauth state change. Not Vulnerable"
-    },
-    {
-      "method": "GET",
-      "url": "https://www.ui.com/support/warranty/",
-      "auth": false,
-      "observations": "Session 38: query percent-encoded into og:url + inline globals; runtime no JS exec. Not Vulnerable"
-    },
-    {
-      "method": "GET",
-      "url": "https://www.ui.com/compliance/",
-      "auth": false,
-      "observations": "Session 38: same encoded reflection. Not Vulnerable"
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/idp/login-result",
-      "auth": false,
-      "observations": "S39: {}, arbitrary, empty, and URL-like state -> 400 STATE_MISSING. State is server-issued; no state-less login or next open redirect. Not Vulnerable."
-    },
-    {
-      "method": "POST",
-      "url": "https://sso.ui.com/api/sso/v1/user",
-      "auth": false,
-      "observations": "S39: DRF 'Create User' (allow POST,OPTIONS); requires _ubiquiti_private_key + captcha + apple_devicecheck_token -> same captcha gate as /api/sso/v2/users. Not Vulnerable."
-    },
-    {
-      "method": "GET",
-      "url": "https://account.svc.ui.com/{zendesk/*,chat/queue}",
-      "auth": false,
-      "observations": "S39: unauth sweep -> 401; /chat/messaging/jwt,/user,/self,/health,/status,/config,/settings,/api,/openapi.json 404; /docs 403. No unauth data endpoint. Not Vulnerable."
-    },
-    {
-      "method": "GET",
-      "url": "https://www.ui.com/sitemap.xml + 82 URLs",
-      "auth": false,
-      "observations": "S39: all 82 sitemap URLs screened with ?ocs39=\"><svg/onload=...> -> 0 raw reflections (8 legacy Django pages percent-encode). 9 dynamic routes redirect-probed -> none. Not Vulnerable."
-    },
-    {
-      "method": "OPTIONS/PATCH",
-      "url": "https://sso.ui.com/api/sso/v1/user/self[/settings]",
-      "auth": "A/none",
-      "observations": "S40 re-verify: CORS reflects only well-formed https://*.ui.com with credentials (suffix/http/null/trailing-dot rejected); PATCH settings mass-assignment of twofa_enabled/is_verified/role/roles/is_admin/accounts -> 200 but persisted posture unchanged; GET /user/self/device server-issued session device only. Not Vulnerable."
-    },
-    {
-      "method": "GET",
-      "path": "https://sso.ui.com/api/sso/v1/user/{uuid}/<subresource>",
-      "auth": "none",
-      "variants": [
-        "61 bounded names"
-      ],
-      "status": "not-vulnerable",
-      "notes": "Session 41: unauth sweep; only picture 200 (known excluded low); addresses/2fa/oauth/roles 401; 55 others 404. No new unauth data subresource."
-    },
-    {
-      "method": "GET",
-      "path": "https://account.svc.ui.com/<path> (42-path bounded discovery)",
-      "auth": "A L1",
-      "variants": [
-        "zendesk/*, chat/*, health/status/config/docs/openapi/swagger/user/users/me/self"
-      ],
-      "status": "not-vulnerable",
-      "notes": "Session 41: only known zendesk/user, zendesk/tickets, zendesk/tickets/closed, zendesk/tickets/ccd, chat/queue resolve; docs 403; rest 404. Query tamper on closed tickets + zendesk/user returns only A data (no BOLA). No hidden admin/BFF route."
-    },
-    {
-      "method": "GET/OPTIONS",
-      "path": "https://account.svc.ui.com/zendesk/user (CORS)",
-      "auth": "A L1",
-      "variants": [
-        "Origin account.ui.com",
-        "Origin evil.com",
-        "Origin evil.ui.com",
-        "Origin null"
-      ],
-      "status": "not-vulnerable",
-      "notes": "Session 41: only https://account.ui.com gets 200 + ACAO/ACAC; evil.com/evil.ui.com/null -> 403 CORS_ERROR; OPTIONS evil -> 403. Strict allowlist."
-    },
-    {
-      "method": "GET/OPTIONS",
-      "path": "https://sso.ui.com/api/sso/v1/user/self/2fa/reset",
-      "auth": "A L1",
-      "variants": [
-        "GET",
-        "OPTIONS"
-      ],
-      "status": "not-vulnerable",
-      "notes": "Session 41: exact bundle-config path (no call site) -> 404 nginx HTML for GET and OPTIONS. Dead config; prior S19 tested only /2fa/reset."
-    },
-    {
-      "method": "PUT",
-      "url": "https://sso.ui.com/api/sso/v1/legacy/user/self/email",
-      "auth": true,
-      "observations": "S44: 403 AUTHENTICATION_FAILED (legacy change-email gated by absent email_changeable). No OTP bypass. Not Vulnerable"
-    },
-    {
-      "method": "GET",
-      "url": "https://sso.ui.com/captcha.js",
-      "auth": false,
-      "observations": "S44: static 302 to https://www.google.com/recaptcha/api.js; no user input. Not Vulnerable"
-    },
-    {
-      "method": "PUT",
-      "path": "https://account.svc.ui.com/zendesk/ticket/{ticketId}",
-      "auth": "A",
-      "variants": [
-        "status=open",
-        "requester_id=B",
-        "assignee_id/organization_id/group_id/priority",
-        "subject control"
-      ],
-      "status": "not-vulnerable",
-      "notes": "Session 48: generic update route exists (SPA unused). Only subject honored; status/priority/assignee/organization/group/requester_id ignored and non-persistent. Cross-account PUT -> 403. No mass assignment/IDOR."
-    },
-    {
-      "method": "POST",
-      "path": "https://account.svc.ui.com/zendesk/ticket",
-      "auth": "A",
-      "variants": [
-        "correct shape + status/priority/assignee_id/organization_id/group_id/requester_id"
-      ],
-      "status": "not-vulnerable",
-      "notes": "Session 48: 201 ticket 6209724 but persisted status=new, priority=low, organization_id=null, assignee_id=null, requester_id=A. Sensitive fields filtered; only subject/comment/tags honored. Resolves S34 read-limited gap."
-    }
-  ],
-  "listeners": [
-    {
-      "file": "account index-BAUIMHQa.js ~5039212",
-      "handler": "Megaphone $$",
-      "origin_check": "https + AC(origin) allowlist",
-      "source_check": "event.source===window.parent",
-      "status": "not-vulnerable",
-      "notes": "accepts any https *.ui.com/*.ubnt.com/*.uisp.com parent; Zod-validated; no sink"
-    },
-    {
-      "file": "account index-BAUIMHQa.js ~5484083",
-      "handler": "MSP IdP setup",
-      "origin_check": "exact window.location.origin",
-      "source_check": "none",
-      "status": "not-vulnerable",
-      "notes": "requires type msp-idp-setup-result"
-    },
-    {
-      "file": "account index-BAUIMHQa.js ~134405",
-      "handler": "Sentry dialog closed",
-      "origin_check": "none",
-      "source_check": "same-window",
-      "status": "not-vulnerable",
-      "notes": "library"
-    },
-    {
-      "file": "account index-BAUIMHQa.js ~549785",
-      "handler": "axios scheduler",
-      "origin_check": "n/a",
-      "source_check": "source===window + nonce",
-      "status": "not-vulnerable",
-      "notes": "library"
-    },
-    {
-      "file": "account index-D2KefnwA.js (subscribe bridge)",
-      "handler": "CyberSecure subscribe/subscription bridge",
-      "origin_check": "dF: https + AP registrable-domain allowlist {ubnt.com,ui.com,uisp.com}",
-      "source_check": "event.source===window.parent && embedded view",
-      "status": "not-vulnerable",
-      "notes": "Session 43: Zod-validated payloads (subscribe.cyber-secure.open etc.); builds internal route via URLSearchParams; no HTML sink. Requires attacker-controlled allowed origin (none found)."
-    }
-  ],
-  "last_session": "Session 50 (2026-12-08T18:04Z): account.ui.com new bundle index-CimrGal6.js = rebuild, no new surface"
+ "targets": [
+  "ui.com"
+ ],
+ "routes": [
+  {
+   "url": "https://account.ui.com/login",
+   "status": "done",
+   "javascript": [],
+   "notes": "email+password login, 2FA, rate limiting; pre-MFA info disclosure VULN-20261110-002"
+  },
+  {
+   "url": "https://account.ui.com/login/mfa",
+   "status": "done",
+   "javascript": [],
+   "notes": "email OTP accepted; wrong token 403; throttled after ~7 (429)"
+  },
+  {
+   "url": "https://account.ui.com/login/change-email",
+   "status": "done",
+   "javascript": [],
+   "notes": "legacy self-scoped change-email flow; legacy send 403 AUTHENTICATION_FAILED; modern verify/send validates uniqueness"
+  },
+  {
+   "url": "https://account.ui.com/login/change-email/confirm",
+   "status": "blocked",
+   "javascript": [],
+   "notes": "Session 12: still blocked; user.email_changeable absent, confirm route not exposed"
+  },
+  {
+   "url": "https://account.ui.com/login/create-passkey",
+   "status": "blocked",
+   "javascript": [],
+   "notes": "Session 7/12: no registered passkeys; /mfa/webauthn/options returns user/keys not found"
+  },
+  {
+   "url": "https://account.ui.com/login/trust-device",
+   "status": "done",
+   "javascript": [],
+   "notes": "Session 4/12: POST /user/self/device {device_id} -> 204; trusted-session TTL 31536000s"
+  },
+  {
+   "url": "https://account.ui.com/register",
+   "status": "blocked",
+   "javascript": [],
+   "notes": "Session 12: POST /api/sso/v2/users requires _ubiquiti_private_key + captcha + apple_devicecheck_token (not in SPA bundle)"
+  },
+  {
+   "url": "https://account.ui.com/verify",
+   "status": "blocked",
+   "javascript": [],
+   "notes": "Session 4/12: auth redirect to /; verification token is emailed request id, not user uuid"
+  },
+  {
+   "url": "https://account.ui.com/verify/verification-code/:uuid",
+   "status": "blocked",
+   "javascript": [],
+   "notes": "Session 12: PUT .../verification-code/{uuid} -> 404 for user/zero/1; needs emailed request id"
+  },
+  {
+   "url": "https://account.ui.com/reset-password",
+   "status": "blocked",
+   "javascript": [],
+   "notes": "reCAPTCHA + anti-bot (_ubiquiti_private_key/captcha/apple_devicecheck_token) required"
+  },
+  {
+   "url": "https://account.ui.com/reset-password/password-reset-uuid/:uuid",
+   "status": "done",
+   "javascript": [],
+   "notes": "PUT /api/sso/v1/verify/password/{uuid}; user uuid -> 404, needs emailed reset id"
+  },
+  {
+   "url": "https://account.ui.com/account",
+   "status": "done",
+   "javascript": [],
+   "notes": "self profile; mass-assignment of role/accounts ignored"
+  },
+  {
+   "url": "https://account.ui.com/profile",
+   "status": "done",
+   "javascript": [],
+   "notes": "redirects to /account (duplicate route)"
+  },
+  {
+   "url": "https://account.ui.com/security",
+   "status": "done",
+   "javascript": [],
+   "notes": "MFA/sessions/devices/addresses; cross-account ids 404/405/no-op; backup re-mint VULN-20261110-003"
+  },
+  {
+   "url": "https://account.ui.com/security/suspicious/confirm",
+   "status": "blocked",
+   "javascript": [],
+   "notes": "Session 12: inspect/confirm require emailed confirm_token; wrong token fails validation"
+  },
+  {
+   "url": "https://account.ui.com/billing",
+   "status": "blocked",
+   "javascript": [],
+   "notes": "Session 12 (L2): UI loads but billing.svc.ui.com returns 404 Customer not found; billing.svc is outside the approved component list, so no active API testing"
+  },
+  {
+   "url": "https://account.ui.com/billing/:orgId",
+   "status": "removed",
+   "javascript": [],
+   "notes": "Session 12: no organization membership/billing org on test account; Session 43: route literal removed from bundle index-D2KefnwA.js (39 routes vs S42 40). No server test."
+  },
+  {
+   "url": "https://account.ui.com/invoices",
+   "status": "done",
+   "javascript": [],
+   "notes": "Session 12 (L2): route redirects to /billing; invoice list empty"
+  },
+  {
+   "url": "https://account.ui.com/invoices/:invoiceId",
+   "status": "blocked",
+   "javascript": [],
+   "notes": "Session 12: no invoice IDs (no billing customer)"
+  },
+  {
+   "url": "https://account.ui.com/payments",
+   "status": "done",
+   "javascript": [],
+   "notes": "Session 12 (L2): route redirects to /billing; no payment methods"
+  },
+  {
+   "url": "https://account.ui.com/payments/3ds",
+   "status": "blocked",
+   "javascript": [],
+   "notes": "Session 12: no payment/3DS flow without a billing customer"
+  },
+  {
+   "url": "https://account.ui.com/subscriptions",
+   "status": "done",
+   "javascript": [],
+   "notes": "Session 12 (L2): route redirects to /billing; subscription list empty"
+  },
+  {
+   "url": "https://account.ui.com/subscriptions/:service",
+   "status": "blocked",
+   "javascript": [],
+   "notes": "Session 12: no subscriptions on test account"
+  },
+  {
+   "url": "https://account.ui.com/subscriptions/cloud-storage/subscribe",
+   "status": "blocked",
+   "javascript": [],
+   "notes": "Session 12: no subscription context; storage availability 200 but no purchase path exercised"
+  },
+  {
+   "url": "https://account.ui.com/subscriptions/site-support/subscribe",
+   "status": "blocked",
+   "javascript": [],
+   "notes": "Session 12: feature flag allowSiteSupportSubscribe=false"
+  },
+  {
+   "url": "https://account.ui.com/requests",
+   "status": "done",
+   "javascript": [],
+   "notes": "Zendesk own tickets only"
+  },
+  {
+   "url": "https://account.ui.com/requests/:ticketId",
+   "status": "done",
+   "javascript": [],
+   "notes": "cross-account comments 403; write needs x-captcha-token"
+  },
+  {
+   "url": "https://account.ui.com/supportform",
+   "status": "done",
+   "javascript": [],
+   "notes": "resolves to /requests (Zendesk tickets)"
+  },
+  {
+   "url": "https://account.ui.com/supportform-uisp",
+   "status": "done",
+   "javascript": [],
+   "notes": "resolves to external UISP support link"
+  },
+  {
+   "url": "https://account.ui.com/supportform-umr",
+   "status": "done",
+   "javascript": [],
+   "notes": "resolves to /requests"
+  },
+  {
+   "url": "https://account.ui.com/mysupport",
+   "status": "done",
+   "javascript": [],
+   "notes": "resolves to /requests"
+  },
+  {
+   "url": "https://account.ui.com/backups",
+   "status": "done",
+   "javascript": [],
+   "notes": "Session 12 (L2): page renders Active/Archived; no backups; cloudaccess /api/v1/hosts and /ucore backups empty"
+  },
+  {
+   "url": "https://account.ui.com/switch",
+   "status": "done",
+   "javascript": [],
+   "notes": "Session 4/12: logout + login_hint; redirect AC()-validated (no external open redirect)"
+  },
+  {
+   "url": "https://account.ui.com/activate",
+   "status": "done",
+   "javascript": [],
+   "notes": "client-side window.location.replace(activate.ui.com) redirect; no user-controlled sink"
+  },
+  {
+   "url": "https://account.ui.com/logout",
+   "status": "done",
+   "javascript": [],
+   "notes": "GET and POST /api/sso/v1/logout; GET clears .ui.com auth cookies with no CSRF token (VULN-20261110-004, Low, excluded)"
+  },
+  {
+   "url": "https://account.ui.com/idp/login-result",
+   "status": "blocked",
+   "javascript": [],
+   "notes": "Session 7/12: POST /api/sso/v1/idp/login-result {code,state} -> 400 STATE_MISSING; needs server-issued state"
+  },
+  {
+   "url": "https://account.ui.com/msp/idp/setup-result",
+   "status": "done",
+   "javascript": [],
+   "notes": "Session 4/12: postMessage targetOrigin = window.location.origin; safe"
+  },
+  {
+   "url": "https://account.ui.com/subscribe",
+   "status": "done",
+   "javascript": [],
+   "notes": "Session 18: reads ?product=; redirects only to fixed internal subscription paths (/subscriptions, cloud-storage/site-support builders). No external URL, javascript:, or attacker-controlled navigation. Report result/client-side/account.ui.com/subscribe/report.md"
+  },
+  {
+   "url": "https://www.ui.com/",
+   "status": "done",
+   "javascript": [
+    "https://www.ui.com/microsite/static/index-D-lz99wc.js",
+    "https://www.ui.com/microsite/static/Landing-BaDyOaz_.js",
+    "https://www.ui.com/microsite/static/layout-CgCwx8Gc.js"
+   ],
+   "notes": "Session 5: no URL-driven DOM source/sink; static-config redirect only; no in-scope message listener. Session 21: rebuilt as Next.js/Turbopack App Router on Vercel; middleware rewrites to /us/en; no server actions, /_next/image and source maps 404; CVE-2025-29927 middleware-subrequest payloads ineffective S47: new www deploy dpl=ad776059 (36 rotated chunks) audited; static i18n/framework sinks only, no URL source->sink; 48-probe reflection/redirect screen negative."
+  },
+  {
+   "url": "https://unifi.ui.com/ (wildcard *.ui.com)",
+   "status": "done",
+   "javascript": [
+    "/tmp/unifi/main-*.js"
+   ],
+   "notes": "Session 7: wildcard *.ui.com serves UniFi Site Manager SPA. Bundle audit: one app-level dangerouslySetInnerHTML (release-notes blocks from API); no app innerHTML/document.write; postMessage bridge validates .ui.com origin; navigation.requested requires host===\"unifi\" + safe path. No DOM XSS/open redirect. APIs: cloudaccess/enterprise/fabric/ues/storage/config.svc.ui.com."
+  },
+  {
+   "url": "https://unifi.ui.com/invite/:verificationToken?/:hostId?",
+   "status": "done",
+   "javascript": [],
+   "notes": "Session 10: invite accept deep link; ?role= read from query and forwarded to POST cloudaccess/confirm-invitation body -> candidate VULN-20261114-001 (Unresolved, no invitation to test)"
+  },
+  {
+   "url": "https://unifi.ui.com/invite-network-server/:verificationToken?/:hostId?",
+   "status": "done",
+   "javascript": [],
+   "notes": "Session 10: same deep-link role flow for network servers -> VULN-20261114-001"
+  },
+  {
+   "url": "https://www.ui.com/download/releases/:slug",
+   "status": "done",
+   "javascript": [],
+   "notes": "Session 11: slug only reaches React Head (escaped title/meta); no HTML injection. Session 21: re-verified on Next.js rebuild; param percent-encoded in RSC flight payload and canonical/og:url, no breakout"
+  },
+  {
+   "url": "https://www.ui.com/download/software/:slug",
+   "status": "done",
+   "javascript": [],
+   "notes": "Session 11: same as releases slug; no injection. Session 21: same encoding on Next.js rebuild; raw quotes/angle brackets percent-encoded"
+  },
+  {
+   "url": "https://www.ui.com/download/:productFamily",
+   "status": "done",
+   "javascript": [],
+   "notes": "Session 21: Next.js App Router dynamic route; unknown family -> 404 with param percent-encoded in RSC payload/canonical/og:url; no XSS/JSON-LD breakout; /download/unifi 200"
+  },
+  {
+   "url": "https://www.ui.com/download/unifi/download-started",
+   "status": "done",
+   "javascript": [],
+   "notes": "Session 11: ?link= requires https + host in dl.ubnt.com/dl.ui.com/fw-download.ubnt.com; external/javascript stripped. Session 21: allowlist re-confirmed in new chunk 3h4qiliw__8ql.js; 6 bypass variants rejected"
+  },
+  {
+   "url": "https://activate.ui.com/",
+   "status": "done",
+   "javascript": [],
+   "notes": "Session 11: S3 SPA index-1CNh1WqS.js; all paths 200; serial/code/token/redirect/next not reflected"
+  },
+  {
+   "url": "https://www.ui.com/identity/qrcode/desktop/bt_pairing",
+   "status": "done",
+   "javascript": [],
+   "notes": "Session 28 new www route (dpl cf2ef489...): static marketing 'UniFi Endpoint' page; ?code/?token and path markers not reflected; /identity and unknown subpaths 302 -> /endpoint; no source-to-sink flow"
+  },
+  {
+   "url": "https://account.ui.com/subscriptions/cyber-secure/subscribe",
+   "status": "done",
+   "javascript": [
+    "https://account.ui.com/assets/index-CGj0vhTX.js"
+   ],
+   "notes": "Session 30: new CyberSecure subscribe route (feature flag allowCyberSecureSubscribe). Reads gateway_hardware_id/host_id/org/open/payment_intent; no DOM reflection/sink; device ownership checked client-side; sensitive calls go to ips.svc/enterprise.svc (out of scope). Not Vulnerable client-side; server-side Out of Scope."
+  },
+  {
+   "url": "https://unifi.ui.com/iam/roles",
+   "status": "done",
+   "javascript": [
+    "https://unifi.ui.com/main-0.b06362b80fbfc61f.js"
+   ],
+   "notes": "Session 30: route allowlist adds /iam/roles, /iam/roles/:roleId, /iam/roles/new, /iam/all-sites; A has no org/MSP -> 'Get started with UniFi' empty state; MSP API 403. Not Vulnerable (no data)."
+  },
+  {
+   "url": "https://unifi.ui.com/orgsettings",
+   "status": "done",
+   "javascript": [
+    "https://unifi.ui.com/main-0.b06362b80fbfc61f.js"
+   ],
+   "notes": "Session 30: renders empty Site Manager state for A (no org). Not Vulnerable."
+  },
+  {
+   "url": "https://unifi.ui.com/msp/customers",
+   "status": "done",
+   "javascript": [
+    "https://unifi.ui.com/main-7.8d401a13358c5b3e.js"
+   ],
+   "notes": "Session 30: route allowlist /msp, /msp/customers, /msp/team; no MSP membership (fabric.svc 403 no_msp_membership); empty state. Not Vulnerable."
+  },
+  {
+   "url": "https://unifi.ui.com/account/info",
+   "status": "done",
+   "javascript": [
+    "https://unifi.ui.com/main-7.8d401a13358c5b3e.js"
+   ],
+   "notes": "Session 30: route allowlist /account/info; self account info only. Not Vulnerable."
+  },
+  {
+   "url": "https://www.ui.com/ccpa-request/",
+   "status": "done",
+   "javascript": [],
+   "notes": "Session 31: legacy microsite page; embeds third-party OneTrust privacy portal iframe (privacyportal.onetrust.com). No app-level source/sink; query/cookie markers inert. Not Vulnerable."
+  },
+  {
+   "url": "https://www.ui.com/gdpr-request/",
+   "status": "done",
+   "javascript": [],
+   "notes": "Session 31: same OneTrust iframe wrapper; no app-level source/sink. Not Vulnerable."
+  },
+  {
+   "url": "https://www.ui.com/global-request/",
+   "status": "done",
+   "javascript": [],
+   "notes": "Session 31: same OneTrust iframe wrapper; no app-level source/sink. Not Vulnerable."
+  },
+  {
+   "url": "https://account.ui.com/",
+   "status": "done",
+   "javascript": [
+    "https://account.ui.com/assets/index-CGj0vhTX.js"
+   ],
+   "notes": "Session 31: root index route (component BRt) renders authenticated dashboard widgets; no user-controlled source/sink. Not Vulnerable."
+  },
+  {
+   "url": "https://www.ui.com/support/warranty/",
+   "status": "done",
+   "javascript": [],
+   "notes": "Session 38: legacy Django microsite; request URI reflected percent-encoded into og:url + inline globals script; runtime no JS execution; Host spoof 403. Not Vulnerable. Evidence result/client-side/www.ui.com/support-warranty/."
+  },
+  {
+   "url": "https://www.ui.com/compliance/",
+   "status": "done",
+   "javascript": [],
+   "notes": "Session 38: same legacy template; encoded reflection only. Not Vulnerable."
+  },
+  {
+   "url": "https://www.ui.com/distributors/",
+   "status": "done",
+   "javascript": [],
+   "notes": "Session 38: legacy template; newsletter form only; no source->sink. Not Vulnerable."
+  },
+  {
+   "url": "https://www.ui.com/contact/",
+   "status": "done",
+   "javascript": [],
+   "notes": "Session 38: legacy template; no user-controlled source->sink. Not Vulnerable."
+  },
+  {
+   "url": "https://www.ui.com/newsletters/",
+   "status": "done",
+   "javascript": [],
+   "notes": "Session 38: legacy Django; GET 200 sets csrftoken; POST without CSRF -> 403. Not Vulnerable."
+  },
+  {
+   "url": "https://www.ui.com/wafflejs",
+   "status": "done",
+   "javascript": [],
+   "notes": "Session 38: static feature-flag JS constants only. Not Vulnerable."
+  },
+  {
+   "url": "https://www.ui.com/search/",
+   "status": "done",
+   "javascript": [],
+   "notes": "Session 38: empty response; no results page/reflection. Not Vulnerable."
+  },
+  {
+   "url": "https://ui.com/cloud-gateways/resource-calculator",
+   "status": "done",
+   "javascript": [],
+   "notes": "S39: sitemap reflected-param screen (0 raw) + redirect probe (none); static calculator, no URL source->sink. Not Vulnerable."
+  },
+  {
+   "url": "https://ui.com/partner-hub",
+   "status": "done",
+   "javascript": [],
+   "notes": "S39: reflected-param + redirect screen; no sink. Not Vulnerable."
+  },
+  {
+   "url": "https://ui.com/site-support",
+   "status": "done",
+   "javascript": [],
+   "notes": "S39: reflected-param + redirect screen; no sink. Not Vulnerable."
+  },
+  {
+   "url": "https://ui.com/trust-center",
+   "status": "done",
+   "javascript": [],
+   "notes": "S39: reflected-param + redirect screen; no sink. Not Vulnerable."
+  },
+  {
+   "url": "https://ui.com/whats-new",
+   "status": "done",
+   "javascript": [],
+   "notes": "S39: reflected-param + redirect screen; no sink. Not Vulnerable."
+  },
+  {
+   "url": "https://www.ui.com/training/become-trainer",
+   "status": "done",
+   "javascript": [],
+   "notes": "S39: query marker percent-encoded (no raw reflection); no open redirect. Not Vulnerable."
+  },
+  {
+   "url": "https://www.ui.com/eula/",
+   "status": "done",
+   "javascript": [],
+   "notes": "S39: query marker percent-encoded in legacy template (like S38 www); no breakout. Not Vulnerable."
+  },
+  {
+   "url": "https://www.ui.com/legal/",
+   "status": "done",
+   "javascript": [],
+   "notes": "S39: query marker percent-encoded; no breakout. Not Vulnerable."
+  }
+ ],
+ "javascript": [
+  {
+   "url": "https://account.ui.com/assets/index-BAUIMHQa.js",
+   "sha256": "29983e5e6456bd59b9c4ecbf8283cecf80afca76bbed01b48be19b092855c18a",
+   "tested": true,
+   "notes": "Session 5 full-bundle pass: 18 dangerouslySetInnerHTML (17 library, 1 app Zendesk html_body via html-react-parser), 4 message listeners, redirect sinks AC-gated"
+  },
+  {
+   "url": "https://www.ui.com/microsite/static/index-D-lz99wc.js",
+   "sha256": "851df604e5c21167cf0149398de31407dcef62953a4882c26ab5958e348f9ec2",
+   "tested": true,
+   "notes": "www home: sources/sinks reviewed; no URL-driven flow"
+  },
+  {
+   "url": "https://www.ui.com/microsite/static/Landing-BaDyOaz_.js",
+   "sha256": "be75267c9ec1564ff7bc6314b897dfce964aa0a554003976d6ea374d317be719",
+   "tested": true,
+   "notes": "www home: no sinks"
+  },
+  {
+   "url": "https://www.ui.com/microsite/static/layout-CgCwx8Gc.js",
+   "sha256": "2e611cc883b237f44314bd83bc5b361ef35498a8df146f8fca4c0c8ea6709f7a",
+   "tested": true,
+   "notes": "www home: no sinks"
+  },
+  {
+   "url": "https://unifi.ui.com/main-2.99fff016d6b090e8.js",
+   "sha256": "ad70542058907ba06cf236c160e62c0e49c833bfcdb9b0b39b832948e01d22c1",
+   "tested": true,
+   "notes": "Session 10: Site Manager SPA chunk (invite deep-link component reads ?role= and passes to acceptFromDeepLink); no new app-level XSS sinks"
+  },
+  {
+   "url": "https://unifi.ui.com/main-7.89817c7552da11f1.js",
+   "sha256": "c9b7ad08ce1ef1ce9a6d5a1aa67c53475cd1cddcef225d4cde0dc9c7cab61083",
+   "tested": true,
+   "notes": "Session 16 Site Manager build; validated bridge/navigation; no new sink"
+  },
+  {
+   "url": "https://account.ui.com/assets/index-CYDY7PBp.js",
+   "sha256": "14c9788ebdf32e9a2d9763821836589c4703e5910a2aade9f5e55ffce2d14a1b",
+   "tested": true,
+   "notes": "Session 14 current build (7,150,439 B): same 99 API paths/42 routes; new MFA/chat paths; no new app sink"
+  },
+  {
+   "url": "https://unifi.ui.com/main-0.4943c3d68170aaef.js",
+   "sha256": "43393b8a50cbef169c920d7fca36bc920cbb3774426fb06e85076205d35b9209",
+   "tested": true,
+   "notes": "Session 14 Site Manager build; account-bridge origin .endsWith(\".ui.com\"), navigation.requested host/path validated"
+  },
+  {
+   "url": "https://unifi.ui.com/main-0.2678141fb293ea0d.js",
+   "sha256": "5bccf419e7c7f1c80db476fb3c96cd1e329c38b0036a78fd562c9d2293993a1b",
+   "tested": true,
+   "notes": "Session 16 Site Manager build; bridge origin .endsWith(.ui.com), uid portal host constrained, ?link= stored only; no new sink"
+  },
+  {
+   "url": "https://www.ui.com/microsite/static/index-BfxHSOgp.js",
+   "sha256": "0722ab3b72947505fffdf3b406b68d957e204215c00a26489eba112c8eae58f9",
+   "tested": true,
+   "notes": "Session 15/16 www build; static/i18n HTML sinks; download link https+allowlist"
+  },
+  {
+   "url": "https://account.ui.com/assets/index-DUlTrD1u.js",
+   "sha256": "a26e5447814525949b83fe3e5b39dde4d2145fddfad86f6fd96596782b680f5c",
+   "tested": true,
+   "notes": "Session 18/19 current build (6,941,256 B): 98 API paths / 42 routes identical to index-CYDY7PBp.js; sinks unchanged (dangerouslySetInnerHTML 18, .innerHTML= 16, eval 0, new Function 0, document.write 0); build/dependency refresh only"
+  },
+  {
+   "url": "https://account.ui.com/assets/index-YVfMK5j0.js",
+   "sha256": "5cb23f647dd2ec363085f9c31da9c8d6d7fc64c0d15811f9fb129a97316c7bfa",
+   "tested": true,
+   "notes": "Session 28 current build (6,961,507 B): 99 API paths + sink counts identical to index-DUlTrD1u.js; redirect validator identical (ubnt.com/ui.com/uisp.com + http/https); additions are Sentry 11.x messages + inline passkey SVG assets (dependency bump)"
+  },
+  {
+   "url": "https://account.ui.com/assets/index-CGj0vhTX.js",
+   "sha256": "970b5e85d8ffc487ace4411370a024fb8f7fa696ecea35157d26f417dd9c7375",
+   "tested": true
+  },
+  {
+   "url": "https://unifi.ui.com/main-0.b06362b80fbfc61f.js",
+   "sha256": "d2ea5d543f196b3834a8ab78d33ff8418a9b6aa761ee3518e985e41defc5d048",
+   "tested": true
+  },
+  {
+   "url": "https://unifi.ui.com/main-7.8d401a13358c5b3e.js",
+   "sha256": "43cafdad00fb552b476909e0f65faecece40dc65aa3c88cbeb450be7c5c0658a",
+   "tested": true
+  },
+  {
+   "url": "https://unifi.ui.com/runtime.393f084b414f2652.js",
+   "sha256": "275eb2e0bcaa4907e42e50bff399efdbdd8d6d272d343962172fe767be2ebcae",
+   "tested": true
+  },
+  {
+   "url": "https://unifi.ui.com/chunk-resolve-legacy-pseudonym-sweep.e88f3e91.js",
+   "sha256": "aa64d07ba8582fd1effc96b470667a4cf345cb2ee693a5f064f41c16d763ba87",
+   "tested": true
+  },
+  {
+   "url": "https://unifi.ui.com/main-0.b06362b80fbfc61f.js (S31 sink re-audit)",
+   "sha256": "d2ea5d543f196b3834a8ab78d33ff8418a9b6aa761ee3518e985e41defc5d048",
+   "tested": true,
+   "notes": "Session 31: fresh sink audit of current Site Manager build (main-0/2..7, runtime). 0 innerHTML/eval/Function/document.write/srcdoc/insertAdjacentHTML; 1 dangerouslySetInnerHTML = Zod-validated release notes (server-authored). Redirect/open helpers use fixed accountPortal root or validated internal paths. No URL-reachable DOM XSS -> CORS chain stays blocked."
+  },
+  {
+   "url": "https://account.ui.com/assets/index-D7cQ-F1j.js",
+   "sha256": "f75b4c9c740a61e5794cd7a707e81d17dad65972fe8349a39c3da8fa82fd303a",
+   "tested": true,
+   "notes": "Session 33 current build (7,279,731 B): 116 API path literals + sink counts identical to index-CGj0vhTX.js; string diff is minifier variable renames only -> dependency rebuild, no new surface."
+  },
+  {
+   "url": "https://account.ui.com/assets/index-D-5vDsy0.js",
+   "sha256": "0c2076d214acea6288930a28cdf17cb6d2126d8604dd9803158b9518891c68ea",
+   "tested": true,
+   "notes": "Session 41 build delta: 104 API path literals + 43 route path literals identical to index-D7cQ-F1j.js; sink counts identical (innerHTML 23, dangerouslySetInnerHTML 18, eval/Function/document.write/insertAdjacentHTML/srcdoc/outerHTML 0); diff = minifier renames/static assets. Regex pass: no new source/sink/message listener; k0e redirect validator unchanged."
+  },
+  {
+   "url": "https://www.ui.com/_next/static/chunks/3wjats0_z-x9f.js",
+   "sha256": "5431a3bac9fe34187e87418ddf5983384c45f78d9264c4d23f56be03bf3673aa",
+   "tested": true,
+   "note": "S42 www rebuild main app chunk; full 36-chunk manifest at result/client-side/www.ui.com/home/javascript/manifest-session42.md"
+  },
+  {
+   "url": "https://account.ui.com/assets/index-D2KefnwA.js",
+   "sha256": "5fd8285864d3e2edf04172e0f7148692fcabfa1818d13fd6c14aa367268f32ea",
+   "tested": true,
+   "notes": "Session 43 build delta vs index-D-5vDsy0.js: 105 API path literals identical; 39 vs 40 route literals (removed /billing/:orgId); sink counts identical (innerHTML 23, dangerouslySetInnerHTML 18, eval/Function/document.write/insertAdjacentHTML/srcdoc/outerHTML 0). Restored CyberSecure subscribe postMessage bridge validated (source===parent, https + {ubnt,ui,uisp}.com registrable domain, Zod). Manifest: result/client-side/account.ui.com/login/javascript/manifest-session43.md"
+  },
+  {
+   "url": "https://account.ui.com/assets/index-CimrGal6.js",
+   "sha256": "061429ed5e6199882b7f6ced4151b7690dac5b2d1ae51caa89f77361224f0916",
+   "tested": true,
+   "note": "Session 50 account rebuild (7,216,462 B) vs index-D2KefnwA.js: identical sink/listener/API/route counts (dangerouslySetInnerHTML 2/18, innerHTML 16, postMessage 4, listeners 4, loc assign/replace 13, href= 13, /api 104, path: 42); API/route literal diffs empty; string diff=minifier renames+Sentry bump; FL/LVe/Megaphone validators intact -> no new surface"
+  },
+  {
+   "url": "https://account.ui.com/assets/index-ByohfFOG.js",
+   "sha256": "e346bf4d223d7cb6e85042eb5d1177e54f8d7afbc319715780ecdf207130f89d",
+   "tested": true,
+   "note": "Session 51 account rebuild (7,216,472 B, +10 B vs index-CimrGal6.js): 105 /api literals, 39 path: literals, sink counts and redirect-allowlist host counts identical -> no new surface"
+  },
+  {
+   "url": "https://www.ui.com/_next/static/chunks/* (dpl=a1b2886af4667393fc44cae55eafe1d9caa07690, 36 initial chunks)",
+   "sha256": "per-chunk (session51-screen.txt)",
+   "tested": true,
+   "note": "Session 51 new www deploy: dsiHTML 28, innerHTML 7, eval/Function/doc.write/insertAdj/srcdoc/outerHTML 0; only framework/static-i18n HTML sinks; createServerReference is React runtime def only; app API literals /api/geo-ip,/api/geoip(404),/api/sso/v1/user/self"
+  }
+ ],
+ "flows": [
+  {
+   "source": "GET /zendesk/comments/{id} html_body",
+   "sink": "html-react-parser -> React DOM",
+   "file": "account index-BAUIMHQa.js ~6404335 (WLt)",
+   "status": "not-vulnerable",
+   "evidence": "result/findings/VULN-20261111-001/",
+   "notes": "Zendesk escapes user HTML in html_body (&lt;b&gt;, &lt;img&gt;); no JS execution."
+  },
+  {
+   "source": "static route config to",
+   "sink": "window.location.href (vg)",
+   "file": "www index-D-lz99wc.js",
+   "status": "not-vulnerable",
+   "evidence": "result/client-side/www.ui.com/home/flows.md"
+  },
+  {
+   "source": "window.location.pathname",
+   "sink": "language-switch same-origin URL (ad)",
+   "file": "www index-D-lz99wc.js",
+   "status": "not-vulnerable",
+   "evidence": "result/client-side/www.ui.com/home/flows.md"
+  },
+  {
+   "source": "?role= query param on /invite|/invite-network-server deep link",
+   "sink": "POST https://cloudaccess.svc.ui.com/confirm-invitation body.role",
+   "file": "unifi.ui.com main-2 (acceptFromDeepLink) + main-7 (module 567899 confirmInvitation)",
+   "status": "candidate",
+   "evidence": "result/findings/VULN-20261114-001/",
+   "notes": "Client-supplied role (admin|owner) sent to confirm-invitation; server trust unverified (test account has no invitation; bogus device -> DEVICE_OFFLINE regardless of role)."
+  },
+  {
+   "source": "window.name / ancestorOrigins / document.referrer (account-frame bridge)",
+   "sink": "window.parent.postMessage (sso.account.changed / navigation.requested / billing.*)",
+   "file": "account index-DUlTrD1u.js ~782410,2595202,2606404,2607157 (FS/VS/Wge/Gge/Rw)",
+   "status": "not-vulnerable",
+   "evidence": "result/server-side/account.ui.com/traffic/session26-newcover.txt",
+   "notes": "targetOrigin Gge()='*' only in non-prd builds; prod requires https + NS() host allowlist (ui.com/ubnt.com/uisp.com). Inbound Megaphone $$ requires source===parent + kw(origin)+Zod. Popup lIt uses targetOrigin=self. No PII leak/authorization bypass. Session 26."
+  },
+  {
+   "source": "www identity bt_pairing path/query markers",
+   "sink": "none (no reflection/sink)",
+   "file": "www _next chunks 02aqcd17vx73t.js / 0w9snb1cuo60k.js",
+   "status": "not-vulnerable",
+   "evidence": "result/client-side/www.ui.com/identity-qrcode-desktop-bt_pairing/route-report.md",
+   "notes": "Session 28: only appview query param consumed on www (inert); markers not reflected; postMessage handlers are axios internals"
+  },
+  {
+   "source": "location.search (?q / ?s / ?serial / ?email / any param)",
+   "sink": "<meta property=og:url> + inline $.fn.globals.set(\"url\",{absolute:...}) string",
+   "file": "www.ui.com legacy Django microsite template (support/warranty, compliance, newsletters)",
+   "status": "not-vulnerable",
+   "evidence": "result/client-side/www.ui.com/support-warranty/",
+   "notes": "Session 38: full query percent-encoded on reflection; runtime window.__xss=null, 0 svg[onload]."
+  }
+ ],
+ "endpoints": [
+  {
+   "method": "GET",
+   "url": "https://sso.ui.com/api/sso/v1/search/email/{email}",
+   "auth": false,
+   "observations": "204 exists, 404 absent, 429 rate limited; VULN-20261110-001"
+  },
+  {
+   "method": "GET",
+   "url": "https://sso.ui.com/api/sso/v1/search/username/{username}",
+   "auth": false,
+   "observations": "204 exists, 404 absent, 429 rate limited; VULN-20261110-001"
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/login",
+   "auth": false,
+   "observations": "body {user,password}; correct -> 499 required 2fa + UUID/MFA metadata; VULN-20261110-002"
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/login/2fa",
+   "auth": false,
+   "observations": "body {token}; wrong -> 403 INVALID_CREDENTIAL; 429 after ~7 attempts"
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/user/self/2fa/backup",
+   "auth": true,
+   "observations": "requires L2: level 1 -> 499 L2_REQUIRED; at L2 mints 10 backup codes; earlier \"no re-auth\" claim not reproducible at L1 (VULN-20261110-003 severity note)"
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/user/self/2fa",
+   "auth": true,
+   "observations": "409 MFA_ALREADY_ENABLED on test account"
+  },
+  {
+   "method": "GET",
+   "url": "https://sso.ui.com/api/sso/v1/shopify_login",
+   "auth": false,
+   "observations": "302 to fixed https://account.ui.com/login?shopify=true&region=us; params ignored"
+  },
+  {
+   "method": "PATCH",
+   "url": "https://sso.ui.com/api/sso/v1/user/self/settings",
+   "auth": true,
+   "observations": "empty body 200; returns theme/newsletter/fabric/timezone/passwordless fields"
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/user/self/email/verify/send",
+   "auth": true,
+   "observations": "body {email}; existing email -> 400 'This field must be unique'; Session 26: benign 204; CRLF -> 400 PARSE_ERROR; %0d%0a -> 400 invalid email; case-insensitive uniqueness -> no header injection/ATO"
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/legacy/user/self/email/send",
+   "auth": true,
+   "observations": "403 AUTHENTICATION_FAILED even with full session"
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/user/self/zendesk_user",
+   "auth": true,
+   "observations": "empty JSON -> 200 empty; GET -> 405"
+  },
+  {
+   "method": "DELETE",
+   "url": "https://sso.ui.com/api/sso/v1/account-chooser/{opaque_id}",
+   "auth": true,
+   "observations": "Session 19: random id -> 204; clean cross-account test: B deleting A's opaque_id -> 204 but A's saved entry remains (A GET still returns it). Cookie-scoped/idempotent, not an IDOR."
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/user/self/login/level",
+   "auth": true,
+   "observations": "body {password}; re-auth to level 2 for 1800s (password only, MFA not required by design); refresh attempt with password -> 499. Session 10"
+  },
+  {
+   "method": "DELETE",
+   "url": "https://sso.ui.com/api/sso/v1/user/self/login/level",
+   "auth": true,
+   "observations": "Session 10 corrected: returns {level:1} but is a NO-OP on the active token (GET /login/level still reports 2 and sensitive ops still succeed); not an actual downgrade."
+  },
+  {
+   "method": "GET",
+   "url": "https://sso.ui.com/api/sso/v1/user/self/login/level",
+   "auth": true,
+   "observations": "returns {level,time_left_seconds}; L2 -> L1 on expiry; at genuine L1 sensitive ops return 499 L2_REQUIRED. Session 10"
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/user/self/picture",
+   "auth": true,
+   "observations": "raw body with Content-Type image/*; svg+xml -> 415 unsupported; png -> 200 {picture:https://account-cdn.svc.ui.com/<uuid>}; stored object served image/png; text/html+png bytes returns URL but object AccessDenied (no content-type control)"
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/user/self/device",
+   "auth": true,
+   "observations": "body {device_id}; 204; marks device trusted after MFA"
+  },
+  {
+   "method": "GET",
+   "url": "https://sso.ui.com/api/sso/v1/user/self/addresses",
+   "auth": true,
+   "observations": "self only; list of addresses"
+  },
+  {
+   "method": "GET",
+   "url": "https://sso.ui.com/api/sso/v1/user/self/sessions",
+   "auth": true,
+   "observations": "self only; session metadata incl. IP/geo"
+  },
+  {
+   "method": "GET",
+   "url": "https://sso.ui.com/api/sso/v1/user/self/trusted_devices",
+   "auth": true,
+   "observations": "self only; device metadata"
+  },
+  {
+   "method": "GET",
+   "url": "https://sso.ui.com/api/sso/v1/user/self/mfa",
+   "auth": true,
+   "observations": "self only; authenticators (email/backup_code)"
+  },
+  {
+   "method": "GET",
+   "url": "https://sso.ui.com/api/sso/v1/user/self/activity",
+   "auth": true,
+   "observations": "self only; uuid query ignored"
+  },
+  {
+   "method": "PUT",
+   "url": "https://sso.ui.com/api/sso/v1/user/self",
+   "auth": true,
+   "observations": "Session 16 mass assignment: scopes/account_type/is_staff/groups/mfa_required/is_superadmin -> 204 but not persisted; session_ttl_seconds -> 499 L2_REQUIRED. Evidence result/server-side/account.ui.com/traffic/session16-mass-assignment.txt."
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/user/self/mfa/email",
+   "auth": true,
+   "observations": "add email authenticator -> 499 L2_REQUIRED at level 1"
+  },
+  {
+   "method": "GET",
+   "url": "https://sso.ui.com/api/sso/v1/account-chooser",
+   "auth": true,
+   "observations": "Session 19: driven by the HttpOnly ACCOUNT_CHOOSER cookie (Domain sso.ui.com, SameSite=Strict); returns only the caller's own saved entry (opaque_id, username, email, picture_url, remembered_at). A pre-MFA UBIC_2FA session with the cookie also returns the own entry. Session 41: fresh A cookie is opaque base64 `~20250930|blob|sig1|sig2|sig3`; one-character tamper -> 400 {\"error\":\"Invalid cookie\"}; GET returns only A's own entry. Server-verified, not forgeable."
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/user/{uuid}/roles/beta",
+   "auth": true,
+   "observations": "403 \"mismatching UUID\" when path uuid != session user; no IDOR"
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/suspicious/confirm/inspect",
+   "auth": true,
+   "observations": "requires field confirm_token; invalid -> validation error; token emailed"
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/suspicious/confirm",
+   "auth": true,
+   "observations": "requires confirm_token + valid decision; token emailed"
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/mfa/webauthn/options",
+   "auth": true,
+   "observations": "404 \"User or verified keys not found\" when no passkeys registered"
+  },
+  {
+   "method": "GET",
+   "url": "https://sso.ui.com/api/sso/v1/logout",
+   "auth": false,
+   "observations": "302 to account.ui.com/login and clears UBIC_AUTH/UBIC_2FA/CloudFront cookies for .ui.com (logout CSRF, VULN-20261110-004)"
+  },
+  {
+   "method": "POST",
+   "url": "https://cloudaccess.svc.ui.com/create-credentials",
+   "auth": true,
+   "observations": "Mints AWS STS creds (accessKeyId/secretKey/sessionToken, us-west-2) for session user; CORS reflects any https *.ui.com Origin with credentials (verified in-browser from https://evil.ui.com). identityId/role/orgId body or X-Identity-Id header cannot override. Unresolved: needs attacker-controlled *.ui.com content."
+  },
+  {
+   "method": "GET",
+   "url": "https://enterprise.svc.ui.com/api/v2/organizations",
+   "auth": true,
+   "observations": "Out of scope (observed only): returns [] for test user; CORS reflects any https *.ui.com Origin with credentials."
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/idp/login-result",
+   "auth": false,
+   "observations": "Body {code,state}; arbitrary/empty state -> 400 STATE_MISSING (server-issued state required). Blocked."
+  },
+  {
+   "method": "POST",
+   "url": "https://account.svc.ui.com/zendesk/search_tickets",
+   "auth": true,
+   "observations": "Requires header x-captcha-token; missing -> 400 \"reCAPTCHA token was not provided\". Blocked (headless captcha)."
+  },
+  {
+   "method": "POST",
+   "url": "https://account.svc.ui.com/zendesk/ticket",
+   "auth": true,
+   "observations": "Body requester.email ignored; requester_id forced to session user. No cross-account injection."
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/passwordless/options",
+   "auth": false,
+   "observations": "Session 8: 429 RATE_LIMITED. Session 51 (passwordless_enabled=true): unauth {user} -> 200 WebAuthn request options rpId=ui.com allowCredentials=[] (passkey-based, not email magic-link); no registered passkey so login cannot complete; second call 429. Unresolved-by-design, not a finding."
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/passwordless/login",
+   "auth": false,
+   "observations": "Session 8: credential payload required (400 VALIDATION_ERROR otherwise); -> 429 RATE_LIMITED; flow blocked"
+  },
+  {
+   "method": "GET",
+   "url": "https://account.svc.ui.com/zendesk/user",
+   "auth": false,
+   "observations": "Session 8: unauthenticated -> 401 UNAUTHORIZED; traversal/encoding variants no bypass Session 41: identity headers (X-User-Id/X-Account-Id/X-Email/X-Forwarded-User/X-Remote-User/X-Zendesk-User-Id/X-Requester-Id = B) all ignored; still only A. Session-bound."
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/user/self/login/level/refresh",
+   "auth": true,
+   "observations": "auth:true; L2 -> 200 extends time_left to 1800; L1 -> 499 L2_REQUIRED; pre-MFA -> 401. Session 10"
+  },
+  {
+   "method": "GET",
+   "url": "https://cloudaccess.svc.ui.com/api/v1/hosts",
+   "auth": "SigV4",
+   "observations": "auth:SigV4; {\"data\":[],\"nextToken\":null} for test account; requires execute-api SigV4 (us-west-2). Session 10"
+  },
+  {
+   "method": "GET",
+   "url": "https://cloudaccess.svc.ui.com/devices",
+   "auth": "SigV4",
+   "observations": "auth:SigV4; [] for test account. Session 10"
+  },
+  {
+   "method": "GET",
+   "url": "https://cloudaccess.svc.ui.com/sites",
+   "auth": "SigV4",
+   "observations": "auth:SigV4; {\"sites\":[],\"nextToken\":null} for test account. Session 10"
+  },
+  {
+   "method": "GET",
+   "url": "https://cloudaccess.svc.ui.com/invitations?type=all",
+   "auth": "SigV4",
+   "observations": "auth:SigV4; [] (no pending invitations); path is /invitations NOT /api/v1/invitations (404). Session 10"
+  },
+  {
+   "method": "POST",
+   "url": "https://cloudaccess.svc.ui.com/confirm-invitation",
+   "auth": "SigV4",
+   "observations": "auth:SigV4; body {deviceId,verificationToken,role}; role client-controlled via ?role= deep link; bogus device -> 400 DEVICE_OFFLINE regardless of role. Candidate VULN-20261114-001 (Unresolved). Session 10"
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/user/self/token/setup",
+   "auth": "session",
+   "observations": "Session 11: body {token}; returns device_name for valid code; 401 unauth; CORS reflects any *.ui.com Origin with credentials"
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/user/self/token/login",
+   "auth": "session",
+   "observations": "Session 11: body {token}; approves device login; 401 unauth; CORS reflects any *.ui.com Origin with credentials"
+  },
+  {
+   "method": "GET",
+   "url": "https://download.svc.ui.com/v1/downloads?page=999999999999999999999",
+   "auth": "none",
+   "observations": "Session 11 (out-of-scope *.svc, observed): HTTP 500 empty body; error handling only, not reportable"
+  },
+  {
+   "method": "POST",
+   "url": "https://download.svc.ui.com/v1/downloads/search",
+   "auth": "none",
+   "observations": "Session 11 (out-of-scope *.svc, observed): {\"search\":\"unifi\"} -> HTTP 204 empty"
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/user/self/mfa/email/{id}/verify",
+   "auth": "session/L1",
+   "observations": "Session 14: pre-MFA 401; L1 needs oneTimePassword field; cross-account id 404"
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/user/self/mfa/email/{id}/send",
+   "auth": "session/L1",
+   "observations": "Session 14: own 204; cross-account id 404"
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/user/self/mfa/totp",
+   "auth": "session/L1",
+   "observations": "Session 14: L1 -> 499 L2_REQUIRED"
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/user/self/mfa/totp/{id}/verify",
+   "auth": "session/L2",
+   "observations": "Session 14: cross-account B totp 404"
+  },
+  {
+   "method": "DELETE",
+   "url": "https://sso.ui.com/api/sso/v1/user/self/mfa/{totp,email}/{id}",
+   "auth": "session/L2",
+   "observations": "Session 14: cross-account B ids 404"
+  },
+  {
+   "method": "GET",
+   "url": "https://sso.ui.com/api/sso/v1/user/self/mfa/push/poll-login",
+   "auth": "session/L1",
+   "observations": "Session 14: 400 Invalid session without login push"
+  },
+  {
+   "method": "GET",
+   "url": "https://sso.ui.com/api/sso/v1/user/self/mfa/push/{id}/poll-setup",
+   "auth": "session/L1",
+   "observations": "Session 14: unknown id 404"
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/user/self/2fa/reset",
+   "auth": "session/L1",
+   "observations": "Session 14: 404 no route"
+  },
+  {
+   "method": "POST",
+   "url": "https://account.svc.ui.com/chat/messaging/jwt",
+   "auth": "session/L1",
+   "observations": "Session 14: session-bound JWT; body email/external_id/user_id ignored; unauth 401 Session 17: after cross-user queue POST, JWT external_id remains the caller's uuid; queue/JWT session-bound."
+  },
+  {
+   "method": "GET",
+   "url": "https://sso.ui.com/api/sso/v1/user/self/roles",
+   "auth": true,
+   "observations": "Session 16: 200 fixed beta role list for A and B; not privilege-bearing. POST -> 405 METHOD_NOT_ALLOWED."
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/address/validator",
+   "auth": false,
+   "observations": "Session 16: unauthenticated; valid US address -> 204; missing country -> 400 country required; invalid country / >10-char postal -> 400. OPTIONS reflects any https://*.ui.com Origin with credentials (known CORS class). No object access/injection."
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v2/user/self/mfa/email/{id}/send",
+   "auth": true,
+   "observations": "Session 16: own id -> 200 + otp_prefix; cross-account B id -> 404 No EmailAuthenticator matches; unauthenticated -> 401."
+  },
+  {
+   "method": "GET",
+   "url": "https://account.svc.ui.com/zendesk/tickets/ccd",
+   "auth": "session/L1",
+   "observations": "Session 17: {\"tickets\":[],\"totalTickets\":0} for A and B; no data."
+  },
+  {
+   "method": "GET",
+   "url": "https://account.svc.ui.com/chat/queue",
+   "auth": "session/L1",
+   "observations": "Session 17: session-bound queue position; 404 when not queued."
+  },
+  {
+   "method": "POST",
+   "url": "https://account.svc.ui.com/chat/queue",
+   "auth": "session/L1",
+   "observations": "Session 17: body {userId,department}; userId optional/ignored (missing -> 201); cross-user body userId does not queue the other account and messaging JWT stays session user; arbitrary department echoed. Not Vulnerable (session-bound)."
+  },
+  {
+   "method": "DELETE",
+   "url": "https://account.svc.ui.com/chat/queue",
+   "auth": "session/L1",
+   "observations": "Session 17: 204 removes own queue entry."
+  },
+  {
+   "method": "GET",
+   "url": "https://sso.ui.com/api/sso/v1/user/self/2fa",
+   "auth": "session/L1",
+   "observations": "Session 19: OPTIONS allow GET, POST, HEAD, OPTIONS (no DELETE); GET and POST -> 409 {\"detail\":\"2fa is yet enabled\",\"error\":\"MFA_ALREADY_ENABLED\"}; not a standalone disable/reset primitive."
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/password/{user}",
+   "auth": "unauthenticated",
+   "observations": "Session 19 (mobile UA): {} -> 400 VALIDATION_ERROR (missing _ubiquiti_private_key, captcha, apple_devicecheck_token); dummy values -> 403 PERMISSION_DENIED; no email sent, so reset-link host-header injection remains Blocked."
+  },
+  {
+   "method": "GET",
+   "url": "https://sso.ui.com/api/sso/v1/user/{uuid}/picture",
+   "auth": false,
+   "observations": "Session 24: unauthenticated 200 with avatar URL for valid uuid; 404 'No SSOUser matches' for unknown; siblings/ writes 401/403. Low (public avatar + UUID oracle), VULN-20261123-001 excluded"
+  },
+  {
+   "method": "POST",
+   "url": "https://account.svc.ui.com/zendesk/comment/{ticketId}",
+   "auth": true,
+   "observations": "Session 24: body {comment}; x-captcha-token required (400 absent / 403 invalid) before ownership; cross-account comment write not reachable"
+  },
+  {
+   "method": "GET",
+   "url": "https://account.svc.ui.com/zendesk/comments/{ticketId}",
+   "auth": true,
+   "observations": "Session 24: ownership enforced; own 200, other user 403 FORBIDDEN, unauth 401"
+  },
+  {
+   "method": "GET",
+   "url": "https://account.svc.ui.com/zendesk/ticket/{ticketId}/close",
+   "auth": true,
+   "observations": "Session 24: POST close -> other user 404 Not found (no cross-account close)"
+  },
+  {
+   "method": "GET",
+   "url": "https://sso.ui.com/api/sso/v1/zendesk_login",
+   "auth": false,
+   "observations": "Session 25: NEW endpoint (not in SPA config). unauth -> 302 account.ui.com/login; auth -> 302 ubnt.zendesk.com/access/jwt?jwt=<HS256 name/email/external_id>; return_to forwarded verbatim by sso but Zendesk normalizes to help.ui.com/hc; no open redirect. CORS reflects *.ui.com + ACAC:true on the 302 but JWT only in Location (fetch manual=opaque, follow lacks CORS) => not readable. Not Vulnerable."
+  },
+  {
+   "method": "GET",
+   "url": "https://sso.ui.com/api/sso/v1/shopify_login",
+   "auth": false,
+   "observations": "Session 25: redirect/return_to/shop//javascript: all ignored; fixed 302 account.ui.com/login?shopify=true&region=us. Not Vulnerable."
+  },
+  {
+   "method": "GET",
+   "url": "https://sso.ui.com/api/sso/v1/user/self (callback/jsonp/format)",
+   "auth": true,
+   "observations": "Session 25: callback=/jsonp=/format=jsonp|javascript and Accept: application/javascript -> 406 NOT_ACCEPTABLE / 404. No JSONP."
+  },
+  {
+   "method": "PUT/DELETE",
+   "url": "https://sso.ui.com/api/sso/v1/user/{uuid}/address/{id}",
+   "auth": true,
+   "observations": "Session 25: path-form route returns 404 HTML (unsupported) for own/cross uuid => no BOLA via this path."
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/user/{uuid}/address",
+   "auth": true,
+   "observations": "Session 25: A -> /user/{B}/address = 403 'mismatching UUID' (uuid enforced)."
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/user/self/addresses (body user=B)",
+   "auth": true,
+   "observations": "Session 25: 201 created for caller A; body 'user' field ignored (no mass-assignment of owner)."
+  },
+  {
+   "method": "PUT/DELETE",
+   "url": "https://sso.ui.com/api/sso/v1/user/self/addresses/{id}",
+   "auth": true,
+   "observations": "Session 25: B modifying A's disposable address -> 404 'No SSOAddress matches'. Not Vulnerable."
+  },
+  {
+   "method": "GET",
+   "url": "https://www.ui.com/ (hostile cookies/XFH/XFP/// paths)",
+   "auth": false,
+   "observations": "Session 25: microsite-language/country-code-session/X-Forwarded-Host/X-Forwarded-Proto probes -> 200 x-middleware-rewrite:/us/en, cookies reset EN/US; //evil.com & %2f%2fevil.com -> 404 legacy (sets csrftoken). No redirect/poisoning."
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/password-strength",
+   "auth": false,
+   "observations": "zxcvbn score/warning only; input not reflected. Session 26 Not Vulnerable"
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v2/password-strength",
+   "auth": false,
+   "observations": "400 policy `required` fields; input not reflected. Session 26 Not Vulnerable"
+  },
+  {
+   "method": "GET",
+   "url": "https://sso.ui.com/api/sso/v1/health",
+   "auth": false,
+   "observations": "bounded discovery: 404 (no hidden endpoints). Session 26"
+  },
+  {
+   "method": "GET",
+   "url": "https://www.ui.com/_next/image",
+   "auth": false,
+   "observations": "404; Next image optimizer disabled. Session 26"
+  },
+  {
+   "method": "GET",
+   "url": "https://www.ui.com/api/{path}",
+   "auth": false,
+   "observations": "301 -> store.ui.com (out-of-scope commerce host). Session 26"
+  },
+  {
+   "method": "GET",
+   "url": "https://sso.ui.com/.well-known/openid-configuration",
+   "auth": false,
+   "observations": "Session 29: 200 minimal OIDC metadata (issuer,jwks_uri,RS256 id_token,claims sub/iss/exp); no authorize/token/userinfo endpoints. Informational."
+  },
+  {
+   "method": "GET",
+   "url": "https://sso.ui.com/.well-known/jwks.json",
+   "auth": false,
+   "observations": "Session 29: 200 single RSA-2048 RS256 signing key; no weak keys. Not Vulnerable."
+  },
+  {
+   "method": "GET",
+   "url": "https://sso.ui.com/oauth/{authorize,token,userinfo}; /api/sso/v1/oauth/*; /saml/metadata",
+   "auth": false,
+   "observations": "Session 29: 404; no OAuth/SAML flow. Not Vulnerable."
+  },
+  {
+   "method": "GET",
+   "url": "https://fabric.svc.ui.com/api/fabrics/base/msp/v1/{msp,idp,idp/configuration,idp/credentials,idp/scim-token,idp/sync-targets,idp/sync-jobs/1}",
+   "auth": "user",
+   "observations": "Session 29: 403 no_msp_membership for A/B; unauth 401 on credentials/scim-token; no BAC secret leak. Not Vulnerable."
+  },
+  {
+   "method": "POST",
+   "url": "https://account.svc.ui.com/zendesk/search_tickets",
+   "auth": "user",
+   "observations": "Session 29: reCAPTCHA enforced before query (400 no token / 403 invalid); cross-account search IDOR remains captcha-blocked. Not Vulnerable."
+  },
+  {
+   "method": "POST",
+   "url": "https://account.svc.ui.com/zendesk/search_ccd",
+   "auth": "user",
+   "observations": "Session 29: reCAPTCHA enforced (400). Not Vulnerable."
+  },
+  {
+   "method": "GET",
+   "url": "https://account.svc.ui.com/zendesk/tickets?requester_id={uuid}",
+   "auth": "user",
+   "observations": "Session 29: 404; query filter not accepted, no cross-account listing. Not Vulnerable."
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/login/2fa",
+   "auth": "partial",
+   "observations": "Session 29: non-string token (bool/num/array/object/$ne/$gt) -> 400 Not a valid string; strict typing, no NoSQL/type bypass. Not Vulnerable."
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/login",
+   "auth": false,
+   "observations": "Session 29: non-string user/password -> 400; no injection. Not Vulnerable."
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/user/self/login/level",
+   "auth": "user",
+   "observations": "Session 29: wrong/empty/missing password -> 403/400; level stays 1. Not Vulnerable."
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/user/self/login/level/refresh",
+   "auth": "user",
+   "observations": "Session 29: L1 -> 499 L2_REQUIRED. Not Vulnerable."
+  },
+  {
+   "method": "GET",
+   "url": "https://sso.ui.com/api/sso/v1/user/self?include=roles,permissions,scopes",
+   "auth": "user",
+   "observations": "Session 29: include=roles adds fixed beta role names only; permissions/scopes/expand null/unchanged; settings=true adds normal settings. No secret/PII expansion. Not Vulnerable."
+  },
+  {
+   "method": "GET/PUT/DELETE/PATCH/POST",
+   "url": "https://sso.ui.com/api/sso/v1/user/{uuid}/picture",
+   "auth": false,
+   "observations": "Session 29: unauth GET 200 public avatar URL (known excluded low); PUT/PATCH 405; DELETE/POST 401; no unauth write. Not Vulnerable."
+  },
+  {
+   "method": "GET",
+   "path": "https://cloudaccess.svc.ui.com/api/v1/sites",
+   "auth": "SigV4 (account A)",
+   "variants": [
+    "includeStatistics=true",
+    "no-sigv4:403"
+   ],
+   "status": "not-vulnerable",
+   "notes": "Session 30: new bundle path sitesV1; 200 empty list for A; unauth/no-SigV4 -> 403 Missing Authentication Token. No object ids."
+  },
+  {
+   "method": "GET",
+   "path": "https://account.svc.ui.com/zendesk/tickets/closed",
+   "auth": "session/L1",
+   "variants": [
+    "requester_id ignored",
+    "page=2",
+    "user ignored"
+   ],
+   "status": "not-vulnerable",
+   "notes": "Session 32: new bundle path zendeskClosedTickets. A sees only own closed ticket (requester_id 44644434942359); B sees only own (44644404389911). requester_id/user overrides ignored; unauth 401. No BOLA."
+  },
+  {
+   "method": "DELETE",
+   "path": "https://sso.ui.com/api/sso/v1/user/self/sessions/{id}",
+   "auth": "A L2",
+   "variants": [
+    "cross-account session id",
+    "body session_ids/user override"
+   ],
+   "status": "not-vulnerable",
+   "notes": "Session 32: A L2 DELETE B session id -> 404 No SessionMetadata; B sessions unchanged. DELETE collection with body B id -> 204 but B session still valid. No IDOR."
+  },
+  {
+   "method": "DELETE",
+   "path": "https://sso.ui.com/api/sso/v1/user/self/trusted_devices/{id}",
+   "auth": "A L2",
+   "variants": [
+    "cross-account device id"
+   ],
+   "status": "not-vulnerable",
+   "notes": "Session 32: A L2 DELETE B trusted device -> 404 Not found. Scoped."
+  },
+  {
+   "method": "DELETE",
+   "path": "https://sso.ui.com/api/sso/v1/user/self/mfa/{totp,email}/{id}",
+   "auth": "A L2",
+   "variants": [
+    "cross-account authenticator id"
+   ],
+   "status": "not-vulnerable",
+   "notes": "Session 32: A L2 DELETE B totp/email authenticator -> 404 No TOTPAuthenticator/No EmailAuthenticator; B MFA list unchanged. No MFA-removal IDOR."
+  },
+  {
+   "method": "GET/POST/DELETE",
+   "path": "https://sso.ui.com/api/sso/v1/user/{uuid}/picture",
+   "auth": "A L1",
+   "variants": [
+    "cross-account uuid"
+   ],
+   "status": "not-vulnerable",
+   "notes": "Session 32: A POST/DELETE B picture -> 403 mismatching UUID; PUT 405. Self POST needs L2 (499). Only unauth GET of public avatar (known excluded low)."
+  },
+  {
+   "method": "POST",
+   "path": "https://sso.ui.com/api/sso/v1/{verify,verify/verification-code,search/email,search/username,password}",
+   "auth": "none",
+   "variants": [
+    "json body"
+   ],
+   "status": "not-vulnerable",
+   "notes": "Session 32: these POST bodies -> 404 on sso.ui.com (bundle base is sso.ubnt.com, out of scope); GET /search/email/{email} already documented as existence oracle. No bypass."
+  },
+  {
+   "method": "POST",
+   "path": "https://sso.ui.com/api/sso/v2/users",
+   "auth": "none",
+   "variants": [
+    "register without captcha"
+   ],
+   "status": "not-vulnerable",
+   "notes": "Session 32: 400 VALIDATION_ERROR requiring _ubiquiti_private_key + captcha + apple_devicecheck_token. Account creation still blocked; no bypass."
+  },
+  {
+   "method": "POST",
+   "path": "https://sso.ui.com/api/sso/v1/user/self/mfa/webauthn",
+   "auth": "A L2",
+   "variants": [
+    "empty body",
+    "L1 attempt"
+   ],
+   "status": "not-vulnerable",
+   "notes": "Session 32: L1 -> 499 L2_REQUIRED (passkey registration cannot be started pre-MFA/L1). L2 empty body creates a 'pending' webauthn authenticator + publicKeyCredentialCreationOptions; pending key not usable for login (options 404 'User or verified keys not found'). Created pending key deleted (204) after test."
+  },
+  {
+   "method": "POST",
+   "path": "https://sso.ui.com/api/sso/v1/user/self/mfa/webauthn/options",
+   "auth": "A L1/L2",
+   "variants": [
+    "no verified keys"
+   ],
+   "status": "not-vulnerable",
+   "notes": "Session 32: 404 'User or verified keys not found' when no verified passkey; pending registration cannot be used to log in. No MFA bypass."
+  },
+  {
+   "method": "POST",
+   "path": "https://account.svc.ui.com/chat/messaging/jwt",
+   "auth": "A L1",
+   "variants": [
+    "baseline",
+    "external_id=B",
+    "externalId=B",
+    "user=B",
+    "uuid=B",
+    "email=B",
+    "scope=admin",
+    "name=marker",
+    "metadata/custom",
+    "query/header overrides",
+    "form-encoded",
+    "pre-MFA/none",
+    "GET"
+   ],
+   "status": "not-vulnerable",
+   "notes": "Session 33: mints session-derived HS256 chat JWT (external_id/email/scope:user from session). All body/query/header identity overrides ignored; pre-MFA/none 401; GET 404. No mass assignment/identity spoofing/MFA bypass."
+  },
+  {
+   "method": "GET",
+   "path": "https://account.svc.ui.com/zendesk/user",
+   "auth": "A L1",
+   "variants": [
+    "self"
+   ],
+   "status": "not-vulnerable",
+   "notes": "Session 33: returns only A's linked Zendesk user (44644434942359, end-user, external_id A uuid). No cross-account data.",
+   "observations": " Session 41: identity headers (X-User-Id/X-Account-Id/X-Email/X-Forwarded-User/X-Remote-User/X-Zendesk-User-Id/X-Requester-Id = B) all ignored; still only A. Session-bound."
+  },
+  {
+   "method": "POST",
+   "path": "https://account.svc.ui.com/zendesk/user",
+   "auth": "A L1",
+   "variants": [
+    "empty",
+    "name=marker",
+    "email=B",
+    "external_id=B",
+    "role=admin"
+   ],
+   "status": "not-vulnerable",
+   "notes": "Session 33: create-or-fetch for session-linked Zendesk user; all body fields ignored; no cross-account link or role change.",
+   "observations": " Session 41: GET identity-header matrix also ignored."
+  },
+  {
+   "method": "GET",
+   "path": "https://account.svc.ui.com/zendesk/tickets/ccd",
+   "auth": "A L1",
+   "variants": [
+    "self"
+   ],
+   "status": "not-vulnerable",
+   "notes": "Session 33: empty CCD ticket list for A; self-scoped."
+  },
+  {
+   "method": "GET",
+   "path": "https://sso.ui.com/api/sso/v1/account-chooser",
+   "auth": "A L1/none",
+   "variants": [
+    "auth",
+    "unauth"
+   ],
+   "status": "not-vulnerable",
+   "notes": "Session 33: {\"accounts\":[]} for both authenticated and unauthenticated; no data leak."
+  },
+  {
+   "method": "GET",
+   "path": "https://sso.ui.com/geo",
+   "auth": "A L1",
+   "variants": [
+    "default"
+   ],
+   "status": "not-vulnerable",
+   "notes": "Session 33: 404 on sso.ui.com; real geo base is geo.svc.ui.com (out of scope)."
+  },
+  {
+   "method": "GET",
+   "path": "https://cloudaccess.svc.ui.com/devices/{deviceId}/application-devices",
+   "auth": "A L1/none",
+   "variants": [
+    "random uuid"
+   ],
+   "status": "unresolved",
+   "notes": "Session 33: 403 Missing Authentication Token (SigV4/STS required); A owns no devices, so cross-tenant test not possible."
+  },
+  {
+   "method": "GET",
+   "path": "https://unifi.ui.com/api/* (v2/organizations, v2/user, self/sites, fabrics/.../msp-invitations, v1/site-managers/devices, v1/health, unifi/fetch-sites-list, api/users/self, v1/cloud-storage/backup-summaries, v1/devices/signed, v2/customers/self/subscriptions, v2/products/plans, v1/noonlight/pricing-plans)",
+   "auth": "A L1",
+   "variants": [
+    "same-origin GET"
+   ],
+   "status": "not-vulnerable",
+   "notes": "Session 33: all return the 1,496-byte SPA index.html fallback; real API bases are out-of-scope *.svc.ui.com hosts / console /proxy/ routes."
+  },
+  {
+   "method": "GET",
+   "url": "https://sso.ui.com/api/sso/v1/legal",
+   "auth": false,
+   "observations": "Session 38: 200 static JSON {rev_terms,rev_privacy,rev_terms_aircrm}; no input/sink. Not Vulnerable"
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/legal",
+   "auth": false,
+   "observations": "Session 38: 405 METHOD_NOT_ALLOWED. Not Vulnerable"
+  },
+  {
+   "method": "GET",
+   "url": "https://www.ui.com/newsletters/",
+   "auth": false,
+   "observations": "Session 38: legacy Django page; sets csrftoken/AWSALB; no reflection sink."
+  },
+  {
+   "method": "POST",
+   "url": "https://www.ui.com/newsletters/",
+   "auth": false,
+   "observations": "Session 38: 403 CSRF token required; no unauth state change. Not Vulnerable"
+  },
+  {
+   "method": "GET",
+   "url": "https://www.ui.com/support/warranty/",
+   "auth": false,
+   "observations": "Session 38: query percent-encoded into og:url + inline globals; runtime no JS exec. Not Vulnerable"
+  },
+  {
+   "method": "GET",
+   "url": "https://www.ui.com/compliance/",
+   "auth": false,
+   "observations": "Session 38: same encoded reflection. Not Vulnerable"
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/idp/login-result",
+   "auth": false,
+   "observations": "S39: {}, arbitrary, empty, and URL-like state -> 400 STATE_MISSING. State is server-issued; no state-less login or next open redirect. Not Vulnerable."
+  },
+  {
+   "method": "POST",
+   "url": "https://sso.ui.com/api/sso/v1/user",
+   "auth": false,
+   "observations": "S39: DRF 'Create User' (allow POST,OPTIONS); requires _ubiquiti_private_key + captcha + apple_devicecheck_token -> same captcha gate as /api/sso/v2/users. Not Vulnerable."
+  },
+  {
+   "method": "GET",
+   "url": "https://account.svc.ui.com/{zendesk/*,chat/queue}",
+   "auth": false,
+   "observations": "S39: unauth sweep -> 401; /chat/messaging/jwt,/user,/self,/health,/status,/config,/settings,/api,/openapi.json 404; /docs 403. No unauth data endpoint. Not Vulnerable."
+  },
+  {
+   "method": "GET",
+   "url": "https://www.ui.com/sitemap.xml + 82 URLs",
+   "auth": false,
+   "observations": "S39: all 82 sitemap URLs screened with ?ocs39=\"><svg/onload=...> -> 0 raw reflections (8 legacy Django pages percent-encode). 9 dynamic routes redirect-probed -> none. Not Vulnerable."
+  },
+  {
+   "method": "OPTIONS/PATCH",
+   "url": "https://sso.ui.com/api/sso/v1/user/self[/settings]",
+   "auth": "A/none",
+   "observations": "S40 re-verify: CORS reflects only well-formed https://*.ui.com with credentials (suffix/http/null/trailing-dot rejected); PATCH settings mass-assignment of twofa_enabled/is_verified/role/roles/is_admin/accounts -> 200 but persisted posture unchanged; GET /user/self/device server-issued session device only. Not Vulnerable."
+  },
+  {
+   "method": "GET",
+   "path": "https://sso.ui.com/api/sso/v1/user/{uuid}/<subresource>",
+   "auth": "none",
+   "variants": [
+    "61 bounded names"
+   ],
+   "status": "not-vulnerable",
+   "notes": "Session 41: unauth sweep; only picture 200 (known excluded low); addresses/2fa/oauth/roles 401; 55 others 404. No new unauth data subresource."
+  },
+  {
+   "method": "GET",
+   "path": "https://account.svc.ui.com/<path> (42-path bounded discovery)",
+   "auth": "A L1",
+   "variants": [
+    "zendesk/*, chat/*, health/status/config/docs/openapi/swagger/user/users/me/self"
+   ],
+   "status": "not-vulnerable",
+   "notes": "Session 41: only known zendesk/user, zendesk/tickets, zendesk/tickets/closed, zendesk/tickets/ccd, chat/queue resolve; docs 403; rest 404. Query tamper on closed tickets + zendesk/user returns only A data (no BOLA). No hidden admin/BFF route."
+  },
+  {
+   "method": "GET/OPTIONS",
+   "path": "https://account.svc.ui.com/zendesk/user (CORS)",
+   "auth": "A L1",
+   "variants": [
+    "Origin account.ui.com",
+    "Origin evil.com",
+    "Origin evil.ui.com",
+    "Origin null"
+   ],
+   "status": "not-vulnerable",
+   "notes": "Session 41: only https://account.ui.com gets 200 + ACAO/ACAC; evil.com/evil.ui.com/null -> 403 CORS_ERROR; OPTIONS evil -> 403. Strict allowlist."
+  },
+  {
+   "method": "GET/OPTIONS",
+   "path": "https://sso.ui.com/api/sso/v1/user/self/2fa/reset",
+   "auth": "A L1",
+   "variants": [
+    "GET",
+    "OPTIONS"
+   ],
+   "status": "not-vulnerable",
+   "notes": "Session 41: exact bundle-config path (no call site) -> 404 nginx HTML for GET and OPTIONS. Dead config; prior S19 tested only /2fa/reset."
+  },
+  {
+   "method": "PUT",
+   "url": "https://sso.ui.com/api/sso/v1/legacy/user/self/email",
+   "auth": true,
+   "observations": "S44: 403 AUTHENTICATION_FAILED (legacy change-email gated by absent email_changeable). No OTP bypass. Not Vulnerable"
+  },
+  {
+   "method": "GET",
+   "url": "https://sso.ui.com/captcha.js",
+   "auth": false,
+   "observations": "S44: static 302 to https://www.google.com/recaptcha/api.js; no user input. Not Vulnerable"
+  },
+  {
+   "method": "PUT",
+   "path": "https://account.svc.ui.com/zendesk/ticket/{ticketId}",
+   "auth": "A",
+   "variants": [
+    "status=open",
+    "requester_id=B",
+    "assignee_id/organization_id/group_id/priority",
+    "subject control"
+   ],
+   "status": "not-vulnerable",
+   "notes": "Session 48: generic update route exists (SPA unused). Only subject honored; status/priority/assignee/organization/group/requester_id ignored and non-persistent. Cross-account PUT -> 403. No mass assignment/IDOR."
+  },
+  {
+   "method": "POST",
+   "path": "https://account.svc.ui.com/zendesk/ticket",
+   "auth": "A",
+   "variants": [
+    "correct shape + status/priority/assignee_id/organization_id/group_id/requester_id"
+   ],
+   "status": "not-vulnerable",
+   "notes": "Session 48: 201 ticket 6209724 but persisted status=new, priority=low, organization_id=null, assignee_id=null, requester_id=A. Sensitive fields filtered; only subject/comment/tags honored. Resolves S34 read-limited gap."
+  }
+ ],
+ "listeners": [
+  {
+   "file": "account index-BAUIMHQa.js ~5039212",
+   "handler": "Megaphone $$",
+   "origin_check": "https + AC(origin) allowlist",
+   "source_check": "event.source===window.parent",
+   "status": "not-vulnerable",
+   "notes": "accepts any https *.ui.com/*.ubnt.com/*.uisp.com parent; Zod-validated; no sink"
+  },
+  {
+   "file": "account index-BAUIMHQa.js ~5484083",
+   "handler": "MSP IdP setup",
+   "origin_check": "exact window.location.origin",
+   "source_check": "none",
+   "status": "not-vulnerable",
+   "notes": "requires type msp-idp-setup-result"
+  },
+  {
+   "file": "account index-BAUIMHQa.js ~134405",
+   "handler": "Sentry dialog closed",
+   "origin_check": "none",
+   "source_check": "same-window",
+   "status": "not-vulnerable",
+   "notes": "library"
+  },
+  {
+   "file": "account index-BAUIMHQa.js ~549785",
+   "handler": "axios scheduler",
+   "origin_check": "n/a",
+   "source_check": "source===window + nonce",
+   "status": "not-vulnerable",
+   "notes": "library"
+  },
+  {
+   "file": "account index-D2KefnwA.js (subscribe bridge)",
+   "handler": "CyberSecure subscribe/subscription bridge",
+   "origin_check": "dF: https + AP registrable-domain allowlist {ubnt.com,ui.com,uisp.com}",
+   "source_check": "event.source===window.parent && embedded view",
+   "status": "not-vulnerable",
+   "notes": "Session 43: Zod-validated payloads (subscribe.cyber-secure.open etc.); builds internal route via URLSearchParams; no HTML sink. Requires attacker-controlled allowed origin (none found)."
+  }
+ ],
+ "last_session": "Session 51 (2026-12-09T11:05Z): account.ui.com + www.ui.com new builds = rebuild/no new surface; auth re-verified; passwordless enabled but passkeyless; no new finding"
 }

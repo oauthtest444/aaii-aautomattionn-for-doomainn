@@ -1,0 +1,77 @@
+# Session 51 new www deploy dpl=a1b2886a reflection/redirect screen (2026-12-09T11:02:51Z)
+/ ?q -> 200 no-location reflectCount=0
+/ ?redirect -> 200 no-location reflectCount=0
+/ ?next -> 200 no-location reflectCount=0
+/ ?url -> 200 no-location reflectCount=0
+/ ?link -> 200 no-location reflectCount=0
+/ ?return_to -> 200 no-location reflectCount=0
+/download ?q -> 200 no-location reflectCount=0
+/download ?redirect -> 200 no-location reflectCount=0
+/download ?next -> 200 no-location reflectCount=0
+/download ?url -> 200 no-location reflectCount=0
+/download ?link -> 200 no-location reflectCount=0
+/download ?return_to -> 200 no-location reflectCount=0
+/download/unifi/download-started ?q -> 200 no-location reflectCount=0
+/download/unifi/download-started ?redirect -> 200 no-location reflectCount=0
+/download/unifi/download-started ?next -> 200 no-location reflectCount=0
+/download/unifi/download-started ?url -> 200 no-location reflectCount=0
+/download/unifi/download-started ?link -> 200 no-location reflectCount=0
+/download/unifi/download-started ?return_to -> 200 no-location reflectCount=0
+/training/become-trainer ?q -> 200 no-location reflectCount=1
+/training/become-trainer ?redirect -> 200 no-location reflectCount=1
+/training/become-trainer ?next -> 200 no-location reflectCount=1
+/training/become-trainer ?url -> 200 no-location reflectCount=1
+/training/become-trainer ?link -> 200 no-location reflectCount=1
+/training/become-trainer ?return_to -> 200 no-location reflectCount=1
+/site-support ?q -> 200 no-location reflectCount=0
+/site-support ?redirect -> 200 no-location reflectCount=0
+/site-support ?next -> 200 no-location reflectCount=0
+/site-support ?url -> 200 no-location reflectCount=0
+/site-support ?link -> 200 no-location reflectCount=0
+/site-support ?return_to -> 200 no-location reflectCount=0
+/cloud-gateways/resource-calculator ?q -> 200 no-location reflectCount=0
+/cloud-gateways/resource-calculator ?redirect -> 200 no-location reflectCount=0
+/cloud-gateways/resource-calculator ?next -> 200 no-location reflectCount=0
+/cloud-gateways/resource-calculator ?url -> 200 no-location reflectCount=0
+/cloud-gateways/resource-calculator ?link -> 200 no-location reflectCount=0
+/cloud-gateways/resource-calculator ?return_to -> 200 no-location reflectCount=0
+/contact ?q -> 301 location: /contact/?q=OCS51MARK9x reflectCount=0
+/contact ?redirect -> 301 location: /contact/?redirect=OCS51MARK9x reflectCount=0
+/contact ?next -> 301 location: /contact/?next=OCS51MARK9x reflectCount=0
+/contact ?url -> 301 location: /contact/?url=OCS51MARK9x reflectCount=0
+/contact ?link -> 301 location: /contact/?link=OCS51MARK9x reflectCount=0
+/contact ?return_to -> 301 location: /contact/?return_to=OCS51MARK9x reflectCount=0
+/how-it-works ?q -> 200 no-location reflectCount=0
+/how-it-works ?redirect -> 200 no-location reflectCount=0
+/how-it-works ?next -> 200 no-location reflectCount=0
+/how-it-works ?url -> 200 no-location reflectCount=0
+/how-it-works ?link -> 200 no-location reflectCount=0
+/how-it-works ?return_to -> 200 no-location reflectCount=0
+--- structural payload on reflecting route ---
+raw<svg occurrences: 0
+percent-encoded %3Csvg occurrences: 4
+marker occurrences: 1
+
+## New-deploy chunk sink/source audit (36/36 initial chunks served 200)
+- account.ui.com new bundle: assets/index-ByohfFOG.js 7,216,472 B
+  sha256 e346bf4d223d7cb6e85042eb5d1177e54f8d7afbc319715780ecdf207130f89d
+  (S50 was index-CimrGal6.js 061429ed...; +10 bytes).
+  Diff vs S50: /api literals 105 vs 105 identical; `path:` route literals 39 vs 39
+  identical; sink counts identical (dangerouslySetInnerHTML 18, innerHTML 23,
+  eval/Function/document.write/insertAdjacentHTML/srcdoc 0); allowlist host
+  counts identical (ubnt.com 196, uisp.com 1, ui.com 2649). No new surface.
+- www.ui.com new deploy dpl=a1b2886af4667393fc44cae55eafe1d9caa07690 (S49/S50
+  was 4d3bc894...); 36 initial Turbopack chunks fetched and hashed.
+  Sink counts: dangerouslySetInnerHTML 28, innerHTML 7, outerHTML=0,
+  insertAdjacentHTML=0, document.write=0, eval=0, new Function=0, srcdoc=0,
+  createElement(script) 6 (Next.js script loader, static props), postMessage 3
+  (axios/core-js internals), message listeners 2 (axios/core-js internals),
+  location.assign/replace 4 (Next router + account login/logout URL builder),
+  window.open 3.
+  `createServerReference` appears once as the React server-reference runtime
+  function definition, not an app Server Action (no call site).
+  All `__html:` arguments are static i18n/CMS text or framework internals.
+  App API literals: /api/geo-ip, /api/geoip (404), /api/sso/v1/user/self.
+- Source regexes (searchParams.get/useSearchParams/URLSearchParams/location.*)
+  match only Next.js/axios/core-js framework internals; no app source → sink.
+- Result: no new route/endpoint/source→sink/listener. Not Vulnerable.

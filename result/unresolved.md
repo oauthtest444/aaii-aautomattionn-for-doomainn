@@ -404,3 +404,14 @@
 - Unchanged residual unresolved item remains: `cloudaccess.svc.ui.com`
   `/devices/{deviceId}/application-devices` needs a test-owned device (account A
   owns none; SigV4/no-auth -> 403 Missing Authentication Token).
+
+## 27. Session 51 — passkey passwordless flow enabled but no registered passkey
+- `GET /api/sso/v1/user/self/settings` now reports `passwordless_enabled:true` for
+  test Account A. `POST https://sso.ui.com/api/sso/v1/passwordless/options {user}`
+  is reachable unauthenticated and returns WebAuthn *request* options
+  (`rpId:"ui.com"`, `allowCredentials:[]`), i.e. passkey-based passwordless, not an
+  email magic-link. A has no registered passkey (`/mfa/webauthn/options` previously
+  returned `User or verified keys not found`), so `passwordless/login` cannot be
+  completed and there is nothing to assert. A second immediate options call returned
+  `429 RATE_LIMITED`; no bypass/brute force attempted. **Unresolved-by-design**,
+  not a finding.

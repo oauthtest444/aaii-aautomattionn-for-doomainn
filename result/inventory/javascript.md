@@ -65,3 +65,14 @@
 |-----|--------------|-------|
 | https://account.ui.com/assets/index-CimrGal6.js | 061429ed5e6199882b7f6ced4151b7690dac5b2d1ae51caa89f77361224f0916 | NEW build (7,216,462 B); identical sink/listener/API/route counts to index-D2KefnwA.js (dangerouslySetInnerHTML 2/18, innerHTML 16, postMessage 4, listeners 4, location assign/replace 13, href= 13, /api literals 104, path: literals 42); API/route literal diff empty; string diff = minifier renames + Sentry bump -> rebuild, no new surface. Redirect `FL` + origin `LVe` + Megaphone Zod validators intact. Evidence: result/client-side/account.ui.com/session50/audit.md |
 | https://www.ui.com/ (Next.js/Turbopack) | dpl=4d3bc89451fb11d0c58f192c16825aaf24bc96d7 | unchanged vs S49 (already audited) |
+
+## Session 51 — new builds (rebuild only)
+- account.ui.com `assets/index-ByohfFOG.js` sha256
+  `e346bf4d223d7cb6e85042eb5d1177e54f8d7afbc319715780ecdf207130f89d` (7,216,472 B;
+  +10 B vs S50 `index-CimrGal6.js`). 105 `/api` literals, 39 `path:` literals, sink
+  counts and redirect-allowlist host counts all identical → no new route/endpoint/sink.
+- www.ui.com deploy `dpl=a1b2886af4667393fc44cae55eafe1d9caa07690`; 36/36 initial
+  Turbopack chunks fetched. dsiHTML 28 / innerHTML 7 / eval,Function,document.write,
+  insertAdjacentHTML,srcdoc,outerHTML 0. All `__html` static i18n/CMS or framework
+  internals; `createServerReference` is React runtime definition only. App API
+  literals: `/api/geo-ip`, `/api/geoip` (404), `/api/sso/v1/user/self`.
