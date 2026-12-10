@@ -1,0 +1,9 @@
+# Evidence 01 — UBIC_AUTH is issued scoped to all of ui.com
+# Observed: 2026-12-10T22:28:05Z
+# Endpoint: POST https://sso.ui.com/api/sso/v1/login/2fa  -> HTTP 200
+# Request body: {"token":"<email OTP>"}
+# Response headers (excerpt):
+set-cookie: UBIC_2FA=""; Domain=.ui.com; expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/
+set-cookie: UBIC_AUTH=<redacted-eyJ...>; **Domain=.ui.com**; expires=Sat, 09 Jan 2027 ...; HttpOnly; Max-Age=2592000; Path=/; SameSite=lax; Secure; Version=1
+# Note: Domain=.ui.com causes the browser to attach this HttpOnly session JWT to
+# every current and future subdomain of ui.com (including third-party-hosted ones).

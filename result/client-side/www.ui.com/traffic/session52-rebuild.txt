@@ -1,0 +1,17 @@
+# Session 52 — www.ui.com / ui.com deploy delta (2026-12-10T22:2xZ)
+
+GET https://www.ui.com/ -> 200, 373,091 B, x-middleware-rewrite: /us/en
+deploy: dpl=bb86664e32dc87f955cfb153ecddd407640ef4b0  (prior S51 dpl=a1b2886a...)
+initial Turbopack chunks: 37 (36 page chunks + turbopack runtime)
+
+Chunk scan (all served 200, 3.0 MB total):
+- API literals: /api/geo-ip, /api/geoip, /api/sso/v1/user/self  (identical to S51)
+- sinks: dangerouslySetInnerHTML 28, innerHTML 11, outerHTML/insertAdjacentHTML/
+  document.write/eval/srcdoc 0, postMessage 6, location.href 16
+- dangerouslySetInnerHTML __html args are: static error/theme CSS (Emotion/styled/
+  radix), Next rootHtml, and i18n/formatter output over static CMS content
+  (t(A.title), t(A.text), n(e.description)). No location/URLSearchParams/
+  postMessage/storage/API source reaches any __html argument.
+
+Conclusion: new deploy with rotated chunk names but no new route/endpoint/sink/
+listener and no new app source→sink. Rebuild only.

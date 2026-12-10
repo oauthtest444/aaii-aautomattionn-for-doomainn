@@ -1106,3 +1106,28 @@
   `result/client-side/www.ui.com/traffic/session51-screen.txt`,
   `result/server-side/account.ui.com/session51-ledger.md`,
   `result/logs/session51.md`.
+
+## Session 52 (2026-12-10T22:22Z; continuation, decision=preserved)
+- **Build delta:** `account.ui.com` `assets/index-Bj_a5ntT.js` sha256
+  `4ae3e72e491df1a812b69501edb2c531fe5b52973f17d3143dc4e58d0313faa4`
+  (7,185,182 B; new vs S51 `e346bf4d…`). Surface identical: 105 `/api` literals,
+  39 `path:` routes, 18/23 HTML sinks, 4 validated message listeners, no
+  URL-reachable DOM XSS. `www.ui.com` new deploy `dpl=bb86664e…`; 37 chunks
+  audited, sink/API sets identical to S51. **Both rebuild-only, no new surface.**
+- **Fresh Account A email-OTP login** succeeded (password -> `499` -> maildrop
+  OTP -> `/login/2fa` 200 -> trust-device "Not now" -> `/`); dashboard traffic
+  matches the known endpoint ledger; no new in-scope endpoint.
+- **New finding (documented, excluded from `confirmed-vuln.txt`):**
+  `UBIC_AUTH` is issued `Domain=.ui.com` (HttpOnly/Secure/SameSite=lax, 30-day
+  JWT), so the browser transmits it to third-party-hosted `*.ui.com` subdomains.
+  Verified the cookie is attached to `https://status.ui.com` (Atlassian
+  Statuspage) and the token replays off-browser to `sso.ui.com` `/user/self`
+  (HTTP 200, test Account A). Severity Medium session-token/third-party
+  disclosure; **excluded** per AGENT.md §9 (not XSS/CSTI/IDOR/BAC/open-redirect;
+  no external account-takeover proof). Detail:
+  `result/findings/VULN-20261210-001/report.md`.
+- Route ledger unchanged: **72 inventory routes (57 done / 14 blocked / 1 removed)**.
+  `confirmed-vuln.txt` unchanged; no Discord notification.
+- Evidence: `result/client-side/account.ui.com/traffic/session52-build.txt`,
+  `result/client-side/www.ui.com/traffic/session52-rebuild.txt`,
+  `result/findings/VULN-20261210-001/`.

@@ -1117,3 +1117,11 @@ target: ui.com; model: deepseek-v4.1-flash-free; cwd: /home/runner/work/aaii-aau
 - Agent/model: opencode / deepseek-v4.1-flash-free
 - Tools: curl, git, node, npx, python3, google-chrome/chromium, chrome-devtools MCP
 - Decision: preserved (target hash unchanged)
+
+## Session 52 — 2026-12-10T22:22Z (continuation, decision=preserved)
+- Agent/model: opencode / deepseek-v4.1-flash-free; CI run 48661431239 (schedule).
+- Tools: chrome-devtools MCP (connected, port 9222), curl, python3, node/npx.
+- Target: ui.com (account.ui.com, www.ui.com, sso/account.svc API hosts).
+- Builds: account `index-Bj_a5ntT.js` 4ae3e72e…; www `dpl=bb86664e…` (rebuild-only).
+- Outcome: no new in-scope surface; new Medium cookie-scope finding documented and
+  excluded from confirmed-vuln.txt. No confirmed high-impact vuln; no Discord.

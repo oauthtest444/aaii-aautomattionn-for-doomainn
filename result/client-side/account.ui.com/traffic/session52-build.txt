@@ -1,0 +1,27 @@
+# Session 52 — account.ui.com build delta (2026-12-10T22:2xZ)
+
+login HTML: https://account.ui.com/login  (HTTP 200, S3/CloudFront, last-modified 2026-12-10T15:29:28Z)
+bundle: /assets/index-Bj_a5ntT.js
+sha256: 4ae3e72e491df1a812b69501edb2c531fe5b52973f17d3143dc4e58d0313faa4
+size:   7,185,182 B
+prior S51 bundle: index-ByohfFOG.js e346bf4d223d7cb6e85042eb5d1177e54f8d7afbc319715780ecdf207130f89d (7,216,472 B)
+
+Surface derivation vs inventory:
+- /api literals: 105 unique (excluding bare "/api/" and "/api/js"); all present in
+  result/inventory/endpoints.md. Sets identical to S51.
+- route path: literals: 39 (same 39 as S51; /billing/:orgId still absent).
+- absolute *.ui.com/ubnt.com/uisp.com URL literals: 50, all known hosts (sso.ui.com,
+  account.svc, billing.svc, fabric.svc, cloudaccess.svc, etc.).
+- sinks: dangerouslySetInnerHTML 18 raw, innerHTML 23, outerHTML/insertAdjacentHTML/
+  document.write/eval/new Function/srcdoc 0, createElement(`script`) 11 (all SDK/
+  library loaders: Sentry report dialog, React/Next, GTM, Tappay, GA, Stripe, Google
+  autocomplete, reCAPTCHA — fixed URLs, no app source).
+- message listeners: 4 (Sentry same-window; axios same-window source===self;
+  Megaphone dYe requires JL() embedded + source===window.parent + OUe(origin)
+  https+FL allowlist + zod schema; MSP IdP requires origin===window.location.origin).
+- outbound bridge jUe(): XL.Prod==='prd' so targetOrigin = ancestorOrigins[0]/
+  document.referrer origin only if OUe() passes; otherwise null (never '*').
+- html-react-parser present (Zendesk html_body renderer); no DOMPurify/sanitize-html.
+
+Conclusion: rebuild only, no new route/endpoint/sink/listener. Consistent with
+prior inventory; no new surface to test.

@@ -1,0 +1,18 @@
+# Evidence 02 — Browser attaches UBIC_AUTH to https://status.ui.com (Atlassian Statuspage)
+# Observed: 2026-12-10T22:2xZ (after Account A login), Chrome DevTools MCP
+# Probe: fetch('https://status.ui.com/api/v2/status.json?probe=52',{credentials:'include'})
+#   from origin https://account.ui.com
+# Request headers (excerpt):
+:authority: status.ui.com
+:path: /api/v2/status.json?probe=52
+cookie: _ga=...; _gid=...; _ga_RV9R9H7W4C=...;
+        UBIC_AUTH=<test-account-A session JWT>; _ga_ET365PNYN5=...
+origin: https://account.ui.com
+sec-fetch-site: same-site
+# Response origin fingerprint (proves it is NOT a Ubiquiti host):
+server: AtlassianEdge
+x-pollinator-metadata-service: status-page-web-pages
+x-statuspage-version: 27fc41c44f37831dc4e948a662ad0e24bbc60467
+atl-request-id: ...
+# status.ui.com CNAME (prior recon, result/out-of-scope.txt):
+#   status.ui.com -> r9sjd13s1zsp.stspg-customer.com (Atlassian Statuspage)

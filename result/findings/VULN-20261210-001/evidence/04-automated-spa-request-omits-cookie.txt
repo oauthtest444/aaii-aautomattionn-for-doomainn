@@ -1,0 +1,9 @@
+# Evidence 04 — Precision: the SPA's own status.ui.com fetch uses default
+# (same-origin) credentials, so it does NOT attach the cookie automatically.
+# Observed: reload of https://account.ui.com/ after login; GET
+#   https://status.ui.com/api/v2/scheduled-maintenances/active.json -> 304
+# Request headers contained NO cookie header (fetch default credentials mode).
+# => The exposure occurs when the user NAVIGATES to a third-party-hosted
+#    *.ui.com property (top-level GET, SameSite=Lax permits) or any request
+#    that uses credentials:'include'. The cookie is still domain-wide and
+#    available to every ui.com subdomain; the SPA merely omits it in this path.

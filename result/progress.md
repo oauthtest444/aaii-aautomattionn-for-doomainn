@@ -1306,3 +1306,37 @@ No new confirmed high-impact vulnerability. `confirmed-vuln.txt` unchanged.
   high-impact finding; confirmed-vuln.txt unchanged; no Discord notification.
 - Evidence: `result/client-side/www.ui.com/traffic/session51-screen.txt`,
   `result/server-side/account.ui.com/session51-ledger.md`, `result/logs/session51.md`.
+
+## Session 52 (2026-12-10T22:22Z; continuation, decision=preserved) — new builds audited; cookie-scope finding documented
+- Build delta: `account.ui.com` rotated to `assets/index-Bj_a5ntT.js`
+  sha256 `4ae3e72e491df1a812b69501edb2c531fe5b52973f17d3143dc4e58d0313faa4`
+  (7,185,182 B) vs S51 `index-ByohfFOG.js` `e346bf4d…`. Surface derivation:
+  105 `/api` literals and 39 `path:` route literals are identical to the
+  inventory; 50 absolute ui.com/ubnt.com URL literals all known hosts; sinks
+  dangerouslySetInnerHTML 18 / innerHTML 23 / others 0; 4 message listeners all
+  validated (Sentry/axios same-window; Megaphone `source===window.parent` +
+  `OUe` https+`FL` allowlist + zod; MSP IdP exact `window.location.origin`).
+  Outbound bridge `jUe()` uses `ancestorOrigins[0]`/referrer origin (prd), never
+  `*`. Rebuild only, no new route/endpoint/sink/listener.
+- www/ui.com new deploy `dpl=bb86664e…` (prev `a1b2886a…`); 37 chunks fetched
+  (3.0 MB, all 200). API literals `/api/geo-ip`, `/api/geoip`,
+  `/api/sso/v1/user/self`; sink counts dangerouslySetInnerHTML 28 / innerHTML 11
+  / others 0; all `__html` args static CSS/i18n/CMS. Rebuild only.
+- Runtime: fresh Account A email-OTP login (password -> `499` -> maildrop OTP
+  `992565` -> `/login/2fa` 200 -> trust-device "Not now" -> `/`). Dashboard
+  traffic matches the known endpoint ledger (sso self/settings/sessions/mfa/
+  trusted_devices/activity/roles; account.svc zendesk/chat; cloudaccess
+  create-credentials/hosts/sites; billing/cap/umr/u5g/fabric/geo/megaphone/
+  storage svc hosts observed). No new in-scope endpoint.
+- **New finding documented (excluded from confirmed-vuln.txt):** `UBIC_AUTH` is
+  issued `Domain=.ui.com` (HttpOnly/Secure/SameSite=lax, 30-day JWT), so the
+  browser sends it to third-party-hosted `*.ui.com` subdomains. Verified the
+  cookie is attached to `https://status.ui.com` (Atlassian Statuspage) and that
+  the captured token replays off-browser against `sso.ui.com/api/sso/v1/user/self`
+  -> HTTP 200 (test Account A). Precision: the SPA's own status fetch uses
+  default credentials and omits it; exposure is on user navigation /
+  `credentials:'include'`. See `result/findings/VULN-20261210-001/report.md`.
+  Classified as session-token/third-party disclosure (Medium) and **excluded**
+  because it is not an XSS/CSTI/IDOR/BAC/open-redirect with external ATO proof
+  (AGENT.md §9). No `confirmed-vuln.txt` entry, no Discord notification.
+- Route ledger unchanged: **72 inventory routes (57 done / 14 blocked / 1 removed)**.

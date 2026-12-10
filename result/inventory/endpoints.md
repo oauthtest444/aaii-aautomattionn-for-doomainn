@@ -268,3 +268,13 @@ All requests used test accounts A/B. Cookies: `UBIC_AUTH` (HttpOnly, `.ui.com`, 
 | PATCH/POST | /zendesk/ticket/{ticketId} | account.svc | A | 404 | Only PUT is routed; PATCH/POST 404. |
 | POST | /zendesk/ticket | account.svc | A | 201 | Correct body shape + `status:"solved"`,`priority:"urgent"`,`assignee_id:1`,`organization_id:1`,`group_id:1`,`requester_id:A` -> 201 ticket `6209724`, but persisted `status:"new"`, `priority:"low"`, `organization_id:null`, `assignee_id:null`, `requester_id:A`. Sensitive fields ignored (only subject/comment/tags honored). **Resolves S34 Unresolved; Not Vulnerable.** |
 | GET/PUT | /zendesk/ticket/{B-ticket}, /zendesk/comments/{B-ticket} | account.svc | A | 404/403 | Cross-account read 404, update 403 (`6186823`, `6133375`), comments 403. Ownership enforced. **Not Vulnerable.** |
+
+## Session 52 note — session cookie scope (not an endpoint change)
+- `POST /api/sso/v1/login/2fa` (and login) set `UBIC_AUTH` with `Domain=.ui.com`
+  (`HttpOnly; Secure; SameSite=lax`, 30-day JWT). The browser therefore sends the
+  session token to third-party-hosted `*.ui.com` subdomains (`status.ui.com` ->
+  Atlassian Statuspage, `help.ui.com` -> Zendesk, `secure-uploads.ui.com` ->
+  SendSafely, etc.). Verified cookie attachment to `status.ui.com` and off-browser
+  replay against `sso.ui.com/api/sso/v1/user/self` (200, test Account A).
+  Finding `VULN-20261210-001`, excluded from `confirmed-vuln.txt` (session-token/
+  third-party disclosure; not an AGENT.md §9 targeted high-impact class).

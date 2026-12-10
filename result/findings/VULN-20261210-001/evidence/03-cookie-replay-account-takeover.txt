@@ -1,0 +1,8 @@
+# Evidence 03 — UBIC_AUTH is a bearer session credential usable off-browser
+# Observed: 2026-12-10T22:31:03Z
+# curl with only the cookie (no browser):
+#   curl -H "Cookie: UBIC_AUTH=<token-from-status.ui.com>" #        "https://sso.ui.com/api/sso/v1/user/self?settings=true&include=tenant"
+# Result: HTTP 200
+# Response (excerpt):
+#   {"username":"testttt12","email":"tan.tiger5564@maildrop.cc",
+#    "uuid":"d8946fad-...","is_verified":true,"twofa_enabled":true, ...}

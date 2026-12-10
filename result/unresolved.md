@@ -415,3 +415,26 @@
   completed and there is nothing to assert. A second immediate options call returned
   `429 RATE_LIMITED`; no bypass/brute force attempted. **Unresolved-by-design**,
   not a finding.
+
+## 28. Session 52 — `UBIC_AUTH` cookie scoped to `Domain=.ui.com` (third-party disclosure)
+- Login `POST https://sso.ui.com/api/sso/v1/login/2fa` issues
+  `UBIC_AUTH=...; Domain=.ui.com; HttpOnly; Secure; SameSite=lax` (30-day JWT).
+- Because of `Domain=.ui.com`, the browser attaches the session JWT to every
+  `*.ui.com` host, including third-party-hosted subdomains:
+  `status.ui.com` (Atlassian Statuspage), `help.ui.com` (Zendesk),
+  `secure-uploads.ui.com` (SendSafely), `community.ui.com`, etc.
+- Verified with Chrome DevTools MCP: a credentials-include request from
+  `account.ui.com` to `https://status.ui.com` carried `UBIC_AUTH`; the response
+  is served by `server: AtlassianEdge` / `x-pollinator-metadata-service`
+  (third-party origin). The token was then replayed with `curl` (no browser)
+  against `sso.ui.com/api/sso/v1/user/self` -> HTTP 200 (test Account A).
+- Impact: any third party that receives the request (or its logs/backing
+  systems) holds a replayable 30-day Ubiquiti account credential. External
+  account-takeover requires a malicious/compromised vendor or a user visiting a
+  third-party-hosted `*.ui.com` property; not demonstrated as an external attack.
+- Precision: the account SPA's own automatic `status.ui.com` fetch uses default
+  same-origin credentials and does not attach the cookie; exposure is the
+  domain-wide scope on navigation/`credentials:'include'` requests.
+- Classification: documented as finding `VULN-20261210-001`, **excluded** from
+  `confirmed-vuln.txt` (not in AGENT.md §9 target classes; no external ATO proof).
+- Detail: `result/findings/VULN-20261210-001/report.md`.
