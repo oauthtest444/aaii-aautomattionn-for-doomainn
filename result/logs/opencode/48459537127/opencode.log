@@ -1,0 +1,105 @@
+timestamp=2026-12-10T02:49:47.857Z level=INFO run=9d8191b5 message="creating instance" directory=/home/runner/work/_temp
+timestamp=2026-12-10T02:49:47.859Z level=INFO run=9d8191b5 message=fromDirectory directory=/home/runner/work/_temp
+timestamp=2026-12-10T02:49:47.868Z level=INFO run=9d8191b5 message=bootstrapping directory=/home/runner/work/_temp
+timestamp=2026-12-10T02:49:47.876Z level=INFO run=9d8191b5 message=loading path=/home/runner/.config/opencode/config.json
+timestamp=2026-12-10T02:49:47.876Z level=INFO run=9d8191b5 message=loading path=/home/runner/.config/opencode/opencode.json
+timestamp=2026-12-10T02:49:47.877Z level=INFO run=9d8191b5 message=loading path=/home/runner/.config/opencode/opencode.jsonc
+timestamp=2026-12-10T02:49:48.021Z level=INFO run=9d8191b5 message=loading path=/home/runner/.opencode/opencode.json
+timestamp=2026-12-10T02:49:48.022Z level=INFO run=9d8191b5 message=loading path=/home/runner/.opencode/opencode.jsonc
+timestamp=2026-12-10T02:49:48.134Z level=INFO run=9d8191b5 message="all LSPs are disabled"
+timestamp=2026-12-10T02:49:48.135Z level=INFO run=9d8191b5 message="all formatters are disabled"
+timestamp=2026-12-10T02:49:48.135Z level=INFO run=9d8191b5 message=init
+timestamp=2026-12-10T02:49:48.332Z level=INFO run=9d8191b5 message=created id=ses_da2249dd3ffebKoqRRP60mMGoI slug=calm-otter version=1.19.6 projectID=global directory=/home/runner/work/_temp path=home/runner/work/_temp workspaceID=undefined parentID=undefined title="New session - 2026-12-10T02:49:48.332Z" agent=undefined model=undefined metadata=undefined permission="[{\"permission\":\"question\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"plan_enter\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"plan_exit\",\"pattern\":\"*\",\"action\":\"deny\"}]" cost=0 tokens.input=0 tokens.output=0 tokens.reasoning=0 tokens.cache.read=0 tokens.cache.write=0 time.created=1796870988332 time.updated=1796870988332
+timestamp=2026-12-10T02:49:48.346Z level=INFO run=9d8191b5 message="event connected"
+timestamp=2026-12-10T02:49:48.447Z level=INFO run=9d8191b5 message=loop session.id=ses_da2249dd3ffebKoqRRP60mMGoI step=0
+timestamp=2026-12-10T02:49:49.049Z level=INFO run=9d8191b5 message="shell tool using shell" shell=/bin/bash
+timestamp=2026-12-10T02:49:49.057Z level=INFO run=9d8191b5 message=init count=1
+timestamp=2026-12-10T02:49:49.066Z level=INFO run=9d8191b5 message=stream providerID=opencode modelID=deepseek-v4.1-flash-free session.id=ses_da2249dd3ffebKoqRRP60mMGoI small=true agent=title mode=primary
+timestamp=2026-12-10T02:49:49.073Z level=INFO run=9d8191b5 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=opencode llm.model=deepseek-v4.1-flash-free
+timestamp=2026-12-10T02:49:49.163Z level=INFO run=9d8191b5 message="watcher backend" directory=/home/runner/work/_temp platform=linux backend=inotify
+timestamp=2026-12-10T02:49:49.167Z level=INFO run=9d8191b5 message="project copy refresh started" projectID=global
+timestamp=2026-12-10T02:49:49.169Z level=INFO run=9d8191b5 message="project copy refresh done" projectID=global updated=[] removed=[]
+timestamp=2026-12-10T02:49:49.195Z level=INFO run=9d8191b5 message="booting location services" directory=/home/runner/work/_temp workspaceID=undefined
+timestamp=2026-12-10T02:49:49.422Z level=INFO run=9d8191b5 message=process session.id=ses_da2249dd3ffebKoqRRP60mMGoI messageID=msg_25ddb64ed001t6BJiOgf1jayaS
+timestamp=2026-12-10T02:49:49.423Z level=INFO run=9d8191b5 message=stream providerID=opencode modelID=deepseek-v4.1-flash-free session.id=ses_da2249dd3ffebKoqRRP60mMGoI small=false agent=build mode=primary
+timestamp=2026-12-10T02:49:49.426Z level=INFO run=9d8191b5 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=opencode llm.model=deepseek-v4.1-flash-free
+timestamp=2026-12-10T02:49:53.219Z level=INFO run=c33cdef0 message="creating instance" directory=/home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn
+timestamp=2026-12-10T02:49:53.220Z level=INFO run=c33cdef0 message=fromDirectory directory=/home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn
+timestamp=2026-12-10T02:49:53.248Z level=INFO run=c33cdef0 message=bootstrapping directory=/home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn
+timestamp=2026-12-10T02:49:53.253Z level=INFO run=c33cdef0 message=loading path=/home/runner/.config/opencode/config.json
+timestamp=2026-12-10T02:49:53.254Z level=INFO run=c33cdef0 message=loading path=/home/runner/.config/opencode/opencode.json
+timestamp=2026-12-10T02:49:53.254Z level=INFO run=c33cdef0 message=loading path=/home/runner/.config/opencode/opencode.jsonc
+timestamp=2026-12-10T02:49:53.259Z level=INFO run=c33cdef0 message=loading path=/home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn/opencode.json
+timestamp=2026-12-10T02:49:53.276Z level=INFO run=c33cdef0 message=loading path=/home/runner/.opencode/opencode.json
+timestamp=2026-12-10T02:49:53.276Z level=INFO run=c33cdef0 message=loading path=/home/runner/.opencode/opencode.jsonc
+timestamp=2026-12-10T02:49:53.367Z level=INFO run=c33cdef0 message="all LSPs are disabled"
+timestamp=2026-12-10T02:49:53.367Z level=INFO run=c33cdef0 message="all formatters are disabled"
+timestamp=2026-12-10T02:49:53.367Z level=INFO run=c33cdef0 message=init
+timestamp=2026-12-10T02:49:56.778Z level=INFO run=cd19c7d8 message="creating instance" directory=/home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn
+timestamp=2026-12-10T02:49:56.779Z level=INFO run=cd19c7d8 message=fromDirectory directory=/home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn
+timestamp=2026-12-10T02:49:56.813Z level=INFO run=cd19c7d8 message=bootstrapping directory=/home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn
+timestamp=2026-12-10T02:49:56.819Z level=INFO run=cd19c7d8 message=loading path=/home/runner/.config/opencode/config.json
+timestamp=2026-12-10T02:49:56.819Z level=INFO run=cd19c7d8 message=loading path=/home/runner/.config/opencode/opencode.json
+timestamp=2026-12-10T02:49:56.819Z level=INFO run=cd19c7d8 message=loading path=/home/runner/.config/opencode/opencode.jsonc
+timestamp=2026-12-10T02:49:56.825Z level=INFO run=cd19c7d8 message=loading path=/home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn/opencode.json
+timestamp=2026-12-10T02:49:56.842Z level=INFO run=cd19c7d8 message=loading path=/home/runner/.opencode/opencode.json
+timestamp=2026-12-10T02:49:56.842Z level=INFO run=cd19c7d8 message=loading path=/home/runner/.opencode/opencode.jsonc
+timestamp=2026-12-10T02:49:56.967Z level=INFO run=cd19c7d8 message="all LSPs are disabled"
+timestamp=2026-12-10T02:49:56.968Z level=INFO run=cd19c7d8 message="all formatters are disabled"
+timestamp=2026-12-10T02:49:56.968Z level=INFO run=cd19c7d8 message=init
+timestamp=2026-12-10T02:49:57.174Z level=INFO run=cd19c7d8 message=created id=ses_da2247b49ffeXuHju80MiJcuJL slug=cosmic-garden version=1.19.6 projectID=58b9fcc6b0f0b1487f78436926b6d5e7495be2dd directory=/home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn path="" workspaceID=undefined parentID=undefined title="New session - 2026-12-10T02:49:57.174Z" agent=undefined model=undefined metadata=undefined permission="[{\"permission\":\"question\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"plan_enter\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"plan_exit\",\"pattern\":\"*\",\"action\":\"deny\"}]" cost=0 tokens.input=0 tokens.output=0 tokens.reasoning=0 tokens.cache.read=0 tokens.cache.write=0 time.created=1796870997174 time.updated=1796870997174
+timestamp=2026-12-10T02:49:57.187Z level=INFO run=cd19c7d8 message="event connected"
+timestamp=2026-12-10T02:49:57.236Z level=INFO run=cd19c7d8 message=loop session.id=ses_da2247b49ffeXuHju80MiJcuJL step=0
+timestamp=2026-12-10T02:49:57.885Z level=INFO run=cd19c7d8 message=stream providerID=opencode modelID=deepseek-v4.1-flash-free session.id=ses_da2247b49ffeXuHju80MiJcuJL small=true agent=title mode=primary
+timestamp=2026-12-10T02:49:57.892Z level=INFO run=cd19c7d8 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=opencode llm.model=deepseek-v4.1-flash-free
+timestamp=2026-12-10T02:49:57.949Z level=INFO run=cd19c7d8 message=initialized
+timestamp=2026-12-10T02:49:58.231Z level=INFO run=cd19c7d8 message=tracking hash=dabc96e1ffc0e19ccec8c4ad4d05eff311ed572f cwd=/home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn git=/home/runner/.local/share/opencode/snapshot/58b9fcc6b0f0b1487f78436926b6d5e7495be2dd/4f61316cb021d2d8755bff177075b7912db261f9
+timestamp=2026-12-10T02:49:58.239Z level=INFO run=cd19c7d8 message="shell tool using shell" shell=/bin/bash
+timestamp=2026-12-10T02:49:58.964Z level=INFO run=cd19c7d8 message=init count=1
+timestamp=2026-12-10T02:49:59.033Z level=INFO run=cd19c7d8 message="watcher backend" directory=/home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn platform=linux backend=inotify
+timestamp=2026-12-10T02:49:59.041Z level=INFO run=cd19c7d8 message="project copy refresh started" projectID=58b9fcc6b0f0b1487f78436926b6d5e7495be2dd
+timestamp=2026-12-10T02:49:59.515Z level=INFO run=cd19c7d8 message="project copy refresh done" projectID=58b9fcc6b0f0b1487f78436926b6d5e7495be2dd updated=[] removed=[]
+timestamp=2026-12-10T02:49:59.525Z level=INFO run=cd19c7d8 message="booting location services" directory=/home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn workspaceID=undefined
+timestamp=2026-12-10T02:49:59.529Z level=INFO run=cd19c7d8 message=process session.id=ses_da2247b49ffeXuHju80MiJcuJL messageID=msg_25ddb8776001ngXafR27R6rPNX
+timestamp=2026-12-10T02:49:59.530Z level=INFO run=cd19c7d8 message=stream providerID=opencode modelID=deepseek-v4.1-flash-free session.id=ses_da2247b49ffeXuHju80MiJcuJL small=false agent=build mode=primary
+timestamp=2026-12-10T02:49:59.533Z level=INFO run=cd19c7d8 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=opencode llm.model=deepseek-v4.1-flash-free
+timestamp=2026-12-10T02:50:04.181Z level=INFO run=cd19c7d8 message=evaluated permission=read pattern=skills/AGENT.md action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-10T02:50:04.204Z level=INFO run=cd19c7d8 message="touching file" file=/home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn/skills/AGENT.md
+timestamp=2026-12-10T02:50:04.549Z level=INFO run=cd19c7d8 message=tracking hash=d9cbb9c352e15f0175bbdbf4122681f24ac6999f cwd=/home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn git=/home/runner/.local/share/opencode/snapshot/58b9fcc6b0f0b1487f78436926b6d5e7495be2dd/4f61316cb021d2d8755bff177075b7912db261f9
+timestamp=2026-12-10T02:50:04.629Z level=INFO run=cd19c7d8 message=loop session.id=ses_da2247b49ffeXuHju80MiJcuJL step=1
+timestamp=2026-12-10T02:50:04.700Z level=INFO run=cd19c7d8 message=tracking hash=d9cbb9c352e15f0175bbdbf4122681f24ac6999f cwd=/home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn git=/home/runner/.local/share/opencode/snapshot/58b9fcc6b0f0b1487f78436926b6d5e7495be2dd/4f61316cb021d2d8755bff177075b7912db261f9
+timestamp=2026-12-10T02:50:04.708Z level=INFO run=cd19c7d8 message=process session.id=ses_da2247b49ffeXuHju80MiJcuJL messageID=msg_25ddba1d7001TJWeeSo35kVsnV
+timestamp=2026-12-10T02:50:04.709Z level=INFO run=cd19c7d8 message=stream providerID=opencode modelID=deepseek-v4.1-flash-free session.id=ses_da2247b49ffeXuHju80MiJcuJL small=false agent=build mode=primary
+timestamp=2026-12-10T02:50:04.711Z level=INFO run=cd19c7d8 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=opencode llm.model=deepseek-v4.1-flash-free
+timestamp=2026-12-10T02:50:12.307Z level=INFO run=cd19c7d8 message=evaluated permission=bash pattern="ls -la" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-10T02:50:12.307Z level=INFO run=cd19c7d8 message=evaluated permission=bash pattern="echo \"---DATA---\"" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-10T02:50:12.307Z level=INFO run=cd19c7d8 message=evaluated permission=bash pattern="ls -la data/" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-10T02:50:12.307Z level=INFO run=cd19c7d8 message=evaluated permission=bash pattern="echo \"---CREDS---\"" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-10T02:50:12.307Z level=INFO run=cd19c7d8 message=evaluated permission=bash pattern="ls -la creds/" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-10T02:50:12.307Z level=INFO run=cd19c7d8 message=evaluated permission=bash pattern="echo \"---RESULT---\"" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-10T02:50:12.307Z level=INFO run=cd19c7d8 message=evaluated permission=bash pattern="ls -la result/" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-10T02:50:12.668Z level=INFO run=cd19c7d8 message=tracking hash=8da5e14092c99fd0a1ee8d43d2ee2779659ffe4e cwd=/home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn git=/home/runner/.local/share/opencode/snapshot/58b9fcc6b0f0b1487f78436926b6d5e7495be2dd/4f61316cb021d2d8755bff177075b7912db261f9
+timestamp=2026-12-10T02:50:12.742Z level=INFO run=cd19c7d8 message=loop session.id=ses_da2247b49ffeXuHju80MiJcuJL step=2
+timestamp=2026-12-10T02:50:13.072Z level=INFO run=cd19c7d8 message=tracking hash=8da5e14092c99fd0a1ee8d43d2ee2779659ffe4e cwd=/home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn git=/home/runner/.local/share/opencode/snapshot/58b9fcc6b0f0b1487f78436926b6d5e7495be2dd/4f61316cb021d2d8755bff177075b7912db261f9
+timestamp=2026-12-10T02:50:13.079Z level=INFO run=cd19c7d8 message=process session.id=ses_da2247b49ffeXuHju80MiJcuJL messageID=msg_25ddbc1f4001S2sWli96shZN2B
+timestamp=2026-12-10T02:50:13.080Z level=INFO run=cd19c7d8 message=stream providerID=opencode modelID=deepseek-v4.1-flash-free session.id=ses_da2247b49ffeXuHju80MiJcuJL small=false agent=build mode=primary
+timestamp=2026-12-10T02:50:13.082Z level=INFO run=cd19c7d8 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=opencode llm.model=deepseek-v4.1-flash-free
+timestamp=2026-12-10T02:50:15.370Z level=INFO run=cd19c7d8 message=evaluated permission=read pattern=data/targets.txt action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-10T02:50:15.377Z level=INFO run=cd19c7d8 message="touching file" file=/home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn/data/targets.txt
+timestamp=2026-12-10T02:50:15.793Z level=INFO run=cd19c7d8 message=evaluated permission=read pattern=creds/README.md action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-10T02:50:15.798Z level=INFO run=cd19c7d8 message="touching file" file=/home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn/creds/README.md
+timestamp=2026-12-10T02:50:16.259Z level=INFO run=cd19c7d8 message=evaluated permission=read pattern=creds/test-account.txt action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-10T02:50:16.266Z level=INFO run=cd19c7d8 message="touching file" file=/home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn/creds/test-account.txt
+timestamp=2026-12-10T02:50:16.721Z level=INFO run=cd19c7d8 message=evaluated permission=read pattern=result/scope.md action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-10T02:50:16.727Z level=INFO run=cd19c7d8 message="touching file" file=/home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn/result/scope.md
+timestamp=2026-12-10T02:50:17.199Z level=INFO run=cd19c7d8 message=evaluated permission=read pattern=result/confirmed-vuln.txt action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-10T02:50:17.204Z level=INFO run=cd19c7d8 message="touching file" file=/home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn/result/confirmed-vuln.txt
+timestamp=2026-12-10T02:50:17.547Z level=INFO run=cd19c7d8 message=tracking hash=fc9035d20d4e6248594f08182c598f812d689397 cwd=/home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn git=/home/runner/.local/share/opencode/snapshot/58b9fcc6b0f0b1487f78436926b6d5e7495be2dd/4f61316cb021d2d8755bff177075b7912db261f9
+timestamp=2026-12-10T02:50:17.620Z level=INFO run=cd19c7d8 message=loop session.id=ses_da2247b49ffeXuHju80MiJcuJL step=3
+timestamp=2026-12-10T02:50:17.866Z level=INFO run=cd19c7d8 message=tracking hash=fc9035d20d4e6248594f08182c598f812d689397 cwd=/home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn git=/home/runner/.local/share/opencode/snapshot/58b9fcc6b0f0b1487f78436926b6d5e7495be2dd/4f61316cb021d2d8755bff177075b7912db261f9
+timestamp=2026-12-10T02:50:17.871Z level=INFO run=cd19c7d8 message=process session.id=ses_da2247b49ffeXuHju80MiJcuJL messageID=msg_25ddbd4fb001dd7v5c5gl7OOSK
+timestamp=2026-12-10T02:50:17.872Z level=INFO run=cd19c7d8 message=stream providerID=opencode modelID=deepseek-v4.1-flash-free session.id=ses_da2247b49ffeXuHju80MiJcuJL small=false agent=build mode=primary
+timestamp=2026-12-10T02:50:17.874Z level=INFO run=cd19c7d8 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=opencode llm.model=deepseek-v4.1-flash-free
+timestamp=2026-12-10T02:50:38.106Z level=INFO run=cd19c7d8 message=tracking hash=9c52f1ba7629299dc2bea5d49dfd4ec58c2ce2fa cwd=/home/runner/work/aaii-aautomattionn-for-doomainn/aaii-aautomattionn-for-doomainn git=/home/runner/.local/share/opencode/snapshot/58b9fcc6b0f0b1487f78436926b6d5e7495be2dd/4f61316cb021d2d8755bff177075b7912db261f9
+timestamp=2026-12-10T02:50:38.125Z level=INFO run=cd19c7d8 message=loop session.id=ses_da2247b49ffeXuHju80MiJcuJL step=4
+timestamp=2026-12-10T02:50:38.227Z level=INFO run=cd19c7d8 message="exiting loop" session.id=ses_da2247b49ffeXuHju80MiJcuJL
