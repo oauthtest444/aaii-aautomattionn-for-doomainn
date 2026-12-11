@@ -438,3 +438,15 @@
 - Classification: documented as finding `VULN-20261210-001`, **excluded** from
   `confirmed-vuln.txt` (not in AGENT.md §9 target classes; no external ATO proof).
 - Detail: `result/findings/VULN-20261210-001/report.md`.
+
+## 29. Session 53 — device-login token flow lacks a real server-issued token
+- `POST /api/sso/v1/user/self/token/setup` and `/token/login` exist on
+  `sso.ui.com` (config literals `setupLoginToken`/`approveLoginToken`). With a
+  fresh Account A session, `{}` -> `400 token required`; strict string
+  validation; arbitrary numeric/string/UUID token -> `404` with no body, no
+  user/device oracle, and no session or token issued. No auth bypass, IDOR, or
+  mass assignment found.
+- A genuine device/activation token (server-issued) was not available inside the
+  approved scope, so cross-account ownership/replay of a real token is
+  **Unresolved-by-design**, not a finding. Evidence:
+  `result/server-side/account.ui.com/traffic/session53-token-probes.txt`.

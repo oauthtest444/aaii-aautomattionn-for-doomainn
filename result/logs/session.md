@@ -1125,3 +1125,34 @@ target: ui.com; model: deepseek-v4.1-flash-free; cwd: /home/runner/work/aaii-aau
 - Builds: account `index-Bj_a5ntT.js` 4ae3e72e…; www `dpl=bb86664e…` (rebuild-only).
 - Outcome: no new in-scope surface; new Medium cookie-scope finding documented and
   excluded from confirmed-vuln.txt. No confirmed high-impact vuln; no Discord.
+
+## Session 53 — 2026-12-11T14:47Z (continuation, decision=preserved)
+- Agent/model: opencode / deepseek-v4.1-flash-free. Chrome headless MCP @127.0.0.1:9222.
+- Target: ui.com (approved: ui.com apex, www.ui.com, account.ui.com, sso.ui.com,
+  account.svc.ui.com, cloudaccess.svc.ui.com).
+- Preflight: repo root; tools present (opencode 1.19.6, node v22.23.5, npx 10.9.9,
+  python3 3.14.4, curl 8.18.0, git 2.56.1, google-chrome-stable). list_pages OK.
+- Build delta: NONE. account.ui.com `assets/index-Bj_a5ntT.js`
+  sha256 `4ae3e72e491df1a812b69501edb2c531fe5b52973f17d3143dc4e58d0313faa4`
+  (7,185,182 B) identical to S52. www.ui.com/ui.com `data-dpl-id=bb86664e...`
+  identical to S52; 37 initial Turbopack chunks. activate.ui.com unchanged.
+- Fresh Account A email-OTP login: password -> 499 (prefix WV); maildrop code
+  454814; `/login/2fa {"token":"454814"}` -> 200 (6-digit only, not WV-454814);
+  `/user/self` 200. `UBIC_AUTH` still `Domain=.ui.com; HttpOnly; Secure; SameSite=lax`.
+- New in-scope endpoint probes (device-login token flow):
+  `OPTIONS /api/sso/v1/user/self/token/{setup,login}` 200 (POST/DELETE/OPTIONS vs
+  POST/OPTIONS); GET 405; unauth 401; POST {} 400 required; strict string
+  validation (bool/array/object -> 400; empty -> 400); arbitrary numeric/string/
+  UUID token -> 404 with no oracle/session. No auth bypass/IDOR/mass assignment.
+  Real device token unavailable -> ownership/replay Unresolved.
+- Runtime: login `?redirect=javascript:window.__ocs53=1` -> no execution
+  (`__ocs53` null, no `svg[onload]`); `?redirect=https://evil.example/` -> no
+  navigation. Not Vulnerable.
+- Recon: ui.com sitemap 82 URLs unchanged; account robots Disallow /; www
+  security.txt static. `/manifest.json` served SPA HTML (informational).
+- Operator Discord note: no finding met AGENT.md §9 bar, so no notification.
+- Route ledger unchanged: 72 routes (57 done / 14 blocked / 1 removed).
+  No new confirmed high-impact finding; confirmed-vuln.txt unchanged.
+- Evidence: result/client-side/account.ui.com/traffic/session53-build.txt,
+  result/server-side/account.ui.com/traffic/session53-token-probes.txt,
+  result/server-side/account.ui.com/session53-ledger.md

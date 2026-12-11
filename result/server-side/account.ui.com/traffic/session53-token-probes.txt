@@ -1,0 +1,20 @@
+# Session 53 — device-login token endpoint probes (2026-12-11T14:5xZ)
+# Auth: fresh Account A session (UBIC_AUTH, Domain=.ui.com, 30d). Test secrets allowed.
+
+===== POST /api/sso/v1/user/self/token/setup (auth) =====
+{"token":123456} ->  [HTTP 404]
+{"token":true} -> {"token":["Not a valid string."],"error":"VALIDATION_ERROR"} [HTTP 400]
+{"token":[""]} -> {"token":["Not a valid string."],"error":"VALIDATION_ERROR"} [HTTP 400]
+{"token":{"$ne":null}} -> {"token":["Not a valid string."],"error":"VALIDATION_ERROR"} [HTTP 400]
+{"token":""} -> {"token":["This field may not be blank."],"error":"VALIDATION_ERROR"} [HTTP 400]
+{"token":"123456"} ->  [HTTP 404]
+{"token":"aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"} ->  [HTTP 404]
+
+===== POST /api/sso/v1/user/self/token/login (auth) =====
+{"token":123456} ->  [HTTP 404]
+{"token":true} -> {"token":["Not a valid string."],"error":"VALIDATION_ERROR"} [HTTP 400]
+{"token":[""]} -> {"token":["Not a valid string."],"error":"VALIDATION_ERROR"} [HTTP 400]
+{"token":{"$ne":null}} -> {"token":["Not a valid string."],"error":"VALIDATION_ERROR"} [HTTP 400]
+{"token":""} -> {"token":["This field may not be blank."],"error":"VALIDATION_ERROR"} [HTTP 400]
+{"token":"123456"} ->  [HTTP 404]
+{"token":"aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"} ->  [HTTP 404]

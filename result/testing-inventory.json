@@ -934,13 +934,15 @@
       "method": "POST",
       "url": "https://sso.ui.com/api/sso/v1/user/self/token/setup",
       "auth": "session",
-      "observations": "Session 11: body {token}; returns device_name for valid code; 401 unauth; CORS reflects any *.ui.com Origin with credentials"
+      "observations": "S53: OPTIONS 200 (POST/DELETE/OPTIONS); GET 405; unauth 401; {} -> 400 token required; strict string validation (bool/array/object 400, empty 400); arbitrary numeric/string/UUID token -> 404 with no oracle/session. No auth bypass/IDOR/mass assignment. Real device token unavailable -> Unresolved.",
+      "status": "not-vulnerable"
     },
     {
       "method": "POST",
       "url": "https://sso.ui.com/api/sso/v1/user/self/token/login",
       "auth": "session",
-      "observations": "Session 11: body {token}; approves device login; 401 unauth; CORS reflects any *.ui.com Origin with credentials"
+      "observations": "S53: OPTIONS 200 (POST/OPTIONS); GET 405; unauth 401; {} -> 400 token required; strict string validation; arbitrary token -> 404 no oracle/session. Not Vulnerable; real token Unresolved.",
+      "status": "not-vulnerable"
     },
     {
       "method": "GET",
@@ -1634,5 +1636,5 @@
       "notes": "Session 43: Zod-validated payloads (subscribe.cyber-secure.open etc.); builds internal route via URLSearchParams; no HTML sink. Requires attacker-controlled allowed origin (none found)."
     }
   ],
-  "last_session": "Session 52 (2026-12-10T22:22Z): account.ui.com index-Bj_a5ntT.js + www dpl=bb86664e new builds = rebuild/no new surface; fresh A login; documented UBIC_AUTH Domain=.ui.com third-party cookie disclosure (Medium, excluded); no confirmed high-impact vuln"
+  "last_session": "Session 53 (2026-12-11T14:47Z): builds identical to S52 (account index-Bj_a5ntT.js, www dpl=bb86664e) -> no new surface; fresh A login; tested device-login token setup/login (strict validation, arbitrary token -> 404, no auth bypass); login redirect runtime safe; no confirmed high-impact vuln; confirmed-vuln.txt unchanged"
 }

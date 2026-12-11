@@ -1131,3 +1131,33 @@
 - Evidence: `result/client-side/account.ui.com/traffic/session52-build.txt`,
   `result/client-side/www.ui.com/traffic/session52-rebuild.txt`,
   `result/findings/VULN-20261210-001/`.
+
+## Session 53 (2026-12-11T14:47Z; continuation, decision=preserved) — no build delta; device-token endpoints probed
+- **Build delta: none.** `account.ui.com` `assets/index-Bj_a5ntT.js` sha256
+  `4ae3e72e491df1a812b69501edb2c531fe5b52973f17d3143dc4e58d0313faa4`
+  (7,185,182 B) identical to S52. `www.ui.com`/`ui.com`
+  `data-dpl-id=bb86664e32dc87f955cfb153ecddd407640ef4b0` identical to S52 (37
+  initial Turbopack chunks). `activate.ui.com` unchanged. No new surface.
+- Fresh Account A email-OTP login succeeded (password -> `499` -> maildrop OTP
+  `454814` -> `POST /login/2fa {"token":"454814"}` 200 -> `UBIC_AUTH`);
+  `GET /user/self` 200.
+- **New in-scope device-login token endpoints tested:**
+  `POST /api/sso/v1/user/self/token/setup` and `/token/login` (config literals,
+  previously not directly exercised). `OPTIONS` 200; `GET` 405; unauth 401;
+  `POST {}` 400 `token` required; strict string validation (bool/array/object ->
+  400, empty -> 400); arbitrary numeric/string/UUID token -> `404` with no
+  user/device oracle and no session/token issued. No auth bypass, IDOR, or mass
+  assignment. A real server-issued device token was unavailable, so
+  ownership/replay is **Unresolved** (by design).
+- Runtime login redirect re-check: `?redirect=javascript:window.__ocs53=1` did not
+  execute (`window.__ocs53` null, 0 `svg[onload]`); `?redirect=https://evil.example/`
+  did not navigate. Not Vulnerable.
+- Recon: `ui.com/sitemap.xml` 82 URLs (unchanged); account robots `Disallow: /`;
+  www `security.txt` static; `/manifest.json` served SPA HTML (informational).
+- Operator Discord note restated in `result/scope.md`; no confirmed high-impact
+  finding met AGENT.md §9, so no notification was sent and `confirmed-vuln.txt`
+  is unchanged.
+- Route ledger unchanged: **72 routes (57 done / 14 blocked / 1 removed)**.
+- Evidence: `result/client-side/account.ui.com/traffic/session53-build.txt`,
+  `result/server-side/account.ui.com/traffic/session53-token-probes.txt`,
+  `result/server-side/account.ui.com/session53-ledger.md`.

@@ -278,3 +278,9 @@ All requests used test accounts A/B. Cookies: `UBIC_AUTH` (HttpOnly, `.ui.com`, 
   replay against `sso.ui.com/api/sso/v1/user/self` (200, test Account A).
   Finding `VULN-20261210-001`, excluded from `confirmed-vuln.txt` (session-token/
   third-party disclosure; not an AGENT.md §9 targeted high-impact class).
+
+## Session 53 additions (no build delta; device-login token flow)
+| Method | Path | Host | Auth | Status | Result / notes |
+|--------|------|------|------|--------|----------------|
+| POST/DELETE/OPTIONS | /api/sso/v1/user/self/token/setup | sso.ui.com | A | 404/400 | OPTIONS 200; GET 405; unauth 401; `{}` -> 400 `token` required; strict string validation (bool/array/object 400, empty 400); arbitrary numeric/string/UUID token -> 404 (no oracle, no session). No auth bypass/IDOR/mass assignment. Real device token unavailable -> ownership/replay Unresolved. |
+| POST/OPTIONS | /api/sso/v1/user/self/token/login | sso.ui.com | A | 404/400 | OPTIONS 200; GET 405; unauth 401; `{}` -> 400 `token` required; arbitrary token -> 404; same validation behavior. Not Vulnerable; real token Unresolved. |

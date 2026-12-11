@@ -1340,3 +1340,27 @@ No new confirmed high-impact vulnerability. `confirmed-vuln.txt` unchanged.
   because it is not an XSS/CSTI/IDOR/BAC/open-redirect with external ATO proof
   (AGENT.md §9). No `confirmed-vuln.txt` entry, no Discord notification.
 - Route ledger unchanged: **72 inventory routes (57 done / 14 blocked / 1 removed)**.
+
+## Session 53 (2026-12-11T14:47Z; continuation, decision=preserved) — no build delta; device-token endpoints probed
+- **Build delta: none.** `account.ui.com` `assets/index-Bj_a5ntT.js` sha256
+  `4ae3e72e…faa4` (7,185,182 B) identical to S52. `www.ui.com`/`ui.com`
+  `data-dpl-id=bb86664e…` identical to S52; 37 initial chunks. `activate.ui.com`
+  unchanged. No new route/endpoint/sink/listener.
+- Fresh Account A email-OTP login (password -> 499 -> maildrop OTP 454814 ->
+  `/login/2fa {"token":"454814"}` 200 -> `UBIC_AUTH`); `/user/self` 200.
+- **Device-login token endpoints** (`POST /api/sso/v1/user/self/token/setup` and
+  `/token/login`, config-only before): OPTIONS 200; GET 405; unauth 401; `POST {}`
+  400 required; strict string validation (bool/array/object 400, empty 400);
+  arbitrary numeric/string/UUID token -> 404 with no user/device oracle and no
+  session. No auth bypass/IDOR/mass assignment. No real device token available
+  -> ownership/replay **Unresolved**.
+- Runtime login redirect re-check: `?redirect=javascript:window.__ocs53=1` no
+  execution; `?redirect=https://evil.example/` no navigation. Not Vulnerable.
+- Recon: ui.com sitemap 82 URLs (same); account robots `Disallow: /`; www
+  `security.txt` static; `/manifest.json` served SPA HTML (informational only).
+- Route ledger unchanged: **72 routes (57 done / 14 blocked / 1 removed)**. No new
+  confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord
+  notification (operator note requires a confirmed vuln; none met AGENT.md §9).
+- Evidence: `result/client-side/account.ui.com/traffic/session53-build.txt`,
+  `result/server-side/account.ui.com/traffic/session53-token-probes.txt`,
+  `result/server-side/account.ui.com/session53-ledger.md`.

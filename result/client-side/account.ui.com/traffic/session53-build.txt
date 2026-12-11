@@ -1,0 +1,30 @@
+# Session 53 — build / surface delta (2026-12-11T14:47Z)
+
+account.ui.com
+  GET https://account.ui.com/ -> 200 (1,513 B, AmazonS3/CloudFront, last-modified 2026-12-10T15:29:28Z)
+  script: /assets/index-Bj_a5ntT.js
+  sha256: 4ae3e72e491df1a812b69501edb2c531fe5b52973f17d3143dc4e58d0313faa4
+  size:   7,185,182 B
+  Prior S52 bundle: index-Bj_a5ntT.js, same sha256 -> IDENTICAL, no rebuild.
+
+www.ui.com / ui.com
+  GET https://www.ui.com/ -> 200, 373,091 B, x-middleware-rewrite: /us/en
+  data-dpl-id="bb86664e32dc87f955cfb153ecddd407640ef4b0"
+  Prior S52 deploy: dpl=bb86664e32dc87f955cfb153ecddd407640ef4b0 -> IDENTICAL.
+  Initial Turbopack chunks: 37 (same count as S52).
+
+activate.ui.com -> 200 (AmazonS3), unchanged.
+
+Sitemap: GET https://ui.com/sitemap.xml -> 200, 82 unique <loc> URLs (same as S39).
+account.ui.com robots.txt: "User-agent: * / Disallow: /"
+account.ui.com .well-known/security.txt -> 403 (CloudFront).
+www.ui.com .well-known/security.txt -> 200 static:
+  Contact: security@ui.com; Encryption: https://ui.com/security/pgp-key; Policy: https://ui.com/security/
+
+Runtime (Chrome DevTools MCP, account.ui.com/login):
+  title "Ubiquiti Account"; bundle /assets/index-Bj_a5ntT.js; 401 /api/sso/v1/user/self
+  (unauth) and 200 /api/sso/v1/account-chooser as expected; no new XHR/fetch.
+  /manifest.json is served the SPA index.html -> console "Manifest: Syntax error"
+  (malformed manifest; informational, no security impact).
+
+Conclusion: no build delta vs S52; no new route/endpoint/sink/listener.

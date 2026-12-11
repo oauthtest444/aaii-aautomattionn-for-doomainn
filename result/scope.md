@@ -78,3 +78,18 @@
   bounded 48-probe reflection/redirect screen on 8 `www.ui.com` routes; no
   Location header and only percent-encoded RSC reflection. Out-of-scope
   `billing.svc.ui.com` remains observed-only; no scope expansion.
+
+## Session 53 scope notes
+- Re-verified approved components only: `account.ui.com` (unchanged bundle
+  `index-Bj_a5ntT.js`), `www.ui.com`/`ui.com` (unchanged `dpl=bb86664e…`),
+  `sso.ui.com` (fresh test-A session + device-token endpoint probes),
+  `activate.ui.com` (unchanged), and read-only `ui.com/sitemap.xml`.
+- Operator instruction from `data/targets.txt` (Session 53 read): create two test
+  accounts and, **if a confirmed vuln is found**, send a direct Discord
+  notification to the operator-provided webhook. Test Accounts A and B already
+  exist in `creds/` and were used; no new accounts were needed or created.
+  No finding met the AGENT.md §9 confirmed high-impact bar this session, so no
+  Discord notification was sent and `result/confirmed-vuln.txt` remains empty.
+  The CI workflow's normal notification path remains authoritative for confirmed
+  entries.
+- No scope expansion; out-of-scope `*.svc`/third-party hosts were not tested.
