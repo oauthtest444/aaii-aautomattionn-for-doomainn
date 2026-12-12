@@ -1364,3 +1364,18 @@ No new confirmed high-impact vulnerability. `confirmed-vuln.txt` unchanged.
 - Evidence: `result/client-side/account.ui.com/traffic/session53-build.txt`,
   `result/server-side/account.ui.com/traffic/session53-token-probes.txt`,
   `result/server-side/account.ui.com/session53-ledger.md`.
+
+
+## Session 54 (2026-12-12T09:31Z) — new builds audited; bounded 7.17.0 field check
+- account `index-bUTN-Kxd.js` (7.17.0, sha256 3498a6ab…c24745): routes/API/hosts/sinks/
+  listeners identical to 7.16.0 -> rebuild only. www `dpl=456cac42…`: 40 chunks audited,
+  same static sink/API profile -> rebuild only.
+- Fresh Account A OTP login (L2). Bounded PUT /user/self field-acceptance check:
+  `is_mfa_email_reset_opt_out` server-managed yet accepted+persisted (Low, excluded,
+  VULN-20261212-001, reverted); `session_ttl_seconds`/`trusted_session_ttl_seconds` are
+  intended settings (bundle UI + server range). Writes then hit 429 rate limit; stopped.
+- Route ledger unchanged: **72 routes (57 done / 14 blocked / 1 removed)**. No new
+  high-impact finding; confirmed-vuln.txt unchanged; no Discord notification.
+- Evidence: result/client-side/account.ui.com/traffic/session54-build.txt,
+  result/server-side/account.ui.com/session54-ledger.md,
+  result/findings/VULN-20261212-001/, result/logs/session54.md.

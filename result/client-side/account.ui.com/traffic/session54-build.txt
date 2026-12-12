@@ -1,0 +1,37 @@
+Session 54 build-delta audit — 2026-12-12T09:2xZ (UTC)
+Target scope: ui.com / www.ui.com / account.ui.com (+ approved sso.ui.com, account.svc.ui.com)
+
+## account.ui.com — NEW BUILD (version bump 7.16.0 -> 7.17.0)
+prev bundle : assets/index-Bj_a5ntT.js  sha256 4ae3e72e491df1a812b69501edb2c531fe5b52973f17d3143dc4e58d0313faa4  7,185,182 B  (account@7.16.0)
+new  bundle : assets/index-bUTN-Kxd.js  sha256 3498a6abe739fa650d429e9a4fe1c6157884ce7af361eaa9c1a80dd685c24745  7,219,204 B  (account@7.17.0)
+SENTRY_RELEASE id: account@7.17.0
+
+Diff (prev -> new), all extracted from the two bundles:
+- Route literals (path:`...`): 42 both.  ROUTES IDENTICAL to prior inventory.
+- /api literals: 106 both.  API SET IDENTICAL (comm shows no added/removed literals).
+- Absolute ui.com/ubnt.com/uisp.com hosts: IDENTICAL (no host added/removed).
+- Sinks: dangerouslySetInnerHTML 18 / .innerHTML 18 (both builds). insertAdjacentHTML,
+  document.write, srcdoc, eval, new Function: 0 (both).
+- addEventListener('message'): 4 both (same library/app listeners as S52).
+=> Rebuild/version bump only. No new route, endpoint, host, sink, or listener.
+
+New fields observed at runtime in GET /user/self (7.17.0):
+- should_prompt_passkey_creation: true
+- passkey_creation_window_seconds: 600
+(these are read-only login-flow hints; registration still requires WebAuthn + L2)
+
+## www.ui.com / ui.com — NEW DEPLOY (rebuild only)
+prev dpl = bb86664e32dc87f955cfb153ecddd407640ef4b0  (37 chunks, S52)
+new  dpl = 456cac42cf00af273ef39a3b2ae8bf611a524c21  (40 chunk refs on homepage)
+Fetched all 40 homepage chunks: 3,041,674 bytes total, sha256 6a09544be3491aa125fce50777e70a5bbae9f6e52d04f0cdaa30dca803a3242b
+- dangerouslySetInnerHTML 28 / .innerHTML 8 / insertAdjacentHTML 0 / document.write 0 /
+  srcdoc 0 / eval|new Function 0  -> matches prior S52 app-sink profile (static i18n/CMS).
+- /api literals: /api/geo-ip, /api/geoip, /api/sso/v1/user/self  (same as S52).
+- createServerReference: 1 (React runtime definition only; no app Server Action call site).
+- Static host literals unchanged in kind (marketing/nav/footer links incl. dev/stg hosts
+  such as embed.staging.api.agents.stg.ui.com). All static; no URL/API-controlled sink.
+=> Rebuild only. No new source->sink, no new in-scope endpoint/route.
+
+## Conclusion
+Both approved components were rebuilt today with no new attack surface. No duplicate
+testing of prior flows performed beyond a bounded 7.17.0 field-acceptance check.

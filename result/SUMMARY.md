@@ -1161,3 +1161,31 @@
 - Evidence: `result/client-side/account.ui.com/traffic/session53-build.txt`,
   `result/server-side/account.ui.com/traffic/session53-token-probes.txt`,
   `result/server-side/account.ui.com/session53-ledger.md`.
+
+
+## Session 54 (2026-12-12T09:31Z; continuation, decision=preserved) — new builds audited; one Low mass-assignment
+- **Build delta (new):** `account.ui.com` rotated `index-Bj_a5ntT.js` (7.16.0) ->
+  `index-bUTN-Kxd.js` sha256 `3498a6ab…c24745` (7,219,204 B, `account@7.17.0`).
+  Diff vs previous bundle: route literals 42=42 identical, /api literals 106=106 identical,
+  ui/ubnt/uisp hosts identical, sinks dangerouslySetInnerHTML 18 / .innerHTML 18 (same),
+  4 message listeners (same). **Rebuild/version bump only — no new route/endpoint/sink.**
+- **www/ui.com new deploy** `dpl=456cac42…` (was `bb86664e…`). Fetched/audited all 40
+  homepage chunks (3.04 MB): dangerouslySetInnerHTML 28 / .innerHTML 8 / insertAdjacentHTML,
+  document.write, srcdoc, eval, new Function 0; API literals `/api/geo-ip`,`/api/geoip`,
+  `/api/sso/v1/user/self`; createServerReference 1 (runtime def only). Same static
+  source/sink profile as S52 -> rebuild only, no new surface.
+- Fresh Account A email-OTP login (password -> 499 -> maildrop OTP -> 200 -> `UBIC_AUTH`);
+  `/user/self` 200, level L2. New runtime fields `should_prompt_passkey_creation:true`,
+  `passkey_creation_window_seconds:600` (login-flow hints; not writable).
+- **New finding (Low, excluded from confirmed-vuln.txt):** `PUT /api/sso/v1/user/self`
+  accepts+persists `is_mfa_email_reset_opt_out` (server-only; 0 occurrences in bundle),
+  false->true at L2. Self-scoped, no cross-user/privilege impact. Reverted after test.
+  Report: `result/findings/VULN-20261212-001/`. `session_ttl_seconds` and
+  `trusted_session_ttl_seconds` were confirmed to be *intended* settings (bundle profile
+  field list + server range 86400..31536000), not mass assignment.
+- Route ledger unchanged: **72 routes (57 done / 14 blocked / 1 removed)**.
+- `confirmed-vuln.txt` unchanged (no high-impact XSS/CSTI/IDOR/BAC/open-redirect); no
+  Discord notification sent (operator note requires a confirmed vuln; none met §9).
+- Evidence: `result/client-side/account.ui.com/traffic/session54-build.txt`,
+  `result/server-side/account.ui.com/session54-ledger.md`,
+  `result/findings/VULN-20261212-001/`, `result/logs/session54.md`.

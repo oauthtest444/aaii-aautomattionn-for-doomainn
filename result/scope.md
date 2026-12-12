@@ -93,3 +93,11 @@
   The CI workflow's normal notification path remains authoritative for confirmed
   entries.
 - No scope expansion; out-of-scope `*.svc`/third-party hosts were not tested.
+
+## Session 54 scope notes (2026-12-12T09:31Z)
+- Re-verified approved components only: account.ui.com (new bundle 7.17.0), www.ui.com/ui.com
+  (new deploy dpl=456cac42…), plus read-only maildrop OTP for the existing test Account A.
+- No scope expansion. New static dev/stg host literals seen in www marketing JS
+  (e.g. embed.staging.api.agents.stg.ui.com) were observed only, not tested.
+- Operator Discord note re-read; no confirmed high-impact finding met AGENT.md §9, so no
+  direct notification was sent and result/confirmed-vuln.txt remains unchanged.

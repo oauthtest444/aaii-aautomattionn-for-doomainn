@@ -1592,6 +1592,27 @@
       ],
       "status": "not-vulnerable",
       "notes": "Session 48: 201 ticket 6209724 but persisted status=new, priority=low, organization_id=null, assignee_id=null, requester_id=A. Sensitive fields filtered; only subject/comment/tags honored. Resolves S34 read-limited gap."
+    },
+    {
+      "method": "PUT",
+      "url": "https://sso.ui.com/api/sso/v1/user/self (is_mfa_email_reset_opt_out)",
+      "auth": "A L2",
+      "observations": "S54: server-only flag (0 occurrences in 7.17.0 bundle) accepted+persisted false->true at L2; self-only, no cross-user/privilege impact; reverted. Low, excluded (VULN-20261212-001).",
+      "status": "not-vulnerable"
+    },
+    {
+      "method": "PUT",
+      "url": "https://sso.ui.com/api/sso/v1/user/self (trusted_session_ttl_seconds)",
+      "auth": "A L2",
+      "observations": "S54: 315360000 -> 400 'must be between 86400 and 31536000'; bounded intended user setting, not mass assignment.",
+      "status": "not-vulnerable"
+    },
+    {
+      "method": "PUT",
+      "url": "https://sso.ui.com/api/sso/v1/user/self (session_ttl_seconds)",
+      "auth": "A L2",
+      "observations": "S54: accepted+persisted, but session_ttl_seconds is an intended user setting (bundle _ct profile list + SECURITY dropdown). Not Vulnerable.",
+      "status": "not-vulnerable"
     }
   ],
   "listeners": [
@@ -1636,5 +1657,5 @@
       "notes": "Session 43: Zod-validated payloads (subscribe.cyber-secure.open etc.); builds internal route via URLSearchParams; no HTML sink. Requires attacker-controlled allowed origin (none found)."
     }
   ],
-  "last_session": "Session 53 (2026-12-11T14:47Z): builds identical to S52 (account index-Bj_a5ntT.js, www dpl=bb86664e) -> no new surface; fresh A login; tested device-login token setup/login (strict validation, arbitrary token -> 404, no auth bypass); login redirect runtime safe; no confirmed high-impact vuln; confirmed-vuln.txt unchanged"
+  "last_session": "Session 54 (2026-12-12T09:31Z): account rebuild 7.17.0 (index-bUTN-Kxd.js, routes/API/hosts/sinks/listeners identical) and www redeploy dpl=456cac42 (40 chunks, same static profile) -> no new surface; fresh A login; Low mass-assignment is_mfa_email_reset_opt_out accepted+persisted but excluded (VULN-20261212-001, reverted); session_ttl_seconds/trusted_session_ttl_seconds are intended settings; no confirmed high-impact vuln; confirmed-vuln.txt unchanged"
 }

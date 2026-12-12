@@ -1156,3 +1156,10 @@ target: ui.com; model: deepseek-v4.1-flash-free; cwd: /home/runner/work/aaii-aau
 - Evidence: result/client-side/account.ui.com/traffic/session53-build.txt,
   result/server-side/account.ui.com/traffic/session53-token-probes.txt,
   result/server-side/account.ui.com/session53-ledger.md
+
+## Session 54 — 2026-12-12T09:25:02Z
+- event=continuation (decision=preserved, target_hash=3353d9c6…)
+- agent/model: opencode/deepseek-v4.1-flash-free
+- env: Linux 7.0.0-1020-azure x86_64; chrome Google Chrome 159.0.8154.58 ; node v22.23.5; python3 3.14.4
+- MCP chrome-devtools: available (list_pages OK); devtools 127.0.0.1:9222 OK
+- scope: ui.com apex / www.ui.com / account.ui.com (+ previously approved sso.ui.com, account.svc.ui.com)
