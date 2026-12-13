@@ -32,9 +32,9 @@ All requests used test accounts A/B. Cookies: `UBIC_AUTH` (HttpOnly, `.ui.com`, 
 | PUT | /api/sso/v1/verify/password/{uuid} | sso | no | 404 | body `{password}`; user uuid is not the reset token |
 | POST | /api/sso/v2/users | sso | no | 403 | `CHALLENGE_RECAPTCHA_TOKEN_REQUIRED` |
 | GET | /api/sso/v1/user/self/zendesk_user | sso | yes | 405 | |
-| POST | /api/sso/v1/user/self/zendesk_user | account | yes | - | not tested |
-| GET | /api/sso/v1/account-chooser | sso | yes | - | not tested |
-| POST | /zendesk/user | account | yes | - | not tested |
+| POST | /api/sso/v1/user/self/zendesk_user | account | yes | 200 | own linked Zendesk user only; body email/name ignored (S10/S33) — Not Vulnerable |
+| GET | /api/sso/v1/account-chooser | sso | yes | 200 | `{"accounts":[]}`; cookie-scoped; unauth also empty; DELETE opaque id idempotent no-op (S19/S33) — Not Vulnerable |
+| POST | /zendesk/user | account | yes | 200 | A's own Zendesk user `44644434942359`; injected email/role/external_id ignored (S33) — Not Vulnerable |
 | POST | /zendesk/ticket | account | yes | 201 | created ticket id 6133375 (test-owned, closed) |
 | GET | /zendesk/tickets | account | yes | 200 | own tickets only |
 | GET | /zendesk/tickets/closed | account | yes | 200 | |

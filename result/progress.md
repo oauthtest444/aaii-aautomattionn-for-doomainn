@@ -1405,3 +1405,20 @@ No new confirmed high-impact vulnerability. `confirmed-vuln.txt` unchanged.
   high-impact finding; confirmed-vuln.txt unchanged; no Discord notification.
 - Evidence: `result/client-side/www.ui.com/traffic/session55-www-newdeploy.txt`,
   `result/server-side/account.ui.com/session55-ledger.md`.
+
+
+## Session 56 (2026-12-13T21:16Z; continuation, decision=preserved) — no build delta; auth re-verified; stale ledger rows closed
+- Build delta: none. `account.ui.com` `index-bUTN-Kxd.js` sha256 `3498a6ab…c24745`
+  (7,219,204 B) identical to S54/S55; sink counts identical. `www.ui.com`
+  `dpl=456cac42…` unchanged; `ui.com` apex 200. No new route/endpoint/sink/listener.
+- Fresh Account A email-OTP login (499 -> maildrop OTP -> 200 -> `UBIC_AUTH`);
+  `/user/self` 200; settings `passwordless_enabled:true`,
+  `should_prompt_passkey_creation:true` (known S54 fields). No new fields.
+- Inventory housekeeping: `POST /user/self/zendesk_user`, `GET /account-chooser`,
+  `POST /zendesk/user` rows updated from stale "not tested" to their earlier
+  negative results (S10/S19/S33). No re-test, no duplicate work.
+- Passkey registration, CORS/cookie-scope, invite role, Zendesk HTML, avatar UUID,
+  support-file IDOR remain as previously documented (tested/Unresolved by design).
+- No new confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord
+  notification. Route ledger unchanged: **72 routes (57 done / 14 blocked / 1 removed)**.
+- Evidence: `result/server-side/account.ui.com/session56-ledger.md`.

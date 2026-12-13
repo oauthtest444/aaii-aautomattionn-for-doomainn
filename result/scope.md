@@ -101,3 +101,12 @@
   (e.g. embed.staging.api.agents.stg.ui.com) were observed only, not tested.
 - Operator Discord note re-read; no confirmed high-impact finding met AGENT.md §9, so no
   direct notification was sent and result/confirmed-vuln.txt remains unchanged.
+
+
+## Session 56 scope notes (2026-12-13T21:16Z)
+- Re-verified approved components only: `account.ui.com` (unchanged bundle
+  `index-bUTN-Kxd.js` `3498a6ab…`), `www.ui.com` (unchanged `dpl=456cac42…`), and
+  the `ui.com` apex. Fresh test-Account-A email-OTP login (test-owned creds only).
+- No scope expansion. No out-of-scope host tested. Operator Discord note re-read:
+  no confirmed high-impact finding met AGENT.md §9, so no notification was sent and
+  `result/confirmed-vuln.txt` remains unchanged.

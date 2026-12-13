@@ -1,0 +1,28 @@
+# Session 56 auth probe — 2026-12-13T21:19:52Z
+## 1) password step
+{"required":"2fa","authenticators":[{"id":"ae514c45-64ea-46cf-a444-e86c845282e7","created":"2026-11-10T16:11:56.400613Z","last_success":null,"type":"backup_code","status":"backup","codes_left":10},{"id":"b82c4c7d-f733-44c1-b6db-ffa6d5f8183b","created":"2025-01-12T17:14:04.887943Z","last_success":"2026-12-13T04:25:13.088432Z","type":"email","status":"active","blocked_reason":null,"email":"ta·········64@maildrop.cc"}],"publicKeyCredentialRequestOptions":{"challenge":"d0ZqTF9tbEN5bGZvU3VNLUZrZ05RdnMyNGUtTFA1NUpnOEZ0RjFnOFJKVQ","timeout":60000,"rpId":"ui.com","allowCredentials":[],"userVerification":"preferred"},"user":{"default_mfa":"b82c4c7d-f733-44c1-b6db-ffa6d5f8183b","id":"d8946fad-2b8e-4cf0-82c5-5d955b57b829"}}
+[HTTP 499]
+## 2) maildrop inbox
+{"data":{"inbox":[]}}
+
+[HTTP 200]
+## 3) OTP extracted (code redacted to last2: **25)
+## 4) 2fa step
+{"detail":"Invalid credential","error":"INVALID_CREDENTIAL"}
+[HTTP 403]
+## 5) cookie jar (names/domains only)
+  
+## 6) GET /user/self
+ is not allowed
+[HTTP 401]
+
+## 7) GET /user/self/settings (top-level keys)
+{"detail":"You do not have permission to perform this action.","error":"PERMISSION_DENIED"}
+[HTTP 403]
+## 8) corrected 2fa attempt (2026-12-13T21:20:11Z)
+{"username":"testttt12","email":"tan.tiger5564@maildrop.cc","curr_terms_rev":"REV2013-01-18","curr_privacy_rev":"REV2013-01-18","curr_terms_aircrm_rev":"REV2015-05-19","session_ttl_seconds":2592000,"is_verified":true,"twofa_enabled":true,"last_login":"2026-12-13T04:25:13.174661Z","first_name":"OpenCodeTest","ivr":"1754448789","mailinglist":true,"share_usage":false,"picture":"https://account-cdn.svc.ui.com/dee2279c-dde7-4fa9-91cb-1e3d971609ea","language":null,"time_zone":null,"default_mfa":"b82c4c7d-f733-44c1-b6db-ffa6d5f8183b","is_mfa_email_reset_opt_out":false,"default_address":"e18893fb-364c-49f1-8bd4-68d49cebb87f","trusted_session_ttl_seconds":31536000,"country_short":null,"country":null,"organization":null,"accounts":{"lithium":"325cc637-790f-479f-96d4-fb307f635ba8","magento":"75bbd1eb-958b-487e-9de4-75cd92ffe053","lte":"None"},"time_created":"2025-01-12T17:06:08.518007Z","uuid":"d8946fad-2b8e-4cf0-82c5-5d955b57b829","fields_missing":["last_name"],"should_prompt_passkey_creation":true,"passkey_creation_window_seconds":600}
+[HTTP 200]
+## 9) GET /user/self
+{"username":"testttt12","email":"tan.tiger5564@maildrop.cc","curr_terms_rev":"REV2013-01-18","curr_privacy_rev":"REV2013-01-18","curr_terms_aircrm_rev":"REV2015-05-19","session_ttl_seconds":2592000,"is_verified":true,"twofa_enabled":true,"last_login":"2026-12-13T21:20:11.859212Z","first_name":"OpenCodeTest","ivr":"1754448789","mailinglist":true,"share_usage":false,"picture":"https://account-cdn.svc.ui.com/dee2279c-dde7-4fa9-91cb-1e3d971609ea","language":null,"time_zone":null,"default_mfa":"b82c4c7d-f733-44c1-b6db-ffa6d5f8183b","is_mfa_email_reset_opt_out":false,"default_address":"e18893fb-364c-49f1-8bd4-68d49cebb87f","trusted_session_ttl_seconds":31536000,"country_short":null,"country":null,"organization":null,"accounts":{"lithium":"325cc637-790f-479f-96d4-fb307f635ba8","magento":"75bbd1eb-958b-487e-9de4-75cd92ffe053","lte":"None"},"time_created":"2025-01-12T17:06:08.518007Z","uuid":"d8946fad-2b8e-4cf0-82c5-5d955b57b829","fields_missing":["last_name"],"tenant":[],"theme":"dark","newsletter":{"announcements":true,"unifi":true,"uisp":true},"carrier_fabric":{"enabled":false,"active_fabric_id":null},"time_format":null,"temperature_unit":null,"notify_on":["COUNTRY_CHANGED"],"passwordless_enabled":true,"transparency":100,"side_panel_tabs_enabled":false,"suspicious_detection":["signin"]}
+[HTTP 200]
+

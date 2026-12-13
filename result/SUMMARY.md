@@ -1205,3 +1205,21 @@
   remains Unresolved by design (needs attacker JS on a same-site `*.ui.com` origin).
 - No new high-impact finding; `confirmed-vuln.txt` unchanged; no Discord notification.
 - Route ledger unchanged: **72 routes (57 done / 14 blocked / 1 removed)**.
+
+
+## Session 56 additions (2026-12-13T21:16Z, run 49164895732; decision=preserved)
+- **Build delta: none.** `account.ui.com` `assets/index-bUTN-Kxd.js` sha256
+  `3498a6ab…c24745` (7,219,204 B) is byte-identical to S54/S55; sink recount
+  identical (dangerouslySetInnerHTML 18 / .innerHTML 18 / others 0). `www.ui.com`
+  still `dpl=456cac42…`; `ui.com` apex 200. No new route/endpoint/sink/listener.
+- Fresh Account A email-OTP login re-verified (499 -> maildrop OTP -> 200 ->
+  `UBIC_AUTH`); `/user/self` 200. No new profile/settings fields beyond S54/S55.
+- Ledger housekeeping: three stale "not tested" inventory rows
+  (`zendesk_user`, `account-chooser`, `/zendesk/user`) annotated with their
+  previously completed negative results (S10/S19/S33). `token/login` remains
+  Unresolved (no server-issued device token).
+- No confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord
+  notification. Route ledger unchanged: **72 routes (57 done / 14 blocked / 1 removed)**.
+- Evidence: `result/client-side/account.ui.com/traffic/session56-build.txt`,
+  `result/server-side/account.ui.com/traffic/session56-auth-probe.txt`,
+  `result/server-side/account.ui.com/session56-ledger.md`.
