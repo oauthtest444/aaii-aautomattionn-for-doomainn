@@ -1163,3 +1163,31 @@ target: ui.com; model: deepseek-v4.1-flash-free; cwd: /home/runner/work/aaii-aau
 - env: Linux 7.0.0-1020-azure x86_64; chrome Google Chrome 159.0.8154.58 ; node v22.23.5; python3 3.14.4
 - MCP chrome-devtools: available (list_pages OK); devtools 127.0.0.1:9222 OK
 - scope: ui.com apex / www.ui.com / account.ui.com (+ previously approved sso.ui.com, account.svc.ui.com)
+
+## Session 55 (2026-12-13T04:15Z) — continuation, decision=preserved
+- Start: 2026-12-13T04:15:55Z UTC. Agent: opencode/deepseek-v4.1-flash-free.
+- Env: Chrome 159 headless via MCP at 127.0.0.1:9222 (verified).
+- Resume state: target hash 3353d9c6… unchanged; 54 prior sessions preserved.
+- Build delta check: account.ui.com `index-bUTN-Kxd.js` (same as S54, 7.17.0);
+  www.ui.com NEW deploy `dpl=d5cc6df7ff8b1e495531d0e542f6d6fef51d20d9` (prev S54 `456cac42…`).
+- Plan: audit new www deploy for new routes/endpoints/sinks; re-verify account build;
+  continue untested/blocked surface only where safe and novel.
+
+## Session 55 results (2026-12-13T04:15Z → ~04:40Z)
+- account bundle unchanged (3498a6ab…c24745); www rebuilds audited (d5cc6df7/456cac42),
+  no new surface; ?link allowlist safe.
+- A OTP login (L2) OK; default_mfa/default_address foreign-reference mass assignment
+  -> 400 ownership-scoped (Not Vulnerable); A state unchanged.
+- CORS: create-credentials strict allowlist + UBIC_AUTH SameSite=lax verified;
+  /invitations generic ACAO is SigV4-only (no cookie). Unresolved by design.
+- No confirmed high-impact finding; confirmed-vuln.txt unchanged; no Discord sent.
+- Evidence: server55 ledger, www session55 traffic, updated cors finding doc + inventory.
+
+### Session 55 preflight metadata
+- Start (UTC): 2026-12-13T04:15:55Z. Target: ui.com (account.ui.com, sso.ui.com,
+  www.ui.com, unifi.ui.com, activate.ui.com components observed).
+- Agent/model: opencode / opencode/deepseek-v4.1-flash-free.
+- Tools: node v22.23.5, npx, curl, git, python3, opencode; Chrome 159.0.8154.58
+  headless via chrome-devtools MCP at http://127.0.0.1:9222 (list_pages OK).
+- Resume: target_hash 3353d9c6… unchanged (decision=preserved); 54 prior sessions.
+- Browser testing performed (navigate www download-started route; network capture).

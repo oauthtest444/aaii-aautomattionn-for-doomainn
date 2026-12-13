@@ -132,3 +132,14 @@ Discovered from route config in `assets/index-BAUIMHQa.js`.
 - Additional routes verified no-sink (reflected-param + open-redirect probe): `/training/become-trainer`,
   `/eula/`, `/legal/`, `/partner-hub`, `/site-support`, `/trust-center`, `/whats-new`,
   `/cloud-gateways/resource-calculator`.
+
+## Session 55 re-audit (no route change)
+- account.ui.com bundle unchanged (same 39 route literals / 105 API literals).
+- www.ui.com new rebuilds `d5cc6df7…`/`456cac42…`: dynamic routes unchanged
+  (`/download/[productFamily]`, `/download/software/[slug]`,
+  `/download/unifi/download-started`, `/identity/qrcode/desktop/bt_pairing`,
+  `/training/become-trainer`, `/contact`); all other literals are static marketing
+  link config. No new route to test.
+- Ledger unchanged: **72 routes (57 done / 14 blocked / 1 removed)**. Only `U3
+  /create-cloud-console` remains "pending" and is intentionally not exercised
+  (would provision real cloud infrastructure).

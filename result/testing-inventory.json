@@ -802,7 +802,7 @@
       "method": "PUT",
       "url": "https://sso.ui.com/api/sso/v1/user/self",
       "auth": true,
-      "observations": "Session 16 mass assignment: scopes/account_type/is_staff/groups/mfa_required/is_superadmin -> 204 but not persisted; session_ttl_seconds -> 499 L2_REQUIRED. Evidence result/server-side/account.ui.com/traffic/session16-mass-assignment.txt."
+      "observations": "Session 16 mass assignment: scopes/account_type/is_staff/groups/mfa_required/is_superadmin -> 204 but not persisted; session_ttl_seconds -> 499 L2_REQUIRED. Evidence result/server-side/account.ui.com/traffic/session16-mass-assignment.txt. | S55: default_mfa=B email auth id -> 400 Invalid pk object does not exist; default_address=B/random uuid -> 400 Invalid pk object does not exist; unchanged. Foreign reference mass assignment ownership-scoped. Not Vulnerable."
     },
     {
       "method": "POST",
@@ -850,7 +850,7 @@
       "method": "POST",
       "url": "https://cloudaccess.svc.ui.com/create-credentials",
       "auth": true,
-      "observations": "Mints AWS STS creds (accessKeyId/secretKey/sessionToken, us-west-2) for session user; CORS reflects any https *.ui.com Origin with credentials (verified in-browser from https://evil.ui.com). identityId/role/orgId body or X-Identity-Id header cannot override. Unresolved: needs attacker-controlled *.ui.com content."
+      "observations": "Mints AWS STS creds (accessKeyId/secretKey/sessionToken, us-west-2) for session user; CORS reflects any https *.ui.com Origin with credentials (verified in-browser from https://evil.ui.com). identityId/role/orgId body or X-Identity-Id header cannot override. Unresolved: needs attacker-controlled *.ui.com content. | S55: per-endpoint CORS precision - Origin evil.com/null -> ACAO = non-matching regex string (blocked); only same-site https *.ui.com origins (e.g. evil.ui.com) reflected with ACAC true. UBIC_AUTH is SameSite=lax, so cross-site fetch omits cookie. Still needs attacker JS on a same-site *.ui.com origin -> Unresolved by design."
     },
     {
       "method": "GET",
@@ -1613,6 +1613,18 @@
       "auth": "A L2",
       "observations": "S54: accepted+persisted, but session_ttl_seconds is an intended user setting (bundle _ct profile list + SECURITY dropdown). Not Vulnerable.",
       "status": "not-vulnerable"
+    },
+    {
+      "method": "PUT",
+      "url": "https://sso.ui.com/api/sso/v1/user/self (default_mfa foreign id)",
+      "auth": true,
+      "observations": "S55: default_mfa=Account B email authenticator a646df96-... -> 400 VALIDATION_ERROR Invalid pk object does not exist; A default_mfa unchanged b82c4c7d-.... Not Vulnerable (ownership-scoped)."
+    },
+    {
+      "method": "PUT",
+      "url": "https://sso.ui.com/api/sso/v1/user/self (default_address foreign id)",
+      "auth": true,
+      "observations": "S55: default_address=B user uuid d8946fad-... and random uuid -> 400 Invalid pk object does not exist; unchanged. Complements S25 address BOLA (cross-account address PUT/DELETE 404). Not Vulnerable."
     }
   ],
   "listeners": [

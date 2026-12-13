@@ -1,0 +1,24 @@
+# Session 55 — www.ui.com new-deploy audit (2026-12-13T04:15Z)
+
+## Build identifiers
+- account.ui.com: assets/index-bUTN-Kxd.js sha256 3498a6abe739fa650d429e9a4fe1c6157884ce7af361eaa9c1a80dd685c24745 (7219204 B) — IDENTICAL to S54 (7.17.0).
+- www.ui.com: deploy candidates observed — curl edge served dpl=d5cc6df7ff8b1e495531d0e542f6d6fef51d20d9; browser edge served dpl=456cac42cf00af273ef39a3b2ae8bf611a524c21 (S54). Both rebuilds.
+- activate.ui.com: assets/index-1CNh1WqS.js — unchanged.
+
+## www deploy d5cc6df7 audit
+- 40 initial chunks referenced; 39 fetched (2aa0zrfzz9jak.js 404 on this dpl — referenced but not served).
+- API literals: /api/geo-ip, /api/sso/v1/user/self, /v1/announcements (megaphone announcements; base URL from megaphone.svc.ui.com config; credentials:'include'). No new app API.
+- Sink counts (39 chunks): dangerouslySetInnerHTML 26, innerHTML 11, location.assign 1, location.replace 3, createElement("script") 5, postMessage 6, createServerReference 1 (React Flight library def only, no app Server Action id).
+- dangerouslySetInnerHTML __html args: static CSS (04kl2s,0voqo7v0bj6ky,1nd4wxtv8glgw), styled-components style injection (224dlwtsfrmp_), i18n/menu description via sanitize helper d()/f() (2r14lcpcsyif), CMS slide title/text via c() (0ut277oakb8mc), React internals (31-7af5d8tjlj). No URL/searchParam/postMessage/storage source reaches a sink. No DOMPurify/html-react-parser app-level parser.
+- postMessage listeners: core-js Promise polyfill task queue (0cz1d0mv5g_q7), axios same-window nextTick with source===R && data===g (0jv2d8ukamq_5), React scheduler MessageChannel (31-7af5d8tjlj). No app listener; none reach a sink.
+- Route literals: marketing link config only. Dynamic routes unchanged: /download/[productFamily], /download/software/[slug], /download/unifi/download-started, /identity/qrcode/desktop/bt_pairing, /training/become-trainer, /contact. No new dynamic route.
+
+## Live lazy-route verification (browser, dpl=456cac42)
+- Navigated https://www.ui.com/download/unifi/download-started?link=https%3A%2F%2Fexample.com%2Fx -> 200; query stripped by route canonicalization (as S49-S54).
+- Lazy route chunks fetched: 3xf_zgiqjpyhi,35prb-9twm2p5,3ef_994sn4ks-,3g4qj9-6kdn3-,315v2lgksqzyb,129qk2sybwae7.
+- ?link sanitizer (module 285815 export u): decodeURIComponent -> URL.canParse -> require https: protocol AND p.includes(hostname), p=["dl.ubnt.com","dl.ui.com","fw-download.ubnt.com"]. Exact hostname match; non-allowlisted/javscript: -> null. Not Vulnerable.
+- Other download params: type/variant enum-validated via find()??default; v restricted to /^\d[0-9A-Za-z.-]{0,31}$/; no reflection into DOM.
+
+## Result
+- No new route, endpoint, sink, listener, or source->sink flow. Rebuild only. No high-impact finding; confirmed-vuln.txt unchanged; no Discord notification.
+- Route ledger unchanged: 72 routes (57 done / 14 blocked / 1 removed).

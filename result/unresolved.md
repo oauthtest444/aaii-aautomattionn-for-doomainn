@@ -450,3 +450,17 @@
   approved scope, so cross-account ownership/replay of a real token is
   **Unresolved-by-design**, not a finding. Evidence:
   `result/server-side/account.ui.com/traffic/session53-token-probes.txt`.
+
+## 30. Session 55 — CORS SameSite nuance; foreign-reference mass assignment closed
+- `cloudaccess.svc.ui.com/create-credentials` CORS is a strict allowlist: `Origin:
+  https://evil.com` / `null` -> `access-control-allow-origin` is the literal
+  non-matching regex string `^https:\/\/(app-switcher|unifi|protect|video|ufv4)\.ubnt\.com$`;
+  only same-site https `*.ui.com` origins (e.g. `https://evil.ui.com`) are reflected with
+  `ACAC: true`. `GET /invitations` echoes ACAO for any origin but is SigV4-only and does
+  not use the cookie. `UBIC_AUTH`/`UBIC_2FA` are `SameSite=lax`, so cross-site fetch omits
+  the cookie. Exploitation still requires attacker JS on a same-site `*.ui.com` origin;
+  none found. Remains Unresolved by design.
+- Closed S54 rate-limited mass-assignment gap: `PUT /api/sso/v1/user/self`
+  `default_mfa:<Account B email authenticator>` -> `400 Invalid pk ... object does not
+  exist`; `default_address:<B uuid|random>` -> `400 Invalid pk ... object does not exist`;
+  re-read unchanged. Foreign reference fields are ownership-scoped. **Not Vulnerable.**

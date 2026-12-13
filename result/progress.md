@@ -1379,3 +1379,29 @@ No new confirmed high-impact vulnerability. `confirmed-vuln.txt` unchanged.
 - Evidence: result/client-side/account.ui.com/traffic/session54-build.txt,
   result/server-side/account.ui.com/session54-ledger.md,
   result/findings/VULN-20261212-001/, result/logs/session54.md.
+
+## Session 55 (2026-12-13T04:15Z; continuation, decision=preserved) — www rebuild audited; mass-assignment refs closed; CORS precision
+- Build delta: account.ui.com `assets/index-bUTN-Kxd.js` sha256 `3498a6ab…c24745`
+  (7,219,204 B) **identical to S54** (7.17.0). activate.ui.com unchanged.
+  www.ui.com new deploy candidates `dpl=d5cc6df7…` (curl edge) / `dpl=456cac42…`
+  (browser edge, S54). Both rebuilds: 39/40 initial chunks audited; same API
+  literals (`/api/geo-ip`, `/api/sso/v1/user/self`, `/v1/announcements`), sink
+  counts and static `__html` args, and library-only postMessage listeners; no new
+  dynamic route/endpoint/sink. `?link=` allowlist re-confirmed:
+  `decodeURIComponent` → `URL.canParse` → `https:` + exact
+  `["dl.ubnt.com","dl.ui.com","fw-download.ubnt.com"].includes(hostname)`.
+- Fresh Account A email-OTP login (L2). Closed the S54 rate-limited mass-assignment
+  gap: `PUT /user/self {default_mfa:<Account B email auth id>}` -> 400
+  `Invalid pk "<id>" - object does not exist`; `{default_address:<B uuid|random>}`
+  -> 400 same. Foreign reference fields are ownership-scoped; re-read unchanged.
+  **Not Vulnerable.** (B password step reached; B OTP not delivered, no B session.)
+- CORS precision (`cloudaccess.svc.ui.com`): `GET /invitations` (SigV4-only) returns
+  generic API-GW 403 echoing ACAO for any origin but does not use the cookie;
+  `POST /create-credentials` uses a strict allowlist (evil.com/null -> literal
+  non-matching regex ACAO; only same-site https `*.ui.com` reflected). `UBIC_AUTH`
+  is `SameSite=lax`, so cross-site fetch omits the cookie. Exploitation still needs
+  attacker JS on a same-site `*.ui.com` origin -> Unresolved by design.
+- Route ledger unchanged: **72 routes (57 done / 14 blocked / 1 removed)**. No new
+  high-impact finding; confirmed-vuln.txt unchanged; no Discord notification.
+- Evidence: `result/client-side/www.ui.com/traffic/session55-www-newdeploy.txt`,
+  `result/server-side/account.ui.com/session55-ledger.md`.

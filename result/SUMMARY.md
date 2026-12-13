@@ -1189,3 +1189,19 @@
 - Evidence: `result/client-side/account.ui.com/traffic/session54-build.txt`,
   `result/server-side/account.ui.com/session54-ledger.md`,
   `result/findings/VULN-20261212-001/`, `result/logs/session54.md`.
+
+## Session 55 additions (2026-12-13T04:15Z, run 49065617179; decision=preserved)
+- Build delta: account.ui.com `index-bUTN-Kxd.js` sha256 `3498a6ab…c24745`
+  unchanged vs S54. www.ui.com served rebuilds `d5cc6df7…`/`456cac42…` (39/40
+  chunks audited): identical API/sink/listener profile, static `__html` args,
+  no new dynamic route; `?link=` allowlist safe (https + exact dl.ubnt.com/
+  dl.ui.com/fw-download.ubnt.com).
+- Closed the S54 rate-limited mass-assignment gap with test-owned Account B:
+  `default_mfa`/`default_address` foreign references -> `400 Invalid pk object
+  does not exist`; ownership-scoped, re-read unchanged. **Not Vulnerable.**
+- CORS precision: `create-credentials` strict allowlist (evil.com/null get a
+  non-matching regex ACAO; only same-site `*.ui.com` reflected); `UBIC_AUTH`
+  verified `SameSite=lax` so cross-site fetch omits it. Existing CORS observation
+  remains Unresolved by design (needs attacker JS on a same-site `*.ui.com` origin).
+- No new high-impact finding; `confirmed-vuln.txt` unchanged; no Discord notification.
+- Route ledger unchanged: **72 routes (57 done / 14 blocked / 1 removed)**.
