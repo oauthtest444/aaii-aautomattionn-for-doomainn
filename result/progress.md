@@ -1422,3 +1422,22 @@ No new confirmed high-impact vulnerability. `confirmed-vuln.txt` unchanged.
 - No new confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord
   notification. Route ledger unchanged: **72 routes (57 done / 14 blocked / 1 removed)**.
 - Evidence: `result/server-side/account.ui.com/session56-ledger.md`.
+
+## Session 57 (2026-12-14T13:44Z; continuation, decision=preserved) — no build delta; cache/header checks negative
+- Build delta: **none**. `account.ui.com` `assets/index-bUTN-Kxd.js` sha256
+  `3498a6ab…c24745` (7,219,204 B) identical to S54/S55/S56 (account@7.17.0).
+  `www.ui.com`/`ui.com` `dpl=d5cc6df7…` (same as S55), 40 chunks. `activate.ui.com`
+  unchanged. No new route/endpoint/sink/listener.
+- Fresh Account A email-OTP login (499 -> maildrop OTP 922673 -> `/login/2fa` 200 ->
+  `UBIC_AUTH`); `/user/self` 200. No new response fields.
+- New negative checks (novel): (1) www.ui.com unkeyed-header reflection / cache
+  poisoning with 8 headers + unique cache-buster -> 0 reflections, static canonical;
+  (2) web cache deception / shared-cache of authenticated responses -> account HTML
+  `max-age=0`, `/account.css` 403, sso JSON `private/no-cache`, account.svc authed
+  response not served unauthenticated (401); (3) 105 bundle `/api` literals cross-checked
+  vs inventory -> all in-scope literals already tested, remainder out-of-scope/blocked;
+  (4) verification-email link/host poisoning -> email is a server-generated code, no link/host influence.
+- Route ledger unchanged: **72 routes (57 done / 14 blocked / 1 removed)**. No new
+  confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord notification.
+- Evidence: `result/server-side/account.ui.com/traffic/session57-checks.txt`,
+  `result/server-side/account.ui.com/session57-ledger.md`.

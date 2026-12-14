@@ -1201,3 +1201,33 @@ target: ui.com; model: deepseek-v4.1-flash-free; cwd: /home/runner/work/aaii-aau
 - Stale "not tested" inventory rows closed with prior negative results (S10/S19/S33).
 - No confirmed high-impact finding; confirmed-vuln.txt unchanged; no Discord notification.
 - Ledger: 72 routes (57 done / 14 blocked / 1 removed). Evidence under result/.../session56-*.
+
+## Session 57 — 2026-12-14T13:43Z (continuation, schedule run 49300110869, decision=preserved)
+- Start: 2026-12-14T13:44:04Z UTC.
+- Agent/model: opencode 1.19.6 / opencode/deepseek-v4.1-flash-free.
+- Tools: curl 8.18.0, git, node v22.23.5, npx, python3, opencode; Chrome 159 headless via
+  chrome-devtools MCP at http://127.0.0.1:9222 (list_pages OK; about:blank).
+- Resume state: target_hash 3353d9c6… unchanged (`decision=preserved`); 56 prior sessions.
+- Read skills/AGENT.md, client-side-skill.md, server-side-skill.md in full; both skills' workflows applied.
+- Build delta: NONE.
+  - account.ui.com assets/index-bUTN-Kxd.js sha256 3498a6ab…c24745 (7,219,204 B) = S54/S55/S56.
+  - www.ui.com / ui.com dpl=d5cc6df7… (S55 curl-edge value), 40 chunks, 374,396 B.
+  - activate.ui.com unchanged (S3 SPA).
+- Auth re-verified: Account A email-OTP login (password -> 499 -> maildrop OTP 922673 ->
+  /login/2fa 200 -> UBIC_AUTH); /user/self 200. L2 session.
+- New negative checks (novel, not previously in ledger):
+  1) www.ui.com unkeyed-header reflection / cache poisoning (8 headers, unique cache-buster)
+     -> 0 reflections, static canonical/og:url. Not Vulnerable.
+  2) Web cache deception / shared-cache of authenticated responses (account.ui.com HTML
+     max-age=0; /account.css 403; sso JSON private/no-cache; account.svc authed response
+     not served unauthenticated -> 401). Not Vulnerable.
+  3) Endpoint coverage cross-check of all 105 bundle `/api` literals vs inventory; every
+     in-scope literal already tested; remainder out-of-scope/blocked. No new in-scope endpoint.
+  4) Verification-email link/host poisoning: email/verify/send with X-Forwarded-Host ->
+     delivered message is a server-generated 6-digit code (no link), hardcoded hosts; not vulnerable.
+     A email unchanged after test.
+- Outcome: no new confirmed high-impact finding. result/confirmed-vuln.txt unchanged (empty).
+  No Discord notification (operator note requires a confirmed vuln; none met AGENTS.md §9).
+- Route ledger unchanged: 72 routes (57 done / 14 blocked / 1 removed).
+- Evidence: result/server-side/account.ui.com/traffic/session57-checks.txt;
+  result/server-side/account.ui.com/session57-ledger.md.

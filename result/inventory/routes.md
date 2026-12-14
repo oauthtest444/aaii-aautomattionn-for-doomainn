@@ -143,3 +143,9 @@ Discovered from route config in `assets/index-BAUIMHQa.js`.
 - Ledger unchanged: **72 routes (57 done / 14 blocked / 1 removed)**. Only `U3
   /create-cloud-console` remains "pending" and is intentionally not exercised
   (would provision real cloud infrastructure).
+
+## Session 57 note (2026-12-14)
+- No build delta; route ledger unchanged at **72 routes (57 done / 14 blocked / 1 removed)**.
+- New negative checks only (no route changes): www.ui.com unkeyed-header reflection/cache
+  poisoning (0 hits) and web cache deception/shared-cache of authenticated responses
+  (no leak). See `result/server-side/account.ui.com/session57-ledger.md`.

@@ -1,0 +1,66 @@
+# Session 57 — bounded checks (2026-12-14T13:44Z onward)
+
+## Build fingerprint (no delta)
+- account.ui.com login -> assets/index-bUTN-Kxd.js
+  sha256 3498a6abe739fa650d429e9a4fe1c6157884ce7af361eaa9c1a80dd685c24745
+  bytes 7,219,204  (identical to Sessions 54/55/56, account@7.17.0)
+- www.ui.com / ui.com -> dpl=d5cc6df7ff8b1e495531d0e542f6d6fef51d20d9 (same as S55 curl edge)
+  40 /_next/static/chunks scripts; content-length 374396
+- activate.ui.com -> 200, S3 SPA (unchanged)
+
+## Auth re-verified (Account A, test-owned creds from creds/test-account.txt)
+- POST https://sso.ui.com/api/sso/v1/login
+  mobile-Safari UA, {"user":"tan.tiger5564@maildrop.cc","password":<test>, "remember_me":true}
+  -> HTTP 499 {"required":"2fa", authenticators:[backup_code, email active]}
+  Set-Cookie: UBIC_2FA (HttpOnly, .ui.com)
+- OTP read from Maildrop GraphQL (api.maildrop.cc/graphql), token 922673
+- POST /api/sso/v1/login/2fa {"token":"922673"} -> HTTP 200; UBIC_AUTH issued
+- GET /api/sso/v1/user/self?settings=true -> HTTP 200
+  uuid d8946fad-2b8e-4cf0-82c5-5d955b57b829, username testttt12, twofa_enabled true,
+  passwordless_enabled true. No new response field vs S54/S55/S56.
+
+## New check 1 — unkeyed-header reflection / cache poisoning on www.ui.com (NOT vulnerable)
+Unique cache-buster query `?cb<timestamp>` on https://www.ui.com/ per header:
+  X-Forwarded-Host    -> 200, marker hits 0
+  X-Forwarded-Server  -> 200, marker hits 0
+  X-Host              -> 200, marker hits 0
+  X-Forwarded-Scheme  -> 200, marker hits 0
+  X-Original-URL      -> 200, marker hits 0
+  X-Rewrite-URL       -> 200, marker hits 0
+  X-Forwarded-Prefix  -> 200, marker hits 0
+  Forwarded: host=... -> 200, marker hits 0
+Static canonical/og:url stay https://ui.com/. No reflection, no cache-poison primitive.
+
+## New check 2 — web cache deception / shared-cache of authenticated responses (NOT vulnerable)
+- https://account.ui.com/            -> 200 text/html; cache-control: max-age=0 (browser only)
+- https://account.ui.com/account     -> 200 text/html; cache-control: max-age=0
+- https://account.ui.com/account.css -> 403 application/xml (CF error; no HTML served)
+- https://sso.ui.com/api/sso/v1/user/self
+    -> 200 application/json; pragma: no-cache; cache-control: private, max-age=0, no-cache; vary: origin
+- https://account.svc.ui.com/zendesk/tickets
+    authed twice -> 200 {"tickets":[],"totalTickets":0}
+    unauthenticated same URL -> 401 {"code":"UNAUTHORIZED"} (not served from cached authenticated response)
+No deception/leak path found.
+
+## Endpoint coverage cross-check
+Parsed the account SPA bundle config object and all 105 `/api` literals; mapped each to its
+base host. Every in-scope literal (sso.ui.com / sso.ubnt.com prod base, account.svc.ui.com,
+cloudaccess.svc.ui.com) is already present in result/inventory/endpoints.md. Remaining
+literals belong to out-of-scope bases (fabric.svc, billing.svc, enterprise.svc, ues.svc,
+umr.svc, cap.svc, storage.svc, ips.svc, e5g/u5g-api.svc, lte-api.svc, trunking.svc, ecomm.svc)
+or blocked flows (no MSP membership, no billing customer, CAPTCHA). No new in-scope endpoint.
+
+## Outcome
+No new confirmed high-impact finding. result/confirmed-vuln.txt unchanged (empty).
+No Discord notification (operator note requires a confirmed vuln; none met AGENTS.md §9).
+
+## New check 3 — verification-email link/host poisoning (NOT vulnerable)
+- POST https://sso.ui.com/api/sso/v1/user/self/email/verify/send (A at L2)
+  {"email":"s57probe@maildrop.cc"} with header `X-Forwarded-Host: s57host.example`
+  -> HTTP 204; email delivered to test-owned maildrop inbox (subject "Account: Verify new email").
+- The email body contains a server-generated 6-digit verification CODE (697096),
+  NOT a verification link. `s57host` marker absent; asset/host URLs hardcoded to
+  sso.ui.com / account.ui.com. No Host/X-Forwarded-Host influence, no token-in-URL
+  referrer leak, no open-redirect link to poison.
+- Post-test GET /user/self -> email still tan.tiger5564@maildrop.cc (A intact; email
+  change not applied; pending code left to expire).

@@ -663,6 +663,22 @@
       "status": "unresolved",
       "evidence": "result/findings/VULN-20261210-001/",
       "notes": "Session 52: cookie attached to status.ui.com (AtlassianEdge) via credentials:'include'; token replays off-browser to sso /user/self (200). Excluded from confirmed-vuln.txt (not XSS/CSTI/IDOR/BAC/open-redirect; no external ATO proof)."
+    },
+    {
+      "source": "unkeyed HTTP request headers (X-Forwarded-Host, X-Forwarded-Server, X-Host, X-Forwarded-Scheme, X-Original-URL, X-Rewrite-URL, X-Forwarded-Prefix, Forwarded)",
+      "sink": "www.ui.com HTML body (canonical/og:url, absolute URLs)",
+      "file": "https://www.ui.com/?cb<ts>",
+      "status": "not-vulnerable",
+      "evidence": "result/server-side/account.ui.com/traffic/session57-checks.txt",
+      "notes": "Session 57: 8 headers, unique cache-buster; 0 marker reflections; canonical/og:url static https://ui.com/. No cache poisoning."
+    },
+    {
+      "source": "authenticated request URLs with cacheable/static-looking paths",
+      "sink": "shared cache (CloudFront) of authenticated HTML/JSON",
+      "file": "account.ui.com/account(.css), sso.ui.com/api/sso/v1/user/self, account.svc.ui.com/zendesk/tickets",
+      "status": "not-vulnerable",
+      "evidence": "result/server-side/account.ui.com/traffic/session57-checks.txt",
+      "notes": "Session 57: account HTML max-age=0; /account.css 403; sso JSON private/no-cache; account.svc authed response not served unauthenticated (401). No web cache deception."
     }
   ],
   "endpoints": [
@@ -1669,5 +1685,5 @@
       "notes": "Session 43: Zod-validated payloads (subscribe.cyber-secure.open etc.); builds internal route via URLSearchParams; no HTML sink. Requires attacker-controlled allowed origin (none found)."
     }
   ],
-  "last_session": "Session 56 (2026-12-13T21:16Z): no build delta (account index-bUTN-Kxd.js sha256 3498a6ab\u2026 identical S54/S55; www dpl=456cac42\u2026); fresh A OTP login; stale not-tested inventory rows annotated with S10/S19/S33 negatives; no new route/endpoint/sink; no confirmed high-impact vuln; confirmed-vuln.txt unchanged"
+  "last_session": "Session 57 (2026-12-14T13:44Z): no build delta (account index-bUTN-Kxd.js sha256 3498a6ab\u2026 identical S54/S55/S56; www dpl=d5cc6df7\u2026 same S55); fresh A OTP login; new negative checks: www unkeyed-header reflection/cache poisoning (0 hits), web cache deception/shared-cache auth (no leak), 105 bundle /api literals cross-checked (no new in-scope endpoint); no confirmed high-impact vuln; confirmed-vuln.txt unchanged"
 }

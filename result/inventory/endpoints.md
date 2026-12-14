@@ -284,3 +284,12 @@ All requests used test accounts A/B. Cookies: `UBIC_AUTH` (HttpOnly, `.ui.com`, 
 |--------|------|------|------|--------|----------------|
 | POST/DELETE/OPTIONS | /api/sso/v1/user/self/token/setup | sso.ui.com | A | 404/400 | OPTIONS 200; GET 405; unauth 401; `{}` -> 400 `token` required; strict string validation (bool/array/object 400, empty 400); arbitrary numeric/string/UUID token -> 404 (no oracle, no session). No auth bypass/IDOR/mass assignment. Real device token unavailable -> ownership/replay Unresolved. |
 | POST/OPTIONS | /api/sso/v1/user/self/token/login | sso.ui.com | A | 404/400 | OPTIONS 200; GET 405; unauth 401; `{}` -> 400 `token` required; arbitrary token -> 404; same validation behavior. Not Vulnerable; real token Unresolved. |
+
+## Session 57 note (2026-12-14)
+- Bundle `/api` literal coverage re-checked (105 literals) against this inventory: every
+  in-scope literal (sso.ui.com/sso.ubnt.com prod base, account.svc.ui.com,
+  cloudaccess.svc.ui.com) is already listed/tested. Remaining literals map to out-of-scope
+  bases (billing/fabric/enterprise/ues/umr/cap/storage/ips/u5g/lte/trunking/ecomm `.svc`)
+  or blocked flows. No new in-scope endpoint.
+- Cache/header checks were negative: `sso.ui.com` self JSON is `private, no-cache`;
+  `account.svc.ui.com/zendesk/tickets` returns 401 unauthenticated (no shared-cache leak).

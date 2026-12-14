@@ -1223,3 +1223,26 @@
 - Evidence: `result/client-side/account.ui.com/traffic/session56-build.txt`,
   `result/server-side/account.ui.com/traffic/session56-auth-probe.txt`,
   `result/server-side/account.ui.com/session56-ledger.md`.
+
+## Session 57 additions (2026-12-14T13:44Z; continuation, decision=preserved)
+- **No build delta.** `account.ui.com` `assets/index-bUTN-Kxd.js` sha256
+  `3498a6ab…c24745` (7,219,204 B) byte-identical to S54/S55/S56 (account@7.17.0);
+  `www.ui.com`/`ui.com` `dpl=d5cc6df7…` (same as S55); `activate.ui.com` unchanged.
+  No new route, endpoint, sink, or listener.
+- Fresh Account A email-OTP login re-verified (499 -> maildrop OTP -> `/login/2fa` 200 ->
+  `UBIC_AUTH`); `/user/self` 200. No new response fields.
+- **New negative checks:** (1) www.ui.com unkeyed-header reflection / web cache poisoning
+  (8 headers, unique cache-buster) -> 0 reflections, static `canonical`/`og:url`;
+  (2) web cache deception / shared-cache of authenticated responses -> account HTML
+  `cache-control: max-age=0`, `/account.css` 403, sso JSON `private/no-cache`,
+  account.svc authenticated response not served unauthenticated (401); (3) all 105 bundle
+  `/api` literals cross-checked against the endpoint inventory — every in-scope literal is
+  already tested, remainder is out-of-scope (billing/fabric/other `*.svc`) or blocked
+  (MSP membership, billing customer, CAPTCHA); (4) verification-email link/host poisoning ->
+  delivered message uses a server-generated 6-digit code (no link) with hardcoded hosts;
+  `X-Forwarded-Host` had no effect and the account email was unchanged.
+- No new confirmed high-impact finding; `result/confirmed-vuln.txt` remains empty; no
+  Discord notification (notification bar not met). Route ledger unchanged:
+  **72 routes (57 done / 14 blocked / 1 removed)**.
+- Evidence: `result/server-side/account.ui.com/traffic/session57-checks.txt`,
+  `result/server-side/account.ui.com/session57-ledger.md`, `result/logs/session.md`.
