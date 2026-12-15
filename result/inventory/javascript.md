@@ -82,3 +82,9 @@
 |-----|---------|-------|
 | https://account.ui.com/assets/index-Bj_a5ntT.js | 4ae3e72e491df1a812b69501edb2c531fe5b52973f17d3143dc4e58d0313faa4 | identical to S52 (7,185,182 B); no new bundle to audit |
 | https://www.ui.com/ (Next.js/Turbopack) | dpl=bb86664e32dc87f955cfb153ecddd407640ef4b0 | identical to S52; 37 initial chunks; no new chunk bodies |
+
+## Session 58 (2026-12-15) — account.ui.com new build
+| URL | SHA-256 | Notes |
+|-----|---------|-------|
+| https://account.ui.com/assets/index-q8wgwIKJ.js | d3d2ee6de6c0ae60d74353319116454896ccffd5017e2dbb3bebca6a56c57786 | NEW (7,278,462 B) vs S54–S57 index-bUTN-Kxd.js. Routes 42=42, hosts/sinks/listeners identical (dsiHTML 18, innerHTML 23, postMessage 4, message listeners 4). /api literals 106 -> 107; only addition `/api/fabrics/base/msp/v1/idp/permissions/check` (fabric.svc, out of scope). New checkMspIdpPermissions hook + 9 UPPER IdP/license error keys. No new in-scope surface. Evidence: result/client-side/account.ui.com/traffic/session58-build.txt |
+| https://www.ui.com/ / ui.com apex | dpl=d5cc6df7ff8b1e495531d0e542f6d6fef51d20d9 | unchanged (374,396 B) |

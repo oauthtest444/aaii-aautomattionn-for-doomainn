@@ -1,0 +1,42 @@
+# Session 58 — fresh Account A auth + read-only endpoint check (2026-12-15T13:50–13:58Z)
+
+Test account A: tan.tiger5564@maildrop.cc / Acd3423@#345 (public test creds)
+UUID: d8946fad-2b8e-4cf0-82c5-5d955b57b829
+
+## Login flow (curl, mobile Safari UA)
+1. POST https://sso.ui.com/api/sso/v1/login
+   body: {"username":"tan.tiger5564@maildrop.cc","password":"Acd3423@#345","remember_me":true}
+   -> HTTP 499 {"required":"2fa"}; Set-Cookie includes UBIC_2FA (Domain=.ui.com; HttpOnly).
+2. OTP read from Maildrop GraphQL https://api.maildrop.cc/graphql
+   inbox(mailbox:"tan.tiger5564") -> message id l79ppkkw6l (subject "Account: Your verification code")
+   -> code 872667.
+3. POST https://sso.ui.com/api/sso/v1/login/2fa  body: {"token":"872667"}
+   -> HTTP 200; sets UBIC_AUTH (Domain=.ui.com; HttpOnly; Secure; SameSite=lax). Cookie jar /tmp/s58/cj.txt.
+
+## Read-only authenticated checks (no new fields vs S57)
+- GET /api/sso/v1/user/self?settings=true&include=tenant -> 200
+  keys include: organization:null, tenant:[], carrier_fabric:{enabled:false,active_fabric_id:null},
+  passwordless_enabled:true, twofa_enabled:true, is_mfa_email_reset_opt_out:false.
+- GET /api/sso/v1/user/self/settings -> 200
+  {"theme":"dark","newsletter":{"announcements":true,"unifi":true,"uisp":true},
+   "carrier_fabric":{"enabled":false,"active_fabric_id":null}, ...}
+- GET /api/sso/v1/user/self/mfa -> 200 (backup_code + email authenticator ids)
+- GET /api/sso/v1/user/self/roles -> 200 ["Beta - EdgeRouter","Beta - airCRM","Beta - airFiber",
+  "Beta - mFi","Beta Testers","Beta-RocketAC"]
+- GET /api/sso/v1/user/self/addresses -> 200
+- GET /api/sso/v1/account-chooser -> 200
+- No new response fields compared with Session 57.
+
+## Browser check (Chrome DevTools MCP after email-OTP login)
+- /account rendered (dark theme, account fields prefilled for test account A).
+- New build assets/index-q8wgwIKJ.js loaded HTTP 200.
+- Managed Service Provider (MSP) section shown: "Create an MSP Account..." form.
+- GET https://fabric.svc.ui.com/api/fabrics/base/msp/v1/msp -> 403
+  (out-of-scope host; account A has no MSP membership; not pursued).
+
+## New bundle API literal
+- Added: /api/fabrics/base/msp/v1/idp/permissions/check on fabric.svc.ui.com — out of scope;
+  not requested. Client hook checkMspIdpPermissions/idpPermissionsCheck present only in new bundle.
+
+Outcome: unauthenticated browser/API testing only against approved scopes; no writes on fabric,
+billing, enterprise, or other out-of-scope hosts.

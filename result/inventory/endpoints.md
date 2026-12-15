@@ -293,3 +293,12 @@ All requests used test accounts A/B. Cookies: `UBIC_AUTH` (HttpOnly, `.ui.com`, 
   or blocked flows. No new in-scope endpoint.
 - Cache/header checks were negative: `sso.ui.com` self JSON is `private, no-cache`;
   `account.svc.ui.com/zendesk/tickets` returns 401 unauthenticated (no shared-cache leak).
+
+## Session 58 note (2026-12-15)
+- New account bundle adds one `/api` literal:
+  `/api/fabrics/base/msp/v1/idp/permissions/check` on `fabric.svc.ui.com` (out of scope;
+  requires MSP/organization context; not requested). Client hook `checkMspIdpPermissions`.
+- All prior in-scope endpoints unchanged; fresh Account A `/user/self`, `/settings`, `/mfa`,
+  `/roles`, `/addresses`, `/account-chooser` returned the same field sets as S57.
+- Browser `/account` shows Managed Service Provider creation UI; observed
+  `GET fabric.svc.ui.com/api/fabrics/base/msp/v1/msp` -> 403 (out-of-scope host; no testing).

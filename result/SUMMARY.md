@@ -1246,3 +1246,24 @@
   **72 routes (57 done / 14 blocked / 1 removed)**.
 - Evidence: `result/server-side/account.ui.com/traffic/session57-checks.txt`,
   `result/server-side/account.ui.com/session57-ledger.md`, `result/logs/session.md`.
+
+## Session 58 additions (2026-12-15T13:50Z; continuation, decision=preserved)
+- **account.ui.com new build:** `assets/index-q8wgwIKJ.js` sha256
+  `d3d2ee6de6c0ae60d74353319116454896ccffd5017e2dbb3bebca6a56c57786` (7,278,462 B).
+  Diff vs S54–S57 `assets/index-bUTN-Kxd.js`: routes 42=42, hosts identical, sinks
+  dangerouslySetInnerHTML 18 / innerHTML 23 / postMessage 4 / eval 0 / message listeners 4
+  unchanged. `/api` literals 106 -> 107; only addition
+  `/api/fabrics/base/msp/v1/idp/permissions/check` on out-of-scope `fabric.svc.ui.com`
+  (`checkMspIdpPermissions` hook). 9 new UPPER IdP/license i18n error keys. MSP/IdP UI
+  already existed in old bundle. `www.ui.com`/`ui.com` `dpl=d5cc6df7…` unchanged;
+  `activate.ui.com` unchanged.
+- Fresh Account A email-OTP login via curl and browser MCP; `/user/self` etc. 200 with no
+  new response fields. Browser `/account` renders Managed Service Provider creation section;
+  `fabric.svc.ui.com/.../msp` -> 403 (out of scope, no MSP membership for test account).
+- Static review of new MSP IdP listener/setup-result/consent popup and `/payments/3ds`
+  redirect: origin checks/allowlists intact; no confirmed vuln. Route ledger unchanged:
+  **72 routes (57 done / 14 blocked / 1 removed)**. `confirmed-vuln.txt` unchanged (empty);
+  no Discord notification.
+- Evidence: `result/client-side/account.ui.com/traffic/session58-build.txt`,
+  `result/server-side/account.ui.com/traffic/session58-auth.txt`,
+  `result/server-side/account.ui.com/session58-ledger.md`, `result/logs/session.md`.

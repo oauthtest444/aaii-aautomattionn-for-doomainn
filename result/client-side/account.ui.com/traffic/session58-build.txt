@@ -1,0 +1,62 @@
+Session 58 build-delta audit — 2026-12-15T13:50–13:58Z UTC
+Target scope: ui.com (account.ui.com; www.ui.com/ui.com/activate spot-checks)
+
+## account.ui.com — NEW BUILD
+prev bundle : assets/index-bUTN-Kxd.js   sha256 3498a6abe739fa650d429e9a4fe1c6157884ce7af361eaa9c1a80dd685c24745  7,219,204 B (S54-S57)
+new  bundle : assets/index-q8wgwIKJ.js   sha256 d3d2ee6de6c0ae60d74353319116454896ccffd5017e2dbb3bebca6a56c57786  7,278,462 B
+Downloaded via curl; browser login page loaded the same new bundle URL (network reqid=5, HTTP 200).
+
+Diff (old -> new):
+- path: literals: 42 unique routes in both (49 raw matches). ROUTES IDENTICAL to inventory.
+- /api path literals: 106 -> 107. Only addition:
+  /api/fabrics/base/msp/v1/idp/permissions/check  (fabric.svc.ui.com, out of scope).
+- Absolute ui.com/ubnt.com/uisp.com hosts: IDENTICAL.
+- Sinks: dangerouslySetInnerHTML 18 / .innerHTML 23 / postMessage( 4 / eval( 0 / new Function 0 in both.
+- addEventListener('message'): 4 in both.
+- Added UPPER identifiers/i18n keys (9):
+  INVALID_LICENSE_CODE_WITH_MODEL, INVALID_LICENSE_CODE_WITH_REGION,
+  PROFILE_ORGANIZATION_IDP_ENTRA_PERMISSION_MISSING,
+  PROFILE_ORGANIZATION_IDP_ERROR_APPLICATION_NOT_FOUND,
+  PROFILE_ORGANIZATION_IDP_ERROR_INVALID_SECRET,
+  PROFILE_ORGANIZATION_IDP_ERROR_SECRET_EXPIRED,
+  PROFILE_ORGANIZATION_IDP_ERROR_TENANT_NOT_FOUND,
+  SUBSCRIBE_SITE_SUPPORT_LICENSE_CODE_INVALID_MODEL,
+  SUBSCRIBE_SITE_SUPPORT_LICENSE_CODE_INVALID_REGION.
+- New client hook/function: checkMspIdpPermissions / idpPermissionsCheck (0 occurrences in
+  old bundle). Calls only the new out-of-scope fabric.svc permissions-check endpoint.
+- Pre-existing MSP/IdP feature strings (`Create an MSP Account to centrally manage`,
+  `PROFILE_ORGANIZATION_IDP_TITLE` 48x in both) were already present in old bundle.
+
+Static review observations (not confirmed vulnerabilities):
+- MSP IdP setup listener `_ut`: validates `r.origin === window.location.origin` and
+  `r.data?.type === 'msp-idp-setup-result'`. Not Vulnerable.
+- `/msp/idp/setup-result` component `oEt`: reads status/idpId/message query params and posts
+  to `window.opener` with `targetOrigin: window.location.origin`; fallback
+  `window.location.replace('/#profile')`. Unauthenticated navigation to
+  /msp/idp/setup-result?status=success&idpId=s58&message=S58_TEST_123 was redirected to
+  /login?innerRedirect=%2Faccount (no reflection of marker).
+- `openConsentPopup`: window.open(e,'msp-idp-consent',...) and r.current.location.href=e
+  where e comes from out-of-scope fabric.svc API response (nextStep.url/googleAuthUrl);
+  requires MSP org; no attacker-controlled source identified.
+- `/payments/3ds` redirect helper `sEt=e=>setTimeout(()=>window.location.href=e,2e3)`;
+  `return_url` validated by `RP(t)` (last 2 hostname labels in ubnt.com/ui.com/uisp.com,
+  http/https); triggered only after billing API success; route blocked (no billing customer).
+
+## www.ui.com / ui.com / activate.ui.com — unchanged
+- www.ui.com and ui.com apex: dpl=d5cc6df7ff8b1e495531d0e542f6d6fef51d20d9, 374,396 B.
+- activate.ui.com: assets/index-1CNh1WqS.js, HTTP 200, unchanged.
+
+## Runtime browser check (Chrome DevTools MCP, account.ui.com/login -> /account)
+- Login page rendered form ("Ubiquiti Account", Email or Username, Remember me, Create one).
+- Network: GET /login 200, GET /assets/index-q8wgwIKJ.js 200 (new bundle confirmed live),
+  POST /api/sso/v1/login 499 (2FA), POST /api/sso/v1/login/2fa 200.
+- Authenticated /account rendered Overview/Security/Services/Account tabs and a
+  "Managed Service Provider (MSP)" section: "Create an MSP Account to centrally manage
+  identity, domain control, enforced IdP authentication, and MSP teams" with business-name
+  input; no MSP exists for Account A. GET fabric.svc.ui.com/api/fabrics/base/msp/v1/msp -> 403.
+- No new in-scope endpoint/route/sink/listener; no new vulnerability.
+
+## Conclusion
+account.ui.com version bump adds only out-of-scope fabric.svc MSP IdP permission-check
+client code + i18n strings. No new in-scope attack surface. No rerun of previously
+tested flows beyond the build-delta and auth/runtime check.

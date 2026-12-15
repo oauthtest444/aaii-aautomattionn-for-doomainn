@@ -599,6 +599,12 @@
       "sha256": "per-chunk (session51-screen.txt)",
       "tested": true,
       "note": "Session 51 new www deploy: dsiHTML 28, innerHTML 7, eval/Function/doc.write/insertAdj/srcdoc/outerHTML 0; only framework/static-i18n HTML sinks; createServerReference is React runtime def only; app API literals /api/geo-ip,/api/geoip(404),/api/sso/v1/user/self"
+    },
+    {
+      "url": "https://account.ui.com/assets/index-q8wgwIKJ.js",
+      "sha256": "d3d2ee6de6c0ae60d74353319116454896ccffd5017e2dbb3bebca6a56c57786",
+      "tested": true,
+      "note": "Session 58 account new build (7,278,462 B vs S54-S57 index-bUTN-Kxd.js): routes 42=42, hosts identical, sink/listener counts identical (dsiHTML 18, innerHTML 23, postMessage 4, message listeners 4, eval 0); /api literals 106 -> 107 with only addition /api/fabrics/base/msp/v1/idp/permissions/check (fabric.svc out of scope); new checkMspIdpPermissions hook + 9 UPPER IdP/license error keys -> no new in-scope surface"
     }
   ],
   "flows": [
@@ -1685,5 +1691,5 @@
       "notes": "Session 43: Zod-validated payloads (subscribe.cyber-secure.open etc.); builds internal route via URLSearchParams; no HTML sink. Requires attacker-controlled allowed origin (none found)."
     }
   ],
-  "last_session": "Session 57 (2026-12-14T13:44Z): no build delta (account index-bUTN-Kxd.js sha256 3498a6ab\u2026 identical S54/S55/S56; www dpl=d5cc6df7\u2026 same S55); fresh A OTP login; new negative checks: www unkeyed-header reflection/cache poisoning (0 hits), web cache deception/shared-cache auth (no leak), 105 bundle /api literals cross-checked (no new in-scope endpoint); no confirmed high-impact vuln; confirmed-vuln.txt unchanged"
+  "last_session": "Session 58 (2026-12-15T13:50Z): account new build index-q8wgwIKJ.js sha256 d3d2ee6d… (7,278,462 B); routes/hosts/sinks/listeners unchanged; /api 106->107 only added out-of-scope fabric /idp/permissions/check; fresh A OTP login (curl+browser) + /user/self etc 200 no new fields; MSP/IdP static checks negative; no confirmed high-impact vuln; confirmed-vuln.txt unchanged"
 }

@@ -1231,3 +1231,33 @@ target: ui.com; model: deepseek-v4.1-flash-free; cwd: /home/runner/work/aaii-aau
 - Route ledger unchanged: 72 routes (57 done / 14 blocked / 1 removed).
 - Evidence: result/server-side/account.ui.com/traffic/session57-checks.txt;
   result/server-side/account.ui.com/session57-ledger.md.
+
+## Session 58 — 2026-12-15T13:50Z (continuation, schedule run 49555252731, decision=preserved)
+- Start: 2026-12-15T13:50:27Z UTC.
+- Agent/model: opencode / opencode/deepseek-v4.1-flash-free.
+- Tools: curl, git, node, npx, python3, opencode; Chrome 159 headless via
+  chrome-devtools MCP at http://127.0.0.1:9222 (list_pages OK; about:blank).
+- Resume state: target_hash 3353d9c6… unchanged (`decision=preserved`); 57 prior sessions.
+- Read skills/AGENT.md, client-side-skill.md, server-side-skill.md in full.
+- Build delta: account.ui.com NEW bundle `assets/index-q8wgwIKJ.js` (prev S54–S57
+  `index-bUTN-Kxd.js`). www.ui.com/ui.com dpl=d5cc6df7… unchanged; activate unchanged.
+  New sha256 d3d2ee6de6c0ae60d74353319116454896ccffd5017e2dbb3bebca6a56c57786 (7,278,462 B).
+  Diff: routes 42=42 identical, hosts identical, sinks dangerouslySetInnerHTML 18 /
+  innerHTML 23 / postMessage 4 / eval 0 / message listeners 4 all identical; /api literals
+  106 -> 107 with only added `/api/fabrics/base/msp/v1/idp/permissions/check` (fabric.svc,
+  out of scope). 9 new UPPER IdP/license error keys + new checkMspIdpPermissions hook.
+- Auth: fresh Account A email-OTP login via curl (499 -> maildrop OTP 872667 -> /login/2fa
+  200 UBIC_AUTH) and via Chrome DevTools MCP browser login; /user/self, /settings, /mfa,
+  /roles, /addresses, /account-chooser all 200 with no new fields vs S57.
+- Browser runtime: /login loaded new bundle HTTP 200; /account rendered MSP creation section
+  ("Create an MSP Account...") and GET fabric.svc msp -> 403. Unauth /msp/idp/setup-result
+  redirects to /login?innerRedirect=%2Faccount (no marker reflection).
+- Static review: MSP IdP listener `_ut` checks exact same-origin + type; setup-result posts
+  to window.opener with targetOrigin window.location.origin; consent popup URL from
+  out-of-scope fabric.svc API and requires MSP org; 3DS return_url allowlisted and route
+  blocked (no billing customer). No confirmed vulnerability.
+- Outcome: no new confirmed high-impact finding; result/confirmed-vuln.txt unchanged (empty);
+  no Discord notification. Route ledger unchanged: 72 routes (57 done / 14 blocked / 1 removed).
+- Evidence: result/client-side/account.ui.com/traffic/session58-build.txt;
+  result/server-side/account.ui.com/traffic/session58-auth.txt;
+  result/server-side/account.ui.com/session58-ledger.md.

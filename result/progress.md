@@ -1441,3 +1441,22 @@ No new confirmed high-impact vulnerability. `confirmed-vuln.txt` unchanged.
   confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord notification.
 - Evidence: `result/server-side/account.ui.com/traffic/session57-checks.txt`,
   `result/server-side/account.ui.com/session57-ledger.md`.
+
+## Session 58 (2026-12-15T13:50Z; continuation, decision=preserved) — new account build (out-of-scope fabric endpoint only)
+- Build delta: `account.ui.com` new `assets/index-q8wgwIKJ.js` sha256
+  `d3d2ee6de6c0ae60d74353319116454896ccffd5017e2dbb3bebca6a56c57786` (7,278,462 B).
+  Routes 42=42, hosts identical, sink/listener counts identical; `/api` literals 106 -> 107
+  only addition `/api/fabrics/base/msp/v1/idp/permissions/check` (fabric.svc, out of scope).
+  New checkMspIdpPermissions hook + 9 UPPER IdP/license error keys. `www.ui.com`/`ui.com`
+  `dpl=d5cc6df7…` unchanged; `activate.ui.com` unchanged.
+- Fresh Account A email-OTP login (curl + browser MCP); `/user/self`, `/settings`, `/mfa`,
+  `/roles`, `/addresses`, `/account-chooser` 200 with no new fields. Browser `/account`
+  shows MSP creation UI; `fabric.svc` msp -> 403 (out of scope).
+- Static review: MSP IdP listener exact-origin+type check; setup-result targetOrigin
+  `window.location.origin`; consent popup URL from out-of-scope API requires MSP org;
+  3DS return_url allowlisted and route blocked. No confirmed vuln.
+- Route ledger unchanged: **72 routes (57 done / 14 blocked / 1 removed)**.
+  `confirmed-vuln.txt` unchanged (empty); no Discord notification.
+- Evidence: `result/client-side/account.ui.com/traffic/session58-build.txt`,
+  `result/server-side/account.ui.com/traffic/session58-auth.txt`,
+  `result/server-side/account.ui.com/session58-ledger.md`.
