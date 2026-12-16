@@ -1286,3 +1286,18 @@ target: ui.com; model: deepseek-v4.1-flash-free; cwd: /home/runner/work/aaii-aau
 - Evidence: session59-www-build.txt, session59-www-chunk-hashes.txt,
   session59-endpoints.txt, session59-ledger.md.
 == session end 2026-12-16T08:40:00Z ==
+
+## Session 60 (2026-12-16T20:58Z; continuation, decision=preserved)
+- Preflight OK: repo root, Chrome DevTools MCP `list_pages` works (about:blank), curl/node/python3/git/jq present.
+- **Build delta (new):** `account.ui.com` new bundle `assets/index-DyXNXtzg.js`
+  sha256 `3609b932cd69fb122ca939fd163d705c5dcea44957adf168fe0bfe6904a481bf`
+  (7,043,461 B) vs S58/S59 `index-q8wgwIKJ.js` `d3d2ee6d…` (7,004,872 B).
+  `www.ui.com` NEW deploy `dpl=14e28755e13bc7084a6570a600b9c496f1fdb121`
+  (previous S59 `e1a190d4…`).
+- Static diff (account bundle): routes only addition `/billing/:orgId` (re-added; was
+  removed S43); `/api` literals 106 -> 107, only addition
+  `/api/v2/organizations/{orgId}/sites` on out-of-scope `enterprise.svc.ui.com`.
+  Sinks/listeners unchanged (dangerouslySetInnerHTML 18, innerHTML 18,
+  postMessage 4, addEventListener('message') 4, eval/Function/write/insertAdjacent 0).
+  Removed host literals: `account.ui.com`, `rma.ui.com` (string cleanup only).
+- Testing this session focuses on the re-added `/billing/:orgId` route + www rebuild.

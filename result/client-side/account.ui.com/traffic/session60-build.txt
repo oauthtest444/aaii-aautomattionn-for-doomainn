@@ -1,0 +1,23 @@
+Session 60 account.ui.com build-delta audit — 2026-12-16T20:59Z UTC
+prev: assets/index-q8wgwIKJ.js sha256 d3d2ee6de6c0ae60d74353319116454896ccffd5017e2dbb3bebca6a56c57786 7,278,462 B (S58/S59)
+new : assets/index-DyXNXtzg.js sha256 3609b932cd69fb122ca939fd163d705c5dcea44957adf168fe0bfe6904a481bf 7,316,816 B (curl body; char len 7,043,461)
+www : dpl=14e28755e13bc7084a6570a600b9c496f1fdb121 (prev e1a190d4…)
+
+Diff (old -> new):
+- Route literals: + /billing/:orgId (re-added; S43 removal reverted). No removals.
+- /api literals: 106 -> 107. Only addition /api/v2/organizations/{orgId}/sites
+  (base https://enterprise.svc.ui.com — out-of-scope component).
+- Sinks unchanged: dangerouslySetInnerHTML 18 / .innerHTML 18 / postMessage( 4 /
+  addEventListener('message') 4 / eval( 0 / new Function 0 / document.write 0 /
+  insertAdjacentHTML 0 / srcdoc 0 / outerHTML 0.
+- URLSearchParams 47 -> 49 (billing org scope query handling).
+- Host literals: removed https://account.ui.com and https://rma.ui.com only.
+
+/billing/:orgId component (c5t -> l5t):
+- reads orgId via useParams (AM), search/state via DM.
+- oB(orgId) looks up org in the cached enterprise.svc organizations list; if missing,
+  refetches. If still missing -> isOrganizationMissing, and component redirects to
+  fixed tR (`/billing`) with preserved search/state via <Navigate replace>.
+- If found and role is owner/authorized -> renders s5t with <uX orgId={e}> provider.
+- orgId is never written to DOM/sink; used only as a query key and in out-of-scope
+  enterprise.svc/billing.svc API paths. No open redirect (pathname fixed).

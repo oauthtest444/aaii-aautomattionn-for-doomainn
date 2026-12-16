@@ -1,0 +1,30 @@
+# Session 60 — www.ui.com rebuild audit (2026-12-16T21:04Z UTC)
+
+Deploy id (HTML): dpl=14e28755e13bc7084a6570a600b9c496f1fdb121
+Previous recorded deploy: dpl=e1a190d4fe1315f82f44254471e293857bbaca2d (S59) -> NEW rebuild.
+Initial HTML chunks: 40/40 HTTP 200 (~3.0 MB).
+
+## Static sink audit (all 40 initial chunks combined)
+dangerouslySetInnerHTML = 28 ; innerHTML = 8 ; insertAdjacentHTML = 0 ;
+document.write = 0 ; srcdoc = 0 ; new Function = 0 ; eval( = 0 ; outerHTML = 0
+postMessage( = 3 ; addEventListener('message') = 2 ; URLSearchParams = 37 ;
+searchParams.get = 2 ; location.search = 1
+=> Same sink profile as prior www builds (React/Next internals + styled-components + static i18n/CMS).
+=> No new eval/Function/document.write/srcdoc/insertAdjacent/outerHTML.
+
+## Source review
+- useSearchParams().get called only for 'appview' (boolean toggle) in app code; other
+  searchParams.get occurrences are Next.js RSC internals.
+- In-scope API literals: /api/geo-ip, /api/sso/v1/user/self only (same as S59).
+- No new dynamic route/endpoint/listener in initial chunks.
+- Host literals same set as S59 incl. out-of-scope refs
+  embed.resolve.ui.com/embed/resolve-public and embed.staging.api.agents.stg.ui.com
+  (observed only, not tested).
+
+## Runtime ?link= check (download-started lazy route, Chrome DevTools MCP)
+Navigated: https://www.ui.com/download/unifi/download-started?link=https%3A%2F%2Fevil.example%2Fs60.zip
+Awaited JS load 8s. Result: 0 anchors pointing at evil.example/s60.zip; 0 evil
+iframes; body text does not contain evil.example.
+=> external ?link is stripped by the allowlist. Not Vulnerable.
+
+Chunk hashes: session60-www-chunk-hashes.txt (40 chunks, all HTTP 200).

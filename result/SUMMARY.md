@@ -1292,3 +1292,28 @@
   `session59-www-chunk-hashes.txt`,
   `result/server-side/account.ui.com/traffic/session59-endpoints.txt`,
   `result/server-side/account.ui.com/session59-ledger.md`.
+
+## Session 60 additions (2026-12-16T20:58Z; continuation, decision=preserved)
+- **Build delta:** `account.ui.com` new bundle `assets/index-DyXNXtzg.js`
+  sha256 `3609b932cd69fb122ca939fd163d705c5dcea44957adf168fe0bfe6904a481bf`
+  (7,316,816 B) vs S58/S59 `index-q8wgwIKJ.js` `d3d2ee6d…`. Only route change:
+  re-added `/billing/:orgId` (was removed S43); `/api` literals 106 -> 107 only
+  + `/api/v2/organizations/{orgId}/sites` on out-of-scope `enterprise.svc.ui.com`.
+  Sinks/listeners unchanged (dsiHTML 18, innerHTML 18, postMessage 4, message
+  listeners 4, eval/Function/write/insertAdjacent 0).
+- `www.ui.com` **new deploy** `dpl=14e28755e13bc7084a6570a600b9c496f1fdb121`
+  (prev e1a190d4…): 40/40 initial chunks 200; rebuild only (dsiHTML 28, innerHTML 8,
+  others 0; app query param `appview` only; runtime `?link=evil.example` stripped).
+- Fresh Account A email-OTP login (curl + browser MCP); `/user/self` 200.
+- **`/billing/:orgId` tested:** authenticated `/billing/S60TESTORG` -> fixed client
+  redirect to `/billing`, marker not in DOM, no sink/open redirect. App-initiated
+  org requests to out-of-scope `billing/enterprise/storage .svc.ui.com` observed
+  only (400/422 for arbitrary orgId); test account has no org, so server-side
+  out-of-scope/unresolved.
+- No new confirmed high-impact finding; `result/confirmed-vuln.txt` unchanged; no
+  Discord notification. Route ledger updated: **72 routes = 58 done / 14 blocked /
+  0 removed**.
+- Evidence: `result/client-side/account.ui.com/traffic/session60-build.txt`,
+  `result/client-side/www.ui.com/traffic/session60-www-build.txt`,
+  `session60-www-chunk-hashes.txt`, `result/server-side/account.ui.com/session60-ledger.md`,
+  `result/logs/session.md`.

@@ -101,9 +101,9 @@
     },
     {
       "url": "https://account.ui.com/billing/:orgId",
-      "status": "removed",
+      "status": "done",
       "javascript": [],
-      "notes": "Session 12: no organization membership/billing org on test account; Session 43: route literal removed from bundle index-D2KefnwA.js (39 routes vs S42 40). No server test."
+      "notes": "Session 60: route re-added in bundle index-DyXNXtzg.js (was removed S43). Client-side done: arbitrary orgId -> fixed redirect to /billing, no reflection/sink/open redirect; orgId only used in out-of-scope billing/enterprise/storage *.svc requests. Server-side Out of Scope/Unresolved (no org on test account; APIs on non-approved *.svc hosts, observed only)."
     },
     {
       "url": "https://account.ui.com/invoices",
@@ -605,6 +605,18 @@
       "sha256": "d3d2ee6de6c0ae60d74353319116454896ccffd5017e2dbb3bebca6a56c57786",
       "tested": true,
       "note": "Session 58 account new build (7,278,462 B vs S54-S57 index-bUTN-Kxd.js): routes 42=42, hosts identical, sink/listener counts identical (dsiHTML 18, innerHTML 23, postMessage 4, message listeners 4, eval 0); /api literals 106 -> 107 with only addition /api/fabrics/base/msp/v1/idp/permissions/check (fabric.svc out of scope); new checkMspIdpPermissions hook + 9 UPPER IdP/license error keys -> no new in-scope surface"
+    },
+    {
+      "url": "https://account.ui.com/assets/index-DyXNXtzg.js",
+      "sha256": "3609b932cd69fb122ca939fd163d705c5dcea44957adf168fe0bfe6904a481bf",
+      "tested": true,
+      "note": "Session 60 account new build (7,316,816 B vs S58/S59 index-q8wgwIKJ.js d3d2ee6d…): route literals +/billing/:orgId (re-added), /api literals 106->107 only +/api/v2/organizations/{orgId}/sites (enterprise.svc out of scope). Sinks/listeners unchanged (dsiHTML 18, innerHTML 18, postMessage 4, message listeners 4, eval/Function/doc.write/insertAdjacent/srcdoc/outerHTML 0). No new in-scope endpoint/sink/listener."
+    },
+    {
+      "url": "https://www.ui.com/_next/static/chunks/* (dpl=14e28755e13bc7084a6570a600b9c496f1fdb121, 40 initial chunks)",
+      "sha256": "per-chunk (session60-www-chunk-hashes.txt)",
+      "tested": true,
+      "note": "Session 60 www new deploy: 40/40 chunks 200; dsiHTML 28, innerHTML 8, eval/Function/doc.write/insertAdjacent/srcdoc/outerHTML 0; app API literals /api/geo-ip,/api/sso/v1/user/self; ?link allowlist strips evil.example at runtime. Rebuild only, no new route/sink."
     }
   ],
   "flows": [
@@ -1647,6 +1659,13 @@
       "url": "https://sso.ui.com/api/sso/v1/user/self (default_address foreign id)",
       "auth": true,
       "observations": "S55: default_address=B user uuid d8946fad-... and random uuid -> 400 Invalid pk object does not exist; unchanged. Complements S25 address BOLA (cross-account address PUT/DELETE 404). Not Vulnerable."
+    },
+    {
+      "method": "GET",
+      "url": "https://enterprise.svc.ui.com/api/v2/organizations/{orgId}/sites",
+      "auth": "A",
+      "observations": "S60: new /api literal in account bundle, on out-of-scope enterprise.svc host; not requested. Observed org-billing calls with URL orgId (billing/storage.svc) 400/422 for arbitrary string; no active testing.",
+      "status": "out-of-scope"
     }
   ],
   "listeners": [
@@ -1691,5 +1710,5 @@
       "notes": "Session 43: Zod-validated payloads (subscribe.cyber-secure.open etc.); builds internal route via URLSearchParams; no HTML sink. Requires attacker-controlled allowed origin (none found)."
     }
   ],
-  "last_session": "Session 59 (2026-12-16T08:27Z): account bundle index-q8wgwIKJ.js d3d2ee6d\u2026 unchanged vs S58; www new deploy dpl=e1a190d4\u2026 (40 chunks, sinks 28/11 unchanged, ?link allowlist intact, runtime evil stripped); new neg: POST /user/{uuid}/roles/beta self-scoped (204 self / 403 foreign / 401 unauth), BOLA query overrides on self activity/sessions/addresses ignored; no confirmed high-impact vuln; confirmed-vuln.txt unchanged"
+  "last_session": "Session 60 (2026-12-16T20:58Z): account new bundle index-DyXNXtzg.js 3609b932… added route /billing/:orgId (re-added) + out-of-scope /api/v2/organizations/{orgId}/sites; /billing/arbitrary -> fixed redirect /billing, no reflection/sink; www new deploy dpl=14e28755… 40 chunks rebuild, ?link evil stripped; no confirmed high-impact vuln; confirmed-vuln.txt unchanged; ledger 72 routes (58 done / 14 blocked / 0 removed)"
 }

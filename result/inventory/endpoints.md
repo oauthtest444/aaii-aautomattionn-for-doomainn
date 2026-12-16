@@ -302,3 +302,10 @@ All requests used test accounts A/B. Cookies: `UBIC_AUTH` (HttpOnly, `.ui.com`, 
   `/roles`, `/addresses`, `/account-chooser` returned the same field sets as S57.
 - Browser `/account` shows Managed Service Provider creation UI; observed
   `GET fabric.svc.ui.com/api/fabrics/base/msp/v1/msp` -> 403 (out-of-scope host; no testing).
+
+## Session 60 additions (new bundle; /billing/:orgId re-added)
+| Method | Path | Host | Auth | Status | Result / notes |
+|--------|------|------|------|--------|----------------|
+| GET | /api/v2/organizations/{orgId}/sites | enterprise.svc.ui.com | A | observed only | New `/api` literal in account bundle `index-DyXNXtzg.js`; out-of-scope `*.svc` host, not requested. |
+| GET | /api/v2/organizations/{orgId}/subscriptions, /invoices/available-years | billing.svc.ui.com | A | observed only (400) | Fired by `/billing/<orgId>` with arbitrary orgId `S60TESTORG` before client redirect; out-of-scope host, no active testing. |
+| GET | /v1/organizations/{orgId}/subscription-availability | storage.svc.ui.com | A | observed only (422) | Same `/billing/<orgId>` arbitrary orgId observation; out-of-scope host. |

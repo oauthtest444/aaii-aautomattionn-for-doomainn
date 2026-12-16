@@ -88,3 +88,9 @@
 |-----|---------|-------|
 | https://account.ui.com/assets/index-q8wgwIKJ.js | d3d2ee6de6c0ae60d74353319116454896ccffd5017e2dbb3bebca6a56c57786 | NEW (7,278,462 B) vs S54–S57 index-bUTN-Kxd.js. Routes 42=42, hosts/sinks/listeners identical (dsiHTML 18, innerHTML 23, postMessage 4, message listeners 4). /api literals 106 -> 107; only addition `/api/fabrics/base/msp/v1/idp/permissions/check` (fabric.svc, out of scope). New checkMspIdpPermissions hook + 9 UPPER IdP/license error keys. No new in-scope surface. Evidence: result/client-side/account.ui.com/traffic/session58-build.txt |
 | https://www.ui.com/ / ui.com apex | dpl=d5cc6df7ff8b1e495531d0e542f6d6fef51d20d9 | unchanged (374,396 B) |
+
+## Session 60 (2026-12-16) — new account build + www rebuild
+| URL | SHA-256 / id | Notes |
+|-----|--------------|-------|
+| https://account.ui.com/assets/index-DyXNXtzg.js | 3609b932cd69fb122ca939fd163d705c5dcea44957adf168fe0bfe6904a481bf | NEW (7,316,816 B) vs S58/S59 index-q8wgwIKJ.js. Route literals + `/billing/:orgId` (re-added); /api 106 -> 107 only + `/api/v2/organizations/{orgId}/sites` (enterprise.svc, out of scope). Sinks/listeners unchanged (dsiHTML 18, innerHTML 18, postMessage 4, message listeners 4, eval/Function/write/insertAdjacent/srcdoc/outerHTML 0). Evidence: result/client-side/account.ui.com/traffic/session60-build.txt |
+| https://www.ui.com/ (Next.js/Turbopack) | dpl=14e28755e13bc7084a6570a600b9c496f1fdb121 | NEW deploy (prev e1a190d4…); 40/40 initial chunks 200; dsiHTML 28 / innerHTML 8 / others 0; only app query param `appview`; `?link=` evil stripped at runtime. Rebuild only. Evidence: result/client-side/www.ui.com/traffic/session60-www-build.txt |

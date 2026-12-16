@@ -20,7 +20,7 @@ Discovered from route config in `assets/index-BAUIMHQa.js`.
 | 14 | /security | yes | done | MFA/sessions/devices/addresses; IDOR protected |
 | 15 | /security/suspicious/confirm | yes | blocked | inspect/confirm need emailed confirm_token |
 | 16 | /billing | yes | blocked | L2 UI loads; billing.svc 404 Customer not found; billing.svc outside approved scope |
-| 17 | /billing/:orgId | yes | removed | S43: route literal removed from bundle `index-D2KefnwA.js` (39 routes vs S42 40); no server test |
+| 17 | /billing/:orgId | yes | done | S60: route re-added in `index-DyXNXtzg.js`; arbitrary orgId -> fixed redirect `/billing`, no reflection/sink/open redirect; org APIs on out-of-scope billing/enterprise/storage *.svc observed only |
 | 18 | /invoices | yes | done | L2: redirects to /billing (empty) |
 | 19 | /invoices/:invoiceId | yes | blocked | no invoice ids (no billing customer) |
 | 20 | /payments | yes | done | L2: redirects to /billing; no payment methods |
@@ -159,3 +159,14 @@ Discovered from route config in `assets/index-BAUIMHQa.js`.
   server-scoped (204 self / 403 foreign uuid / 401 unauth); BOLA query overrides on
   `/user/self/{activity,sessions,addresses}` ignored. See
   `result/server-side/account.ui.com/session59-ledger.md`.
+
+
+## Session 60 note (2026-12-16)
+- `account.ui.com` new bundle `index-DyXNXtzg.js` (`3609b932…`): only route change is
+  re-added `/billing/:orgId` (S43 removal reverted). Tested authenticated Account A:
+  `/billing/S60TESTORG` -> fixed client redirect to `/billing`, no marker reflection
+  in DOM. Server-side org APIs are on non-approved `billing.svc`/`enterprise.svc`/
+  `storage.svc` hosts (out of scope, observed only); no org on test account.
+- `www.ui.com` new deploy `dpl=14e28755…` (40 chunks): rebuild only; no new route/sink;
+  `?link=` evil URL stripped at runtime.
+- Ledger: **72 routes = 58 done / 14 blocked / 0 removed**.

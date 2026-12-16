@@ -1460,3 +1460,25 @@ No new confirmed high-impact vulnerability. `confirmed-vuln.txt` unchanged.
 - Evidence: `result/client-side/account.ui.com/traffic/session58-build.txt`,
   `result/server-side/account.ui.com/traffic/session58-auth.txt`,
   `result/server-side/account.ui.com/session58-ledger.md`.
+
+## Session 60 (2026-12-16T20:58Z; continuation, decision=preserved) — /billing/:orgId re-added; builds audited
+- Build delta: account.ui.com NEW bundle `assets/index-DyXNXtzg.js` sha256
+  `3609b932cd69fb122ca939fd163d705c5dcea44957adf168fe0bfe6904a481bf` (7,316,816 B);
+  route literals + `/billing/:orgId` (re-added, was removed S43); `/api` literals
+  106->107 only + `/api/v2/organizations/{orgId}/sites` (enterprise.svc, out of scope).
+  Sinks/listeners unchanged. www.ui.com NEW deploy `dpl=14e28755…` (40 chunks, rebuild).
+- Fresh Account A email-OTP login (curl + Chrome MCP); `/user/self` 200.
+- `/billing/:orgId` tested authenticated: `/billing/S60TESTORG` -> client redirect to
+  fixed `/billing`, marker not reflected in DOM, no open redirect. App fired
+  out-of-scope billing/enterprise/storage `.svc` org requests with orgId (400/422 for
+  arbitrary string), observed only. Test account has no org; server-side out of scope.
+- `www.ui.com` rebuild: 40/40 chunks 200; dsiHTML 28 / innerHTML 8 / others 0; only
+  app query param `appview`; runtime `?link=evil.example` stripped. Not Vulnerable.
+- Route ledger: moved `/billing/:orgId` removed -> done (client) / out-of-scope server:
+  **72 routes = 58 done / 14 blocked / 0 removed**.
+- No new confirmed high-impact finding; `confirmed-vuln.txt` unchanged; no Discord
+  notification (operator note requires a confirmed vuln; none met AGENT.md §9).
+- Evidence: `result/client-side/account.ui.com/traffic/session60-build.txt`,
+  `result/client-side/www.ui.com/traffic/session60-www-build.txt`,
+  `result/client-side/www.ui.com/traffic/session60-www-chunk-hashes.txt`,
+  `result/server-side/account.ui.com/session60-ledger.md`, `result/logs/session.md`.
