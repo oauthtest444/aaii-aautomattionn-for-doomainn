@@ -1267,3 +1267,28 @@
 - Evidence: `result/client-side/account.ui.com/traffic/session58-build.txt`,
   `result/server-side/account.ui.com/traffic/session58-auth.txt`,
   `result/server-side/account.ui.com/session58-ledger.md`, `result/logs/session.md`.
+
+## Session 59 additions (2026-12-16T08:27Z; continuation, decision=preserved)
+- **Build delta:** `account.ui.com` `assets/index-q8wgwIKJ.js`
+  sha256 `d3d2ee6d…c57786` (7,278,462 B) — identical to S58; sink/listener counts
+  unchanged (dangerouslySetInnerHTML 18, innerHTML 23, message listeners 4, eval/Function/
+  document.write/srcdoc/insertAdjacentHTML 0). No new surface.
+  `www.ui.com` **new deploy** `dpl=e1a190d4fe1315f82f44254471e293857bbaca2d` (previous
+  `d5cc6df7…`): 40 initial chunks all 200; sink counts identical (dangerouslySetInnerHTML 28,
+  innerHTML 11, others 0); only app query params `appview` and `?link=`; `?link` allowlist
+  (`dl.ubnt.com, dl.ui.com, fw-download.ubnt.com`) intact and runtime `https://evil.example/…`
+  stripped (0 evil anchors/iframes). No new in-scope endpoint/route/listener.
+- Fresh Account A email-OTP login via curl. Note: current `/api/sso/v1/login` accepts `user`
+  (not `username`/`email`, which return `{"user":["This field is required."]}`); 499 -> OTP ->
+  `/login/2fa` 200 `UBIC_AUTH`.
+- **Novel negative checks:** `POST /api/sso/v1/user/{uuid}/roles/beta` (beta-role enroll,
+  mined from `createEarlyAccess` call site) is server-scoped — self uuid -> 204, random/B
+  uuid -> 403 `mismatching UUID`, unauth -> 401, GET 405. BOLA `uuid/user/id/account`
+  query overrides on `/user/self/{activity,sessions,addresses}` are ignored (byte-identical
+  responses; `addresses[].user` stays A). Not Vulnerable.
+- No new confirmed high-impact finding; `result/confirmed-vuln.txt` remains empty; no Discord
+  notification. Route ledger unchanged: **72 routes (57 done / 14 blocked / 1 removed)**.
+- Evidence: `result/client-side/www.ui.com/traffic/session59-www-build.txt`,
+  `session59-www-chunk-hashes.txt`,
+  `result/server-side/account.ui.com/traffic/session59-endpoints.txt`,
+  `result/server-side/account.ui.com/session59-ledger.md`.

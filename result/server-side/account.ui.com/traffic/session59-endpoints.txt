@@ -1,0 +1,25 @@
+# Session 59 — novel sso endpoint checks (2026-12-16T08:3xZ UTC)
+# Account A session (UBIC_AUTH, test-owned). No writes to other accounts; all foreign-uuid writes rejected.
+
+## role beta self vs foreign (POST /api/sso/v1/user/{uuid}/roles/beta, empty body)
+--- POST self A uuid ---
+HTTP 204
+
+--- POST random uuid ---
+HTTP 403
+mismatching UUID
+--- POST Account B uuid (A's session) ---
+HTTP 403
+mismatching UUID
+--- POST self uuid, unauthenticated (no cookie) ---
+HTTP 401
+ is not allowed
+
+## BOLA query/param overrides on self-scoped endpoints (A session, B uuid injected)
+GET user/self/activity : baseline bytes=34020 ; with B uuid override bytes=34020 ; identical=yes
+GET user/self/sessions : baseline bytes=12658 ; with B uuid override bytes=12658 ; identical=yes
+GET user/self/addresses : baseline bytes=522 ; with B uuid override bytes=522 ; identical=yes
+
+## addresses identity check (must remain A even with B uuid param)
+addresses[].user = ['d8946fad-2b8e-4cf0-82c5-5d955b57b829', 'd8946fad-2b8e-4cf0-82c5-5d955b57b829'] (A uuid = d8946fad-2b8e-4cf0-82c5-5d955b57b829)
+=> query override ignored; response remains self-scoped. Not Vulnerable

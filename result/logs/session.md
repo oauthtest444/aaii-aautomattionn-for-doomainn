@@ -1261,3 +1261,28 @@ target: ui.com; model: deepseek-v4.1-flash-free; cwd: /home/runner/work/aaii-aau
 - Evidence: result/client-side/account.ui.com/traffic/session58-build.txt;
   result/server-side/account.ui.com/traffic/session58-auth.txt;
   result/server-side/account.ui.com/session58-ledger.md.
+
+## Session 59 — 2026-12-16T08:27Z (continuation, schedule run 49753385771, decision=preserved)
+- Start: 2026-12-16T08:27:58Z UTC. Agent/model: opencode/deepseek-v4.1-flash-free.
+- Env: Linux runner; node v22.23.5; python3; curl; git; Chrome/159.0.8154.107 DevTools at
+  127.0.0.1:9222 (chrome-devtools MCP list_pages OK, about:blank).
+- Resume state: target_hash 3353d9c6… unchanged (`decision=preserved`); 58 prior sessions.
+- Read skills/AGENT.md, client-side-skill.md, server-side-skill.md in full.
+- Prior state: 72 routes (57 done / 14 blocked / 1 removed); confirmed-vuln.txt empty.
+- Plan: build delta check; then pursue genuinely untested in-scope surface only.
+
+### Session 59 outcome (2026-12-16T08:3xZ)
+- Verified MCP + tools; account bundle identical to S58 (d3d2ee6d…, 7,278,462 B; sinks
+  dangerouslySetInnerHTML 18/innerHTML 23/message 4; eval etc 0). www.ui.com NEW deploy
+  dpl=e1a190d4… (40 chunks, all 200; sinks 28/11 unchanged; ?link allowlist intact, runtime
+  evil link stripped). No new in-scope route/endpoint/listener.
+- Fresh Account A email-OTP login via curl (`/api/sso/v1/login` expects `user`, not
+  `username`); 499 -> OTP 306215 -> /login/2fa 200 UBIC_AUTH; /user/self 200.
+- New negatives: POST /user/{uuid}/roles/beta self-scoped (204 self / 403 "mismatching UUID"
+  for random+B uuid / 401 unauth / GET 405); BOLA uuid/user/id/account query overrides on
+  /user/self/{activity,sessions,addresses} ignored (byte-identical; addresses[].user = A).
+- Route ledger unchanged: 72 routes (57 done / 14 blocked / 1 removed). No new high-impact
+  finding; confirmed-vuln.txt empty; no Discord notification.
+- Evidence: session59-www-build.txt, session59-www-chunk-hashes.txt,
+  session59-endpoints.txt, session59-ledger.md.
+== session end 2026-12-16T08:40:00Z ==

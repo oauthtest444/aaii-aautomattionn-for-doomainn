@@ -794,13 +794,13 @@
       "method": "GET",
       "url": "https://sso.ui.com/api/sso/v1/user/self/addresses",
       "auth": true,
-      "observations": "self only; list of addresses"
+      "observations": "self only; ?uuid=B ignored; addresses[].user stays A (S59). Not Vulnerable."
     },
     {
       "method": "GET",
       "url": "https://sso.ui.com/api/sso/v1/user/self/sessions",
       "auth": true,
-      "observations": "self only; session metadata incl. IP/geo"
+      "observations": "self only; ?uuid/user=B override ignored (byte-identical, S59). Not Vulnerable."
     },
     {
       "method": "GET",
@@ -818,7 +818,7 @@
       "method": "GET",
       "url": "https://sso.ui.com/api/sso/v1/user/self/activity",
       "auth": true,
-      "observations": "self only; uuid query ignored"
+      "observations": "self only; ?uuid/user/id/account=B overrides ignored (byte-identical, S59). Not Vulnerable."
     },
     {
       "method": "PUT",
@@ -842,7 +842,7 @@
       "method": "POST",
       "url": "https://sso.ui.com/api/sso/v1/user/{uuid}/roles/beta",
       "auth": true,
-      "observations": "403 \"mismatching UUID\" when path uuid != session user; no IDOR"
+      "observations": "S59 re-verified: POST self uuid -> 204; random/B uuid -> 403 mismatching UUID; unauth -> 401; GET 405. Server binds to session; no IDOR/BAC."
     },
     {
       "method": "POST",
@@ -1691,5 +1691,5 @@
       "notes": "Session 43: Zod-validated payloads (subscribe.cyber-secure.open etc.); builds internal route via URLSearchParams; no HTML sink. Requires attacker-controlled allowed origin (none found)."
     }
   ],
-  "last_session": "Session 58 (2026-12-15T13:50Z): account new build index-q8wgwIKJ.js sha256 d3d2ee6d… (7,278,462 B); routes/hosts/sinks/listeners unchanged; /api 106->107 only added out-of-scope fabric /idp/permissions/check; fresh A OTP login (curl+browser) + /user/self etc 200 no new fields; MSP/IdP static checks negative; no confirmed high-impact vuln; confirmed-vuln.txt unchanged"
+  "last_session": "Session 59 (2026-12-16T08:27Z): account bundle index-q8wgwIKJ.js d3d2ee6d\u2026 unchanged vs S58; www new deploy dpl=e1a190d4\u2026 (40 chunks, sinks 28/11 unchanged, ?link allowlist intact, runtime evil stripped); new neg: POST /user/{uuid}/roles/beta self-scoped (204 self / 403 foreign / 401 unauth), BOLA query overrides on self activity/sessions/addresses ignored; no confirmed high-impact vuln; confirmed-vuln.txt unchanged"
 }

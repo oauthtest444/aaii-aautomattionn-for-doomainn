@@ -149,3 +149,13 @@ Discovered from route config in `assets/index-BAUIMHQa.js`.
 - New negative checks only (no route changes): www.ui.com unkeyed-header reflection/cache
   poisoning (0 hits) and web cache deception/shared-cache of authenticated responses
   (no leak). See `result/server-side/account.ui.com/session57-ledger.md`.
+
+## Session 59 note (2026-12-16)
+- Builds: account.ui.com unchanged (`index-q8wgwIKJ.js` `d3d2ee6d…`); www.ui.com NEW
+  deploy `dpl=e1a190d4…` (40 chunks, sinks 28/11 unchanged, `?link` allowlist intact,
+  runtime evil link stripped). No new route: ledger unchanged **72 routes
+  (57 done / 14 blocked / 1 removed)**.
+- Endpoint-level negatives (no new route): `POST /api/sso/v1/user/{uuid}/roles/beta`
+  server-scoped (204 self / 403 foreign uuid / 401 unauth); BOLA query overrides on
+  `/user/self/{activity,sessions,addresses}` ignored. See
+  `result/server-side/account.ui.com/session59-ledger.md`.

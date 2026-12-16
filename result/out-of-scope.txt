@@ -102,3 +102,11 @@ third-party service.
   to the new endpoint. Browser SPA background call `GET https://fabric.svc.ui.com/api/fabrics/base/msp/v1/msp`
   returned 403 for test Account A (no MSP membership); MSP IdP consent/UI is gated behind
   creating an MSP account. Recorded only, not tested.
+
+### Session 59 — new out-of-scope refs observed in www.ui.com rebuild (NOT tested)
+- `embed.resolve.ui.com/embed/resolve-public` and
+  `embed.staging.api.agents.stg.ui.com/embed/resolve-public` (Ada AI-agent embed) — `*.ui.com`
+  hosts outside the approved component list; observed only.
+- `academy.ui.com`, `experts.ui.com`, `installers.ui.com`, `partner.ui.com`, `ir.ui.com`,
+  `ispdesign.ui.com`, `images.{,dev.,stg.}svc.ui.com`, `*.store.ui.com` — static marketing
+  link literals in the new build; not tested (out of approved components).

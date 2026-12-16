@@ -110,3 +110,13 @@
 - No scope expansion. No out-of-scope host tested. Operator Discord note re-read:
   no confirmed high-impact finding met AGENT.md §9, so no notification was sent and
   `result/confirmed-vuln.txt` remains unchanged.
+
+## Session 59 scope notes (2026-12-16T08:27Z)
+- Re-verified approved components only: `account.ui.com` (unchanged bundle
+  `index-q8wgwIKJ.js` `d3d2ee6d…`), `www.ui.com`/`ui.com` (new deploy `dpl=e1a190d4…`,
+  40 chunks audited, runtime `?link=` safe), plus read-only maildrop OTP for test Account A.
+- No scope expansion. New out-of-scope refs only (`embed.resolve.ui.com`,
+  `embed.staging.api.agents.stg.ui.com` Ada AI embed; `academy/experts/installers/partner/ir`
+  `.ui.com` marketing hosts) were observed, not tested.
+- Operator Discord note re-read: no confirmed high-impact finding met AGENT.md §9, so no
+  notification was sent and `result/confirmed-vuln.txt` remains unchanged.

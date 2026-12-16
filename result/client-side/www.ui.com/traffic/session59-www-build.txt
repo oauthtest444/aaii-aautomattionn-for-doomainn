@@ -1,0 +1,26 @@
+# Session 59 — www.ui.com rebuild audit (2026-12-16T08:30Z UTC)
+
+Deploy id (HTML): dpl=e1a190d4fe1315f82f44254471e293857bbaca2d
+Previous recorded deploy: dpl=d5cc6df7... (S57/S58) -> this is a NEW rebuild.
+Initial HTML chunks: 40 (all HTTP 200; ~3.0 MB).
+account.ui.com bundle: assets/index-q8wgwIKJ.js sha256 d3d2ee6de6c0ae60d74353319116454896ccffd5017e2dbb3bebca6a56c57786 (7,278,462 B) = S58 (unchanged).
+
+## Static sink audit (all 40 initial chunks combined)
+dangerouslySetInnerHTML = 28 ; innerHTML = 11 ; insertAdjacentHTML = 0 ;
+document.write = 0 ; srcdoc = 0 ; new Function = 0 ; eval( = 0 ; outerHTML = 0
+=> Identical sink counts to the S42/S49/S58 www builds (React/Next internals + styled-components + static i18n).
+
+## Source review
+- searchParams.get: 2 occurrences -> Next.js RSC union-query internal + app-level 'appview' boolean toggle (no sink).
+- message listeners: 4 -> scheduler/MessageChannel + axios request-id echo internals; no app data->sink listener.
+- In-scope API literals: none new; remaining literals are static marketing links (help/store/community/account).
+  New out-of-scope refs observed only: embed.resolve.ui.com/embed/resolve-public, embed.staging.api.agents.stg.ui.com (Ada AI embed) — not in approved components; recorded in out-of-scope.
+
+## Runtime ?link= check (download-started lazy route, Chrome DevTools MCP)
+Navigated: https://www.ui.com/download/unifi/download-started?link=https%3A%2F%2Fevil.example%2Fs59.zip
+Result: 0 anchors pointing at evil.example / s59.zip; 0 evil iframes; page body = normal download landing.
+Allowlist in lazy chunk (2d62cco-e5lnv.js) intact: p=["dl.ubnt.com","dl.ui.com","fw-download.ubnt.com"].
+=> external ?link is stripped. Not Vulnerable.
+
+## Chunk hashes
+See session59-www-chunk-hashes.txt (hash, HTTP code, chunk path).
