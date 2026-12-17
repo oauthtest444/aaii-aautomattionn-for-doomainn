@@ -1301,3 +1301,31 @@ target: ui.com; model: deepseek-v4.1-flash-free; cwd: /home/runner/work/aaii-aau
   postMessage 4, addEventListener('message') 4, eval/Function/write/insertAdjacent 0).
   Removed host literals: `account.ui.com`, `rma.ui.com` (string cleanup only).
 - Testing this session focuses on the re-added `/billing/:orgId` route + www rebuild.
+
+## Session 61 — 2026-12-17T12:48Z (continuation, schedule run 50056310778, decision=preserved)
+- Start: 2026-12-17T12:48:01Z UTC. Agent/model: opencode/deepseek-v4.1-flash-free.
+- Env: Linux runner; node v22.23.5; Python 3.14.4; curl 8.18.0; git 2.56.1; opencode 1.19.6;
+  Chrome 159 headless via chrome-devtools MCP at 127.0.0.1:9222 (list_pages OK, about:blank).
+- Resume state: target_hash 3353d9c6fc715d540450657d4347b511e7240287acf630307a924df909733c8a
+  unchanged (`decision=preserved`); 60 prior sessions; confirmed-vuln.txt empty.
+- Read skills/AGENT.md, client-side-skill.md, server-side-skill.md in full.
+- MCP: chrome-devtools list_pages returned about:blank; no restart needed.
+- Build delta: NONE. `account.ui.com` `assets/index-DyXNXtzg.js` sha256
+  `3609b932…a481bf` (7,316,816 B) identical to S60; `www.ui.com` `dpl=14e28755…`
+  identical to S60; `ui.com` apex 200; `activate.ui.com` unchanged. No new surface.
+- Auth: fresh Account A email-OTP login via curl (499 -> send OTP -> maildrop 845531 ->
+  `/login/2fa` 200 `UBIC_AUTH`); `/user/self` 200; login level 2.
+- Novel negative probes (content-type switching, not previously covered):
+  `PUT /user/self` form-urlencoded -> 415; multipart sensitive fields
+  (role/is_admin/is_staff/is_superadmin/scopes/account_type/groups/mfa_required) -> 204
+  but persisted profile unchanged; `PATCH /settings` form-urlencoded -> 415; multipart
+  -> generic 500 error page, settings unchanged. Not Vulnerable.
+- Outcome: no new confirmed high-impact finding; `result/confirmed-vuln.txt` unchanged
+  (empty); no Discord notification (notification bar not met). Route ledger unchanged:
+  **72 routes = 58 done / 14 blocked / 0 removed**.
+- Evidence: `result/client-side/account.ui.com/traffic/session61-build.txt`,
+  `result/client-side/www.ui.com/traffic/session61-www-build.txt`,
+  `result/server-side/account.ui.com/traffic/session61-probes.txt`,
+  `result/server-side/account.ui.com/session61-ledger.md`.
+== session end 2026-12-17T12:57:00Z ==
+

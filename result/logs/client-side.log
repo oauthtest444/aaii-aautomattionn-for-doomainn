@@ -25,3 +25,7 @@
 - account.ui.com NEW bundle index-CimrGal6.js sha256 061429ed5e6199882b7f6ced4151b7690dac5b2d1ae51caa89f77361224f0916 (7,216,462 B; prev index-D2KefnwA.js 5fd8285...).
 - Sink/source/listener/API/route counts identical old vs new; API+route literal diffs empty; string diff = minifier churn + Sentry bump. Rebuild, no new surface.
 - Runtime /login (Chrome MCP) served new bundle; only known endpoints (/user/self 401, /account-chooser 200). Not Vulnerable.
+
+## Session 61 (2026-12-17T12:48Z)
+- Build delta: NONE. account.ui.com assets/index-DyXNXtzg.js sha256 3609b932… (7,316,816 B) identical to S60; www.ui.com dpl=14e28755… identical to S60; activate.ui.com index-1CNh1WqS.js unchanged; ui.com apex 200. No new route/source/sink/listener.
+- No new client-side testing surface; prior client-side route results remain current. No high-impact finding; confirmed-vuln.txt unchanged; no Discord notification.

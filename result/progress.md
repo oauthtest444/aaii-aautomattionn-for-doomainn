@@ -1482,3 +1482,21 @@ No new confirmed high-impact vulnerability. `confirmed-vuln.txt` unchanged.
   `result/client-side/www.ui.com/traffic/session60-www-build.txt`,
   `result/client-side/www.ui.com/traffic/session60-www-chunk-hashes.txt`,
   `result/server-side/account.ui.com/session60-ledger.md`, `result/logs/session.md`.
+
+## Session 61 (2026-12-17T12:48Z; continuation, decision=preserved) — no build delta; content-type mass-assignment variants negative
+- Build delta: **NONE**. `account.ui.com` `assets/index-DyXNXtzg.js` sha256
+  `3609b932…a481bf` (7,316,816 B) identical to S60; `www.ui.com`
+  `dpl=14e28755e13bc7084a6570a600b9c496f1fdb121` identical to S60; `ui.com` apex 200;
+  `activate.ui.com` unchanged (`index-1CNh1WqS.js`). No new route/endpoint/sink/listener.
+- Fresh Account A email-OTP login via curl; `/user/self` 200 (level 2).
+- Novel negative probes: `PUT /user/self` form-urlencoded -> 415; multipart sensitive
+  fields (role/is_admin/is_staff/is_superadmin/scopes/account_type/groups/mfa_required)
+  -> 204 but persisted profile unchanged; `PATCH /settings` form-urlencoded -> 415;
+  multipart -> generic 500 error page, settings unchanged. Not Vulnerable.
+- No new confirmed high-impact finding; `result/confirmed-vuln.txt` unchanged (empty);
+  no Discord notification. Route ledger unchanged: **72 routes (58 done / 14 blocked /
+  0 removed)**.
+- Evidence: `result/client-side/account.ui.com/traffic/session61-build.txt`,
+  `result/client-side/www.ui.com/traffic/session61-www-build.txt`,
+  `result/server-side/account.ui.com/traffic/session61-probes.txt`,
+  `result/server-side/account.ui.com/session61-ledger.md`, `result/logs/session.md`.

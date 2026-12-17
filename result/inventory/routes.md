@@ -170,3 +170,9 @@ Discovered from route config in `assets/index-BAUIMHQa.js`.
 - `www.ui.com` new deploy `dpl=14e28755…` (40 chunks): rebuild only; no new route/sink;
   `?link=` evil URL stripped at runtime.
 - Ledger: **72 routes = 58 done / 14 blocked / 0 removed**.
+
+## Session 61 note (2026-12-17)
+- No build delta: account.ui.com `index-DyXNXtzg.js` (`3609b932…`) and www.ui.com
+  `dpl=14e28755…` identical to S60; activate.ui.com unchanged. No new route to test.
+- Ledger unchanged: **72 routes (58 done / 14 blocked / 0 removed)**. Novel
+  content-type mass-assignment probes on existing SSO endpoints were negative.

@@ -610,7 +610,7 @@
       "url": "https://account.ui.com/assets/index-DyXNXtzg.js",
       "sha256": "3609b932cd69fb122ca939fd163d705c5dcea44957adf168fe0bfe6904a481bf",
       "tested": true,
-      "note": "Session 60 account new build (7,316,816 B vs S58/S59 index-q8wgwIKJ.js d3d2ee6d…): route literals +/billing/:orgId (re-added), /api literals 106->107 only +/api/v2/organizations/{orgId}/sites (enterprise.svc out of scope). Sinks/listeners unchanged (dsiHTML 18, innerHTML 18, postMessage 4, message listeners 4, eval/Function/doc.write/insertAdjacent/srcdoc/outerHTML 0). No new in-scope endpoint/sink/listener."
+      "note": "Session 60 account new build (7,316,816 B vs S58/S59 index-q8wgwIKJ.js d3d2ee6d\u2026): route literals +/billing/:orgId (re-added), /api literals 106->107 only +/api/v2/organizations/{orgId}/sites (enterprise.svc out of scope). Sinks/listeners unchanged (dsiHTML 18, innerHTML 18, postMessage 4, message listeners 4, eval/Function/doc.write/insertAdjacent/srcdoc/outerHTML 0). No new in-scope endpoint/sink/listener."
     },
     {
       "url": "https://www.ui.com/_next/static/chunks/* (dpl=14e28755e13bc7084a6570a600b9c496f1fdb121, 40 initial chunks)",
@@ -746,7 +746,12 @@
       "method": "PATCH",
       "url": "https://sso.ui.com/api/sso/v1/user/self/settings",
       "auth": true,
-      "observations": "empty body 200; returns theme/newsletter/fabric/timezone/passwordless fields"
+      "observations": "empty body 200; returns theme/newsletter/fabric/timezone/passwordless fields Session 61: form-urlencoded -> 415; multipart -> generic 500, settings unchanged (Not Vulnerable).",
+      "variants": [
+        "content-type: form-urlencoded -> 415",
+        "content-type: multipart -> 500 generic error, settings unchanged"
+      ],
+      "status": "not-vulnerable"
     },
     {
       "method": "POST",
@@ -836,7 +841,12 @@
       "method": "PUT",
       "url": "https://sso.ui.com/api/sso/v1/user/self",
       "auth": true,
-      "observations": "Session 16 mass assignment: scopes/account_type/is_staff/groups/mfa_required/is_superadmin -> 204 but not persisted; session_ttl_seconds -> 499 L2_REQUIRED. Evidence result/server-side/account.ui.com/traffic/session16-mass-assignment.txt. | S55: default_mfa=B email auth id -> 400 Invalid pk object does not exist; default_address=B/random uuid -> 400 Invalid pk object does not exist; unchanged. Foreign reference mass assignment ownership-scoped. Not Vulnerable."
+      "observations": "Session 16 mass assignment: scopes/account_type/is_staff/groups/mfa_required/is_superadmin -> 204 but not persisted; session_ttl_seconds -> 499 L2_REQUIRED. Evidence result/server-side/account.ui.com/traffic/session16-mass-assignment.txt. | S55: default_mfa=B email auth id -> 400 Invalid pk object does not exist; default_address=B/random uuid -> 400 Invalid pk object does not exist; unchanged. Foreign reference mass assignment ownership-scoped. Not Vulnerable. Session 61: form-urlencoded -> 415 UNSUPPORTED_MEDIA_TYPE; multipart sensitive fields -> 204, persisted profile unchanged (Not Vulnerable).",
+      "variants": [
+        "content-type: form-urlencoded -> 415",
+        "content-type: multipart sensitive fields -> 204 persisted unchanged"
+      ],
+      "status": "not-vulnerable"
     },
     {
       "method": "POST",
@@ -1710,5 +1720,5 @@
       "notes": "Session 43: Zod-validated payloads (subscribe.cyber-secure.open etc.); builds internal route via URLSearchParams; no HTML sink. Requires attacker-controlled allowed origin (none found)."
     }
   ],
-  "last_session": "Session 60 (2026-12-16T20:58Z): account new bundle index-DyXNXtzg.js 3609b932… added route /billing/:orgId (re-added) + out-of-scope /api/v2/organizations/{orgId}/sites; /billing/arbitrary -> fixed redirect /billing, no reflection/sink; www new deploy dpl=14e28755… 40 chunks rebuild, ?link evil stripped; no confirmed high-impact vuln; confirmed-vuln.txt unchanged; ledger 72 routes (58 done / 14 blocked / 0 removed)"
+  "last_session": "Session 61 (2026-12-17T12:48Z): no build delta (account index-DyXNXtzg.js 3609b932\u2026; www dpl=14e28755\u2026 identical to S60); content-type switching mass-assignment probes negative (form-urlencoded 415, multipart sensitive fields 204/500 with no persisted change); no confirmed high-impact vuln; confirmed-vuln.txt unchanged; ledger 72 routes (58 done / 14 blocked / 0 removed)"
 }

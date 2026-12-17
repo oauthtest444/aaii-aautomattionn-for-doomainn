@@ -1,0 +1,43 @@
+Session 61 novel probes — Account A (test-owned), 2026-12-17T12:54Z UTC
+Auth: fresh email-OTP login (POST /api/sso/v1/login -> 499 -> email OTP 845531 ->
+POST /api/sso/v1/login/2fa -> 200 UBIC_AUTH); GET /api/sso/v1/user/self -> 200
+(username testttt12, tan.tiger5564@maildrop.cc); login level 2.
+
+=== Probe 1: content-type switching on PUT /user/self and PATCH /settings ===
+GET login/level -> 200 {"level":2,"time_left_seconds":590}
+BASELINE user/self -> 200 {"email":"tan.tiger5564@maildrop.cc","username":"testttt12",
+  "role":null,"roles":null,"is_admin":null,"is_staff":null,"is_superadmin":null,
+  "scopes":null,"account_type":null,"groups":null,"mfa_required":null}
+BASELINE settings -> 200 {"role":null,"is_admin":null,"is_staff":null,
+  "suspicious_detection":["signin"],"passwordless_enabled":true,"theme":"dark","timezone":null}
+
+PUT https://sso.ui.com/api/sso/v1/user/self
+  Content-Type: application/x-www-form-urlencoded
+  body: role=admin&is_admin=true&is_staff=true&is_superadmin=true&scopes=admin&account_type=admin&groups=admin&mfa_required=false
+  -> 415 {"detail":"Unsupported media type \"application/x-www-form-urlencoded\" in request.","error":"UNSUPPORTED_MEDIA_TYPE"}
+AFTER user/self -> 200 unchanged (CHANGED=False)
+
+PUT https://sso.ui.com/api/sso/v1/user/self
+  Content-Type: multipart/form-data (same 8 sensitive fields)
+  -> 204
+AFTER user/self -> 200 unchanged (role/roles/is_admin/is_staff/is_superadmin/scopes/
+  account_type/groups/mfa_required all null; CHANGED=False)
+
+PATCH https://sso.ui.com/api/sso/v1/user/self/settings
+  Content-Type: application/x-www-form-urlencoded
+  body: role=admin&is_admin=true&is_staff=true&suspicious_detection=&passwordless_enabled=true&theme=dark
+  -> 415 Unsupported media type
+AFTER settings -> 200 unchanged (CHANGED=False)
+
+=== Probe 2: multipart PATCH /settings ===
+BEFORE -> 200 {"suspicious_detection":["signin"],"passwordless_enabled":true,"role":null,"is_admin":null}
+PATCH https://sso.ui.com/api/sso/v1/user/self/settings
+  Content-Type: multipart/form-data
+  fields: role=admin, is_admin=true, is_staff=true, suspicious_detection=, passwordless_enabled=false
+  -> 500 generic Django HTML error page (<title>Error</title>; no stack trace/debug data)
+AFTER -> 200 unchanged (suspicious_detection ["signin"], passwordless_enabled true,
+  role null, is_admin null; no state change to revert)
+
+Result: Not Vulnerable. Sensitive privilege fields are ignored across JSON, multipart,
+and form-urlencoded; unsupported content types are rejected (415); multipart settings
+PATCH yields a generic 500 with no persisted change. No high-impact finding.

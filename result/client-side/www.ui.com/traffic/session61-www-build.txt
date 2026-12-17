@@ -1,0 +1,10 @@
+Session 61 www build check — 2026-12-17T12:48Z UTC
+URL: https://www.ui.com/
+HTML: HTTP 200, 366010 B
+Deploy: dpl=14e28755e13bc7084a6570a600b9c496f1fdb121
+Vs Session 60: IDENTICAL (no build delta).
+ui.com apex: 200 (same Next.js app).
+activate.ui.com: 200, 791 B, last-modified Mon, 26 Oct 2026 07:43:56 GMT,
+  bundle /assets/index-1CNh1WqS.js (unchanged).
+unifi.ui.com (not in approved component list, NOT tested): unauth 302 to
+  account.ui.com/login; observed only, no scope expansion.
