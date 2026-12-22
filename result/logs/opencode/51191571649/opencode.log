@@ -1,0 +1,3 @@
+timestamp=2026-12-22T22:55:15.405Z level=INFO run=2d404f5a message="cli starting" version=2.6.7 channel=latest local=false args="[\"--version\"]" role=cli
+timestamp=2026-12-22T22:55:15.500Z level=INFO run=d7e84680 message="cli starting" version=2.6.7 channel=latest local=false args="[\"run\",\"--model\",\"opencode/deepseek-v4.1-flash-free\",\"--dir\",\"/home/runner/work/_temp\",\"Reply with exactly OK\"]" role=cli
+timestamp=2026-12-22T22:55:15.504Z level=ERROR run=d7e84680 message="cli process failed" cause="Cause([Fail(~effect/cli/CliError/ShowHelp: Help requested)])" args="[\"run\",\"--model\",\"opencode/deepseek-v4.1-flash-free\",\"--dir\",\"/home/runner/work/_temp\",\"Reply with exactly OK\"]" role=cli
