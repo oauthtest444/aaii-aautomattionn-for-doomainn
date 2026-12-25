@@ -3,7 +3,7 @@ result/logs/agent-watchdog.txt 2286 bytes
 result/logs/auto-restart-requested.txt 96 bytes
 result/logs/checkpoint-validation.txt 260 bytes
 result/logs/client-side.log 6105 bytes
-result/logs/diagnostics-index.txt 16815 bytes
+result/logs/diagnostics-index.txt 16938 bytes
 result/logs/opencode-reinstall-20261110T152046Z.log 1212 bytes
 result/logs/opencode-reinstall-20261110T160158Z.log 1532 bytes
 result/logs/opencode-reinstall-20261120T071003Z.log 1132 bytes
@@ -269,8 +269,10 @@ result/logs/opencode/51680210852/diagnostics-index.txt 16692 bytes
 result/logs/opencode/51680210852/opencode.log 716 bytes
 result/logs/opencode/51733330869/diagnostics-index.txt 16815 bytes
 result/logs/opencode/51733330869/opencode.log 716 bytes
-result/logs/opencode/51792488895/diagnostics-index.txt 0 bytes
+result/logs/opencode/51792488895/diagnostics-index.txt 16938 bytes
 result/logs/opencode/51792488895/opencode.log 716 bytes
+result/logs/opencode/51859024806/diagnostics-index.txt 0 bytes
+result/logs/opencode/51859024806/opencode.log 716 bytes
 result/logs/server-side.log 6625 bytes
 result/logs/session.md 95980 bytes
 result/logs/session.md.tmp 0 bytes
